@@ -3,8 +3,8 @@
    ========================================================= */
 :root {
   --ink: #1b1c1e;
-  --paper: #f5f5f5;
-  --blue: #65afff;
+  --paper: #f3f3ef;
+  --blue: #68aef5;
   --grey: #666666;
   --pad: clamp(20px, 3.4vw, 56px);
   --nav-h: 74px;
@@ -227,12 +227,13 @@ html.lenis body {
   gap: 24px;
 }
 .hero__title {
-  font-size: clamp(64px, 17vw, 280px);
-  line-height: 0.8;
+  font-size: clamp(70px, 18.5vw, 300px);
+  line-height: 0.78;
   letter-spacing: -0.05em;
   font-weight: 500;
   margin-block: auto;
-  padding-block: clamp(20px, 5vh, 60px);
+  padding-block: clamp(20px, 4vh, 52px);
+  text-transform: uppercase;
 }
 .hero__foot {
   display: flex;
@@ -440,10 +441,11 @@ html.lenis body {
    Contact
    ========================================================= */
 .contact__title {
-  font-size: clamp(56px, 13vw, 200px);
+  font-size: clamp(56px, 14vw, 220px);
   line-height: 0.82;
   letter-spacing: -0.05em;
   font-weight: 500;
+  text-transform: uppercase;
   margin-bottom: clamp(40px, 7vw, 110px);
 }
 .contact__grid {
@@ -516,6 +518,13 @@ html.lenis body {
   line-height: 1.3;
   letter-spacing: -0.01em;
   margin-bottom: 0.9em;
+}
+.prose a {
+  border-bottom: 1px solid currentColor;
+  text-underline-offset: 0.15em;
+}
+.prose a:hover {
+  opacity: 0.65;
 }
 .prose h2 {
   font-size: clamp(24px, 2.6vw, 42px);
@@ -600,8 +609,17 @@ html.lenis body {
   }
 }
 @media (max-width: 620px) {
+  :root {
+    --nav-h: 58px;
+  }
   .nav__links .nav__link:not([aria-current="page"]):nth-child(1) {
     display: none;
+  }
+  .nav__links {
+    margin-left: auto;
+  }
+  .hero__title {
+    font-size: clamp(62px, 23vw, 110px);
   }
   .hero__meta .mono:last-child {
     display: none;
