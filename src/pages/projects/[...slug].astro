@@ -66,7 +66,7 @@ const next = all[index + 1] ?? all[0];
 
   <section class="section">
     <div class="content">
-      <div class="prose">
+      <div class:list={['prose', project.id === 'batch-in-type' && 'prose--carousel']}>
         <p class="body-xl" data-split>{project.data.summary}</p>
         <div style="margin-top: clamp(28px, 4vw, 56px);">
           <Content />

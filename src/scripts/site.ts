@@ -50,6 +50,87 @@ function mount(): Cleanup {
     Array.from(document.querySelectorAll<T>(sel));
   const noMotion = prefersReduced();
 
+  const carouselWall = document.querySelector<HTMLElement>('[data-carousel-wall]');
+  const carouselVideos = carouselWall
+    ? Array.from(
+        carouselWall.querySelectorAll<HTMLVideoElement>('[data-carousel-video]'),
+      )
+    : [];
+  const playAllButton =
+    carouselWall?.querySelector<HTMLButtonElement>('[data-carousel-play-all]');
+  const soundButton =
+    carouselWall?.querySelector<HTMLButtonElement>('[data-carousel-sound]');
+  const playbackStatus =
+    carouselWall?.querySelector<HTMLElement>('[data-carousel-status]');
+
+  if (
+    carouselVideos.length &&
+    playAllButton &&
+    soundButton &&
+    playbackStatus
+  ) {
+    let hasStarted = false;
+    let soundOn = false;
+
+    const onPlayAll = async () => {
+      if (playAllButton.getAttribute('aria-pressed') === 'true') {
+        carouselVideos.forEach((video) => video.pause());
+        playAllButton.textContent = 'Resume all';
+        playAllButton.setAttribute('aria-pressed', 'false');
+        playbackStatus.textContent = 'All previews paused.';
+        return;
+      }
+
+      if (!hasStarted) {
+        carouselVideos.forEach((video) => {
+          if (video.readyState > 0) video.currentTime = 0;
+          video.muted = true;
+          video.volume = 0.18;
+        });
+        soundOn = false;
+        soundButton.textContent = 'Sound off';
+        soundButton.setAttribute('aria-pressed', 'false');
+      }
+
+      try {
+        playbackStatus.textContent = 'Starting all four previews together...';
+        await Promise.all(carouselVideos.map((video) => video.play()));
+        hasStarted = true;
+        playAllButton.textContent = 'Pause all';
+        playAllButton.setAttribute('aria-pressed', 'true');
+        soundButton.disabled = false;
+        playbackStatus.textContent = 'All four previews are playing together.';
+      } catch (error) {
+        carouselVideos.forEach((video) => video.pause());
+        playAllButton.textContent = hasStarted ? 'Resume all' : 'Play all';
+        playAllButton.setAttribute('aria-pressed', 'false');
+        playbackStatus.textContent =
+          'Could not start every preview. Try again or use an individual video control.';
+        console.error('Unable to start all carousel previews.', error);
+      }
+    };
+
+    const onToggleSound = () => {
+      soundOn = !soundOn;
+      carouselVideos.forEach((video) => {
+        video.muted = !soundOn;
+        video.volume = 0.18;
+      });
+      soundButton.textContent = soundOn ? 'Sound on' : 'Sound off';
+      soundButton.setAttribute('aria-pressed', String(soundOn));
+      playbackStatus.textContent = soundOn
+        ? 'Original audio is on at a restrained level.'
+        : 'Original audio is off.';
+    };
+
+    playAllButton.addEventListener('click', onPlayAll);
+    soundButton.addEventListener('click', onToggleSound);
+    cleanups.push(() => {
+      playAllButton.removeEventListener('click', onPlayAll);
+      soundButton.removeEventListener('click', onToggleSound);
+    });
+  }
+
   /* Smooth scroll */
   let lenis: Lenis | null = null;
   let lenisTick: ((time: number) => void) | null = null;

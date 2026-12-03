@@ -62,6 +62,10 @@ The final direction uses a near-black field and bright, student-specific accent 
 
 The contrast between expressive display type and disciplined information type makes the hierarchy clear without needing extra decoration.
 
+### Color choices
+
+The digital studies test acid green, hot magenta, electric blue and cyan, and signal yellow against a near-black field. The dark ground is the shared constant; a distinct accent gives each student a quick visual signature. That contrast keeps expressive names legible at phone size and makes the cohort easy to scan without making every profile look identical.
+
 ## 05 — Sequence the carousel
 
 The shared flat-plan sequence is:
@@ -84,35 +88,49 @@ The same information order guides all four student treatments; typography, colou
 
 The mockup checks the full swipe experience, not just isolated artwork: text scale, contrast, pacing, and the transition between frames all need to work on a phone.
 
+### Sound design
+
+The videos retain their original audio. Because four independent tracks would compete in a simultaneous review, the preview wall starts muted and offers one deliberate sound control at a restrained level. Sound supports the motion, but the names and profile information remain complete without it—important for social feeds where people often watch silently.
+
 ### Four student treatments
 
-These motion previews show the four additional student variations. Use the controls to play each carousel and compare how the shared structure adapts to a different profile.
+These motion previews show four student variations. Start them together to compare how the shared structure adapts to each profile; the individual video controls remain available as well.
 
-<div class="carousel-process__video-grid">
+<div class="carousel-process__showcase" data-carousel-wall>
+  <div class="carousel-process__toolbar">
+    <p>Four films / one shared visual system</p>
+    <div class="carousel-process__actions">
+      <button class="carousel-process__button" type="button" data-carousel-play-all aria-controls="carousel-video-grid" aria-pressed="false">Play all</button>
+      <button class="carousel-process__button carousel-process__button--quiet" type="button" data-carousel-sound aria-pressed="false" disabled>Sound off</button>
+    </div>
+    <p class="carousel-process__status" data-carousel-status aria-live="polite">Ready — play all to start the four previews together. Sound is off by default.</p>
+  </div>
+  <div class="carousel-process__video-grid" id="carousel-video-grid">
   <figure class="carousel-process__student">
-    <video controls preload="none" playsinline poster="/videos/carousel-2026/aastha-carousel-poster.png" aria-label="Aastha's student carousel preview">
+    <video controls preload="none" playsinline muted loop data-carousel-video poster="/videos/carousel-2026/aastha-carousel-poster.png" aria-label="Aastha's student carousel preview">
       <source src="/videos/carousel-2026/aastha-carousel.mp4" type="video/mp4" />
     </video>
     <figcaption><strong>Aastha</strong><span>Student carousel preview</span></figcaption>
   </figure>
   <figure class="carousel-process__student">
-    <video controls preload="none" playsinline poster="/videos/carousel-2026/avanti-carousel-poster.png" aria-label="Avanti's student carousel preview">
+    <video controls preload="none" playsinline muted loop data-carousel-video poster="/videos/carousel-2026/avanti-carousel-poster.png" aria-label="Avanti's student carousel preview">
       <source src="/videos/carousel-2026/avanti-carousel.mp4" type="video/mp4" />
     </video>
     <figcaption><strong>Avanti</strong><span>Student carousel preview</span></figcaption>
   </figure>
   <figure class="carousel-process__student">
-    <video controls preload="none" playsinline poster="/videos/carousel-2026/hrishicaa-carousel-poster.png" aria-label="Hrishicaa's student carousel preview">
+    <video controls preload="none" playsinline muted loop data-carousel-video poster="/videos/carousel-2026/hrishicaa-carousel-poster.png" aria-label="Hrishicaa's student carousel preview">
       <source src="/videos/carousel-2026/hrishicaa-carousel.mp4" type="video/mp4" />
     </video>
     <figcaption><strong>Hrishicaa</strong><span>Student carousel preview</span></figcaption>
   </figure>
   <figure class="carousel-process__student">
-    <video controls preload="none" playsinline poster="/videos/carousel-2026/krishnanshi-carousel-poster.png" aria-label="Krishnanshi's student carousel preview">
+    <video controls preload="none" playsinline muted loop data-carousel-video poster="/videos/carousel-2026/krishnanshi-carousel-poster.png" aria-label="Krishnanshi's student carousel preview">
       <source src="/videos/carousel-2026/krishnanshi-carousel.mp4" type="video/mp4" />
     </video>
     <figcaption><strong>Krishnanshi</strong><span>Student carousel preview</span></figcaption>
   </figure>
+  </div>
 </div>
 
 ## Outcome
