@@ -535,6 +535,23 @@ html.lenis body {
   width: min(62%, 900px);
   margin-left: 33.33%;
 }
+.prose--carousel > div > .carousel-process__side-figure {
+  float: left;
+  width: min(30%, 420px);
+  margin: 0 3% 24px 0;
+}
+.carousel-process__side-figure img {
+  width: 100%;
+  height: auto;
+  border: 1px solid rgb(27 28 30 / 0.16);
+  background: #ffffff;
+}
+.carousel-process__side-figure figcaption {
+  margin-top: 8px;
+  color: var(--grey);
+  font-size: clamp(11px, 0.8vw, 13px);
+  line-height: 1.4;
+}
 .carousel-process__showcase {
   width: 100%;
   margin-block: clamp(24px, 3vw, 42px) clamp(36px, 5vw, 72px);
@@ -712,6 +729,13 @@ html.lenis body {
   .prose--carousel > div > :not(.carousel-process__showcase) {
     margin-left: 0;
     width: 100%;
+  }
+  .prose--carousel > div > .carousel-process__side-figure {
+    float: none;
+    position: static;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 0 28px;
   }
   .carousel-process__toolbar {
     grid-template-columns: 1fr;
