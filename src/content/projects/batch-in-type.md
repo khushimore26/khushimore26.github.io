@@ -31,11 +31,6 @@ Before styling, I structured the information around how someone would scan a pro
 
 This keeps the name and personality first, while supporting details stay easy to find without competing with the main message.
 
-<figure class="carousel-process__side-figure">
-  <img src="/images/carousel-process/ascii-character-motion.png" alt="Annotated ASCII character-motion diagram showing the portrait, glyph dispersion, 3D orbital movement, and kinetic release" loading="lazy" />
-  <figcaption>Motion logic / the portrait resolves into glyphs, disperses through 3D space, and carries the typographic identity into motion.</figcaption>
-</figure>
-
 ## 02 — Design the hierarchy for the phone
 
 Every carousel uses a 4:5 portrait canvas. The name is the first visual anchor; supporting information is smaller, aligned, and grouped; a portrait or animated letterform adds a human entry point. The closing frame carries the institute mark. Repeating those roles makes the sequence familiar, while changing scale, placement, and accent colour lets each profile feel individual.
@@ -48,6 +43,11 @@ Every carousel uses a 4:5 portrait canvas. The name is the first visual anchor; 
 </figure>
 
 The sketches test different ways to balance a portrait, oversized name, and compact information. The key decision was not to force every profile into an identical composition: keep the content roles fixed, then let the layout respond to the person.
+
+<figure class="carousel-process__motion-figure">
+  <img src="/images/carousel-process/ascii-character-motion.png" alt="Annotated ASCII character-motion diagram showing the portrait, glyph dispersion, 3D orbital movement, and kinetic release" loading="lazy" />
+  <figcaption>Motion logic / the portrait resolves into glyphs, disperses through 3D space, and carries the typographic identity into motion.</figcaption>
+</figure>
 
 <figure class="carousel-process__figure">
   <img src="/images/carousel-process/slide-42.png" alt="Digital typographic explorations for the student carousel system" loading="lazy" />
