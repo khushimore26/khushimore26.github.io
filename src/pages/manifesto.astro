@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Media from '../components/Media.astro';
+---
+
+<Base
+  title="Manifesto — Your Name"
+  description="What this practice is for, and what it refuses to do."
+>
+  <section class="section" style="padding-top: calc(var(--nav-h) + clamp(40px, 7vw, 110px));">
+    <div class="content">
+      <div class="chapter__label" data-reveal>
+        <span>Manifesto</span>
+        <em>(A short one)</em>
+      </div>
+
+      <div class="offset-a">
+        <p class="body-xl" data-split>
+          Design is not decoration. It is the shape of a decision.
+        </p>
+      </div>
+
+      <div class="offset-c" style="margin-top: clamp(32px, 5vw, 80px);">
+        <p class="body-lg" data-split>
+          I start with what a thing is for. Not the mood board, not the
+          reference, not the font. If I cannot say the job in one sentence, I am
+          not ready to draw anything.
+        </p>
+        <p class="body-lg" data-split style="margin-top: 0.9em;">
+          I would rather make something plain that works than something
+          impressive that does not. When it works, there is usually one place
+          left where it can be beautiful — and that is where I spend the time.
+        </p>
+        <p class="body-lg" data-split style="margin-top: 0.9em;">
+          I do not work for free, and I do not work for exposure. I do work with
+          people who can describe what they want and who will tell me when I am
+          wrong.
+        </p>
+        <p class="body-lg" data-split style="margin-top: 0.9em;">
+          Everything else is noise.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <Media
+      src="/images/06.svg"
+      alt="Placeholder image"
+      note="Image 06 — replace"
+      size="full"
+    />
+  </section>
+
+  <section class="section section--blue">
+    <div class="content">
+      <p class="display--sm" data-split style="max-width: 18ch;">
+        Start with the job. Then make it beautiful.
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© {new Date().getFullYear()} Your Name</span>
+    <span><a href="/#contact">Contact</a></span>
+  </footer>
+</Base>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" role="img" aria-label="A Mark, Repeated cover">
+  <rect width="1600" height="1100" fill="#F0E9DC"/>
+  <g fill="#17160F">
+    <circle cx="400" cy="300" r="78"/>
+    <path d="M700 222h156v156h-156z"/>
+    <circle cx="1100" cy="300" r="78"/>
+    <path d="M400 578a78 78 0 0 1 78 78h-156a78 78 0 0 1 78-78z"/>
+    <circle cx="700" cy="656" r="78"/>
+    <path d="M1100 578a78 78 0 0 0-78 78h156a78 78 0 0 0-78-78z"/>
+    <circle cx="400" cy="856" r="78"/>
+    <circle cx="700" cy="856" r="78" fill="#B4341E"/>
+    <path d="M1022 856a78 78 0 0 1 156 0z"/>
+  </g>
+  <rect x="56" y="56" width="1488" height="988" fill="none" stroke="#17160F" stroke-width="1.5"/>
+</svg>

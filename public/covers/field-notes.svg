@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" role="img" aria-label="Field Notes cover">
+  <rect width="1600" height="1100" fill="#DDE1D3"/>
+  <rect x="0" y="600" width="1600" height="170" fill="#6E7452"/>
+  <rect x="0" y="770" width="1600" height="330" fill="#4C5138"/>
+  <circle cx="1180" cy="330" r="150" fill="#D9A24A"/>
+  <circle cx="1180" cy="330" r="228" fill="none" stroke="#6E7452" stroke-width="1.5" opacity="0.6"/>
+  <text x="120" y="220" font-family="Georgia, 'Times New Roman', serif" font-size="128" fill="#2E3324">Field</text>
+  <text x="120" y="350" font-family="Georgia, 'Times New Roman', serif" font-size="128" fill="#2E3324">Notes</text>
+  <text x="124" y="980" font-family="ui-monospace, monospace" font-size="24" fill="#DDE1D3" letter-spacing="6">DECCAN PLATEAU · 2024</text>
+</svg>

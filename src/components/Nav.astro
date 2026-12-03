@@ -1,0 +1,33 @@
+---
+const raw = Astro.url.pathname.replace(/\/+$/, '');
+const path = raw === '' ? '/' : raw;
+
+const links = [
+  { href: '/manifesto/', label: 'Manifesto' },
+  { href: '/', label: 'My Story' },
+  { href: '/projects/', label: 'Projects' },
+];
+
+const isActive = (href: string) => {
+  const target = href.replace(/\/+$/, '') || '/';
+  if (target === '/') return path === '/';
+  return path === target || path.startsWith(target + '/');
+};
+---
+
+<header class="nav">
+  <a class="brand" href="/">Your Name</a>
+
+  <nav class="nav__links" aria-label="Primary">
+    {links.map((link) => (
+      <a
+        class="nav__link"
+        href={link.href}
+        aria-current={isActive(link.href) ? 'page' : undefined}
+      >
+        {link.label}
+      </a>
+    ))}
+    <a class="nav__link" href="/#contact">Contact</a>
+  </nav>
+</header>

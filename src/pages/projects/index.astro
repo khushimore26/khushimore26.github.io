@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import Media from '../../components/Media.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Base
+  title="Projects — Your Name"
+  description="Selected projects by Your Name across identity, editorial, type and digital."
+>
+  <section class="section" style="padding-top: calc(var(--nav-h) + clamp(40px, 7vw, 110px));">
+    <div class="content">
+      <h1 class="display" data-split>Projects</h1>
+
+      <div
+        class="projects"
+        style="margin-top: clamp(40px, 6vw, 90px);"
+      >
+        {projects.map((project, i) => (
+          <a class="card" href={`/projects/${project.id}/`} data-reveal>
+            <Media src={project.data.cover} alt={project.data.title} size="half" />
+            <div class="card__row">
+              <span class="card__title">
+                <span class="mono" style="opacity:.5; margin-right:.6em;">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                {project.data.title}
+              </span>
+              <span class="card__meta">
+                {project.data.discipline} — {project.data.year}
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© {new Date().getFullYear()} Your Name</span>
+    <span><a href="/">Back to my story</a></span>
+  </footer>
+</Base>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" role="img" aria-label="Archive of Small Things cover">
+  <defs>
+    <pattern id="lines" width="1600" height="30" patternUnits="userSpaceOnUse">
+      <rect width="1600" height="10" fill="#17160F" opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1100" fill="#E9E4D8"/>
+  <rect width="1600" height="1100" fill="url(#lines)"/>
+  <rect x="1120" y="0" width="120" height="1100" fill="#B4341E"/>
+  <text x="120" y="760" font-family="Georgia, 'Times New Roman', serif" font-size="420" fill="#17160F">01</text>
+  <text x="128" y="880" font-family="ui-monospace, monospace" font-size="26" fill="#4B463A" letter-spacing="6">ARCHIVE OF SMALL THINGS</text>
+  <rect x="120" y="930" width="880" height="1.5" fill="#17160F"/>
+</svg>

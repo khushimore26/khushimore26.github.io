@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" role="img" aria-label="Kinetic Type cover">
+  <rect width="1600" height="1100" fill="#E7E0CF"/>
+  <text x="760" y="905" font-family="Georgia, 'Times New Roman', serif" font-size="1040" fill="#B4341E" text-anchor="middle">A</text>
+  <text x="884" y="932" font-family="Georgia, 'Times New Roman', serif" font-size="1040" fill="none" stroke="#17160F" stroke-width="2.5" text-anchor="middle">A</text>
+  <rect x="56" y="56" width="1488" height="988" fill="none" stroke="#17160F" stroke-width="1.5"/>
+  <text x="96" y="106" font-family="ui-monospace, monospace" font-size="24" fill="#17160F" letter-spacing="5">SPECIMEN 01</text>
+</svg>

@@ -1,0 +1,20 @@
+---
+interface Props {
+  src: string;
+  alt?: string;
+  note?: string;
+  size?: 'full' | 'tall' | 'half' | 'square';
+  eager?: boolean;
+}
+
+const { src, alt = '', note, size = 'full', eager = false } = Astro.props;
+---
+
+<figure class={`media media--${size}`} data-note={note}>
+  <img
+    src={src}
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+  />
+</figure>

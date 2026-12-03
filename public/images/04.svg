@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="#b8b8b8"/>
+  <rect x="0" y="0" width="1600" height="140" fill="#8e8e8e"/>
+  <rect x="140" y="220" width="560" height="700" fill="#d0d0d0"/>
+  <rect x="760" y="220" width="700" height="320" fill="#a0a0a0"/>
+  <rect x="760" y="600" width="330" height="320" fill="#cfcfcf"/>
+  <rect x="1130" y="600" width="330" height="320" fill="#7d7d7d"/>
+  <rect x="140" y="220" width="560" height="700" fill="none" stroke="#6e6e6e" stroke-width="6"/>
+  <rect width="1600" height="1000" filter="url(#grain)" opacity="0.14"/>
+</svg>

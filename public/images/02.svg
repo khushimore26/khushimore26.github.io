@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8d8d8"/>
+      <stop offset="1" stop-color="#a4a4a4"/>
+    </linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <rect x="0" y="620" width="1600" height="380" fill="#6b6b6b"/>
+  <rect x="120" y="300" width="210" height="320" fill="#8f8f8f"/>
+  <rect x="370" y="220" width="160" height="400" fill="#7c7c7c"/>
+  <rect x="570" y="360" width="240" height="260" fill="#999999"/>
+  <rect x="850" y="180" width="190" height="440" fill="#868686"/>
+  <rect x="1080" y="330" width="260" height="290" fill="#929292"/>
+  <rect x="1370" y="250" width="150" height="370" fill="#7f7f7f"/>
+  <rect width="1600" height="1000" filter="url(#grain)" opacity="0.16"/>
+</svg>

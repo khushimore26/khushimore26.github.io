@@ -1,0 +1,346 @@
+---
+import Base from '../layouts/Base.astro';
+import Media from '../components/Media.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
+---
+
+<Base title="My Story — Your Name">
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero__meta">
+      <span class="mono">Portfolio — Vol. 01</span>
+      <span class="mono">MDes · Graphic Design · 2026</span>
+    </div>
+
+    <h1 class="hero__title" data-split>My Story</h1>
+
+    <div class="hero__foot">
+      <p class="hero__intro">
+        I studied business before I studied design. This is the long way round —
+        and why it turned out to be the right one.
+      </p>
+      <span class="hero__scroll mono">Scroll ↓</span>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <Media
+      src="/images/01.svg"
+      alt="Portrait placeholder"
+      note="Image 01 — replace"
+      size="tall"
+      eager
+    />
+  </section>
+
+  <!-- ================= BEGIN ================= -->
+  <section class="section" id="begin">
+    <div class="content">
+      <div class="chapter__label" data-reveal>
+        <span>Begin</span>
+        <em>(2014–2018)</em>
+      </div>
+
+      <div class="offset-a">
+        <p class="body-xl" data-split>
+          I did not begin as a designer. I began as a student of business,
+          because it looked like the safe answer to a question I had not yet
+          learned to ask.
+        </p>
+      </div>
+
+      <div class="offset-c" style="margin-top: clamp(28px, 4vw, 64px);">
+        <p class="body-lg" data-split>
+          For three years I studied markets, margins and management. In the
+          evenings I made posters for college festivals. The posters were bad,
+          but they were mine, and nobody had asked me to make them.
+        </p>
+        <p class="body-lg" data-split style="margin-top: 0.9em;">
+          Somewhere in the fourth year I understood something simple: I was more
+          interested in the poster than in the meeting about the poster.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MARQUEE ================= -->
+  <section class="section section--tight">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" data-marquee>
+        Business Business Business Business
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE DETOUR ================= -->
+  <section class="section" id="detour">
+    <div class="content">
+      <div class="chapter__label" data-reveal>
+        <span>The Detour</span>
+        <em>(2018–2020)</em>
+      </div>
+
+      <div class="offset-b">
+        <p class="body-xl" data-split>
+          After graduating I took a job in marketing. I learned to write a
+          brief, to sit in a room with people who disagree, and to defend an
+          idea without becoming emotional about it.
+        </p>
+      </div>
+
+      <div class="offset-a" style="margin-top: clamp(28px, 4vw, 64px);">
+        <p class="body-lg" data-split>
+          I also learned what bad design costs. Not aesthetically — commercially.
+          A confusing form, a wrong sign, a badly set invoice. These things leak
+          money quietly, and nobody puts them in a case study.
+        </p>
+        <p class="body-lg" data-split style="margin-top: 0.9em;">
+          That job taught me the half of design that design school does not.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <Media
+      src="/images/02.svg"
+      alt="Placeholder image"
+      note="Image 02 — replace"
+      size="half"
+    />
+  </section>
+
+  <!-- ================= GRADUATE SCHOOL ================= -->
+  <section class="section" id="school">
+    <div class="content">
+      <div class="chapter__label" data-reveal>
+        <span>Graduate School</span>
+        <em>(2020–2022)</em>
+      </div>
+
+      <div class="offset-c">
+        <p class="body-xl" data-split>
+          I went back to school at twenty-five, which felt late and was exactly
+          right.
+        </p>
+        <p class="body-lg" data-split style="margin-top: 0.9em;">
+          The first crit destroyed me. I had spent four years being told my work
+          was good, and then a tutor looked at it for eleven seconds and said:
+          this is decoration. He was right.
+        </p>
+        <p class="body-lg" data-split style="margin-top: 0.9em;">
+          I learned to make work that can survive a question. That is the only
+          skill I still use every day.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FIRST STUDIO ================= -->
+  <section class="section" id="studio">
+    <div class="content">
+      <div class="chapter__label" data-reveal>
+        <span>First Studio</span>
+        <em>(2022–2023)</em>
+      </div>
+
+      <div class="offset-b">
+        <p class="body-xl" data-split>
+          I joined a small studio as the junior. I was given the work nobody
+          wanted — corrections, print checks, files that had to be rebuilt from
+          scratch.
+        </p>
+      </div>
+
+      <div class="offset-a" style="margin-top: clamp(28px, 4vw, 64px);">
+        <p class="body-lg" data-split>
+          It was the best year of my education. I learned how a project actually
+          gets made. Not the idea: the logistics. How to talk to a printer. How
+          to name a file. How to admit a mistake before the client finds it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <Media
+      src="/images/03.svg"
+      alt="Placeholder image"
+      note="Image 03 — replace"
+      size="full"
+    />
+  </section>
+
+  <!-- ================= BAD EXPERIENCE ================= -->
+  <section class="section" id="bad">
+    <div class="content">
+      <div class="chapter__label" data-reveal>
+        <span>Bad Experience</span>
+        <em>(2023–2024)</em>
+      </div>
+
+      <div class="offset-d">
+        <p class="body-xl" data-split>
+          Then I worked for a studio that was not good for me. I will not name
+          it.
+        </p>
+      </div>
+
+      <div class="offset-a" style="margin-top: clamp(28px, 4vw, 64px);">
+        <p class="body-lg" data-split>
+          I learned what happens to design when the person paying for it does
+          not respect the person making it. I produced a lot and made almost
+          nothing I would show you.
+        </p>
+        <p class="body-lg" data-split style="margin-top: 0.9em;">
+          I left after eleven months. It took another year to want to design
+          again.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STACK ================= -->
+  <section class="section section--tight">
+    <div class="content content--wide">
+      <p class="stack" data-split>
+        <span>a fight against</span>
+        <span>the ugly</span>
+        <span>ordinary</span>
+        <span>boredom</span>
+        <span>constraints</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= ANOTHER STORY ================= -->
+  <section class="section section--blue" id="today">
+    <div class="content">
+      <div class="chapter__label" data-reveal>
+        <span>Another Story</span>
+        <em>(2024–Today)</em>
+      </div>
+
+      <div class="offset-a">
+        <p class="body-xl" data-split>
+          I work for myself now. Small projects, fewer clients, longer
+          conversations.
+        </p>
+        <p class="body-xl" data-split style="margin-top: 0.8em;">
+          I am not interested in making things that look like design. I am
+          interested in making things that work, and then finding the one place
+          where they can be beautiful.
+        </p>
+        <p class="body-lg" data-split style="margin-top: 0.9em;">
+          The business degree was not a detour. It is the reason I ask what a
+          thing is for before I ask what it should look like.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <Media
+      src="/images/04.svg"
+      alt="Placeholder image"
+      note="Image 04 — replace"
+      size="half"
+    />
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="section" id="projects">
+    <div class="content">
+      <div class="chapter__label" data-reveal>
+        <span>Projects</span>
+        <em>(Selected work)</em>
+      </div>
+
+      <div class="projects">
+        {projects.map((project) => (
+          <a class="card" href={`/projects/${project.id}/`} data-reveal>
+            <Media src={project.data.cover} alt={project.data.title} size="half" />
+            <div class="card__row">
+              <span class="card__title">{project.data.title}</span>
+              <span class="card__meta">{project.data.discipline} — {project.data.year}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="projects__foot">
+        <a class="link-lg" href="/projects/">All projects →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <Media
+      src="/images/05.svg"
+      alt="Placeholder image"
+      note="Image 05 — replace"
+      size="full"
+    />
+  </section>
+
+  <!-- ================= RECOGNITION ================= -->
+  <section class="section" id="recognition">
+    <div class="content">
+      <div class="chapter__label" data-reveal>
+        <span>Recognition</span>
+        <em>(2025–Today)</em>
+      </div>
+
+      <div class="offset-b">
+        <p class="body-xl" data-split>
+          Some of the work has been published, shortlisted and used as teaching
+          material. I have judged student awards and spoken to rooms of people
+          who were exactly where I was four years ago.
+        </p>
+        <p class="body-lg" data-split style="margin-top: 0.9em;">
+          None of that is the point. The point is the next thing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section section--blue" id="contact">
+    <div class="content">
+      <h2 class="contact__title" data-split>Contact me.</h2>
+
+      <div class="contact__grid">
+        <div class="contact__col">
+          <h3>You can also find me on</h3>
+          <ul>
+            <li><a href="https://behance.net/" rel="noopener">Behance</a></li>
+            <li><a href="https://dribbble.com/" rel="noopener">Dribbble</a></li>
+            <li><a href="https://instagram.com/" rel="noopener">Instagram</a></li>
+            <li><a href="https://linkedin.com/" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://are.na/" rel="noopener">Are.na</a></li>
+          </ul>
+        </div>
+
+        <div class="contact__col">
+          <h3><a href="mailto:hello@yourname.com">hello@yourname.com</a></h3>
+          <h3 style="margin-top: 1.4em;">I currently work for</h3>
+          <ul>
+            <li>Independent practice</li>
+            <li>School of Design</li>
+            <li>Studio Name</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© {new Date().getFullYear()} Your Name</span>
+    <span>Made in India</span>
+    <span>Built with Astro</span>
+  </footer>
+</Base>
