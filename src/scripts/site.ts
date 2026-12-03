@@ -70,62 +70,202 @@ function mount(): Cleanup {
     playbackStatus
   ) {
     let hasStarted = false;
+    let playbackRequested = false;
+    let recovering = false;
     let soundOn = false;
+    const audioTrack =
+      carouselWall.querySelector<HTMLVideoElement>('[data-carousel-audio]') ??
+      carouselVideos[0];
+
+    const waitForVideoReady = (
+      video: HTMLVideoElement,
+      fullBuffer: boolean,
+    ) => {
+      const requiredState = fullBuffer
+        ? HTMLMediaElement.HAVE_ENOUGH_DATA
+        : HTMLMediaElement.HAVE_FUTURE_DATA;
+      if (video.readyState >= requiredState) return Promise.resolve();
+
+      return new Promise<void>((resolve, reject) => {
+        const readyEvent = fullBuffer ? 'canplaythrough' : 'canplay';
+        const cleanup = () => {
+          video.removeEventListener(readyEvent, onReady);
+          video.removeEventListener('error', onError);
+        };
+        const onReady = () => {
+          cleanup();
+          resolve();
+        };
+        const onError = () => {
+          cleanup();
+          reject(video.error ?? new Error('Video failed to load.'));
+        };
+
+        video.addEventListener(readyEvent, onReady, { once: true });
+        video.addEventListener('error', onError, { once: true });
+        if (fullBuffer) {
+          video.preload = 'auto';
+          video.load();
+        }
+      });
+    };
+
+    const startTogether = async () => {
+      await Promise.all(carouselVideos.map((video) => video.play()));
+      if (!playbackRequested) {
+        carouselVideos.forEach((video) => video.pause());
+        return;
+      }
+
+      hasStarted = true;
+      playAllButton.disabled = false;
+      playAllButton.textContent = 'Pause all';
+      playAllButton.setAttribute('aria-pressed', 'true');
+      soundButton.disabled = false;
+      playbackStatus.textContent = soundOn
+        ? 'All four previews are playing together; one audio track is on.'
+        : 'All four previews are playing together. Sound is off.';
+    };
 
     const onPlayAll = async () => {
-      if (playAllButton.getAttribute('aria-pressed') === 'true') {
+      if (playbackRequested) {
+        playbackRequested = false;
         carouselVideos.forEach((video) => video.pause());
-        playAllButton.textContent = 'Resume all';
+        playAllButton.disabled = false;
+        playAllButton.textContent = hasStarted ? 'Resume all' : 'Play all';
         playAllButton.setAttribute('aria-pressed', 'false');
         playbackStatus.textContent = 'All previews paused.';
         return;
       }
 
-      if (!hasStarted) {
-        carouselVideos.forEach((video) => {
-          if (video.readyState > 0) video.currentTime = 0;
-          video.muted = true;
-          video.volume = 0.18;
-        });
-        soundOn = false;
-        soundButton.textContent = 'Sound off';
-        soundButton.setAttribute('aria-pressed', 'false');
-      }
+      playbackRequested = true;
+      playAllButton.disabled = true;
 
       try {
-        playbackStatus.textContent = 'Starting all four previews together...';
-        await Promise.all(carouselVideos.map((video) => video.play()));
-        hasStarted = true;
-        playAllButton.textContent = 'Pause all';
-        playAllButton.setAttribute('aria-pressed', 'true');
-        soundButton.disabled = false;
-        playbackStatus.textContent = 'All four previews are playing together.';
+        if (!hasStarted) {
+          soundOn = false;
+          soundButton.textContent = 'Sound off';
+          soundButton.setAttribute('aria-pressed', 'false');
+          carouselVideos.forEach((video) => {
+            video.controls = false;
+            video.muted = true;
+            video.volume = video === audioTrack ? 0.18 : 0;
+          });
+          playbackStatus.textContent =
+            'Buffering all four videos before synchronized playback...';
+
+          let readyCount = 0;
+          await Promise.all(
+            carouselVideos.map(async (video) => {
+              await waitForVideoReady(video, true);
+              readyCount += 1;
+              playAllButton.textContent = `Loading ${readyCount}/${carouselVideos.length}...`;
+              playbackStatus.textContent = `${readyCount} of ${carouselVideos.length} videos ready; waiting for the rest.`;
+            }),
+          );
+          if (!playbackRequested) return;
+          carouselVideos.forEach((video) => {
+            video.currentTime = 0;
+          });
+        } else {
+          playbackStatus.textContent =
+            'Waiting until all four videos are ready to resume...';
+          recovering = true;
+          await Promise.all(
+            carouselVideos.map((video) => waitForVideoReady(video, false)),
+          );
+          recovering = false;
+          if (!playbackRequested) return;
+        }
+
+        await startTogether();
       } catch (error) {
-        carouselVideos.forEach((video) => video.pause());
+        playbackRequested = false;
+        recovering = false;
+        carouselVideos.forEach((video) => {
+          video.pause();
+          video.controls = true;
+        });
+        playAllButton.disabled = false;
         playAllButton.textContent = hasStarted ? 'Resume all' : 'Play all';
         playAllButton.setAttribute('aria-pressed', 'false');
         playbackStatus.textContent =
-          'Could not start every preview. Try again or use an individual video control.';
-        console.error('Unable to start all carousel previews.', error);
+          'Could not prepare every video. Check the connection and try Play all again.';
+        console.error('Unable to prepare synchronized carousel playback.', error);
       }
+    };
+
+    const onBuffering = () => {
+      if (!hasStarted || !playbackRequested || recovering) return;
+
+      recovering = true;
+      const commonTime = Math.min(
+        ...carouselVideos.map((video) => video.currentTime),
+      );
+      carouselVideos.forEach((video) => {
+        video.pause();
+        if (video.readyState > 0) video.currentTime = commonTime;
+      });
+      playbackStatus.textContent =
+        'A video is buffering. All four are paused and will realign before resuming.';
+
+      void Promise.all(
+        carouselVideos.map((video) => waitForVideoReady(video, false)),
+      )
+        .then(async () => {
+          if (!playbackRequested) return;
+          const resumeTime = Math.min(
+            ...carouselVideos.map((video) => video.currentTime),
+          );
+          carouselVideos.forEach((video) => {
+            if (Math.abs(video.currentTime - resumeTime) > 0.04) {
+              video.currentTime = resumeTime;
+            }
+          });
+          await startTogether();
+        })
+        .catch((error: unknown) => {
+          playbackRequested = false;
+          carouselVideos.forEach((video) => {
+            video.pause();
+            video.controls = true;
+          });
+          playAllButton.disabled = false;
+          playAllButton.textContent = 'Resume all';
+          playAllButton.setAttribute('aria-pressed', 'false');
+          playbackStatus.textContent =
+            'A video could not resume in sync. Use Resume all to try again.';
+          console.error('Unable to resynchronize carousel playback.', error);
+        })
+        .finally(() => {
+          recovering = false;
+        });
     };
 
     const onToggleSound = () => {
       soundOn = !soundOn;
       carouselVideos.forEach((video) => {
-        video.muted = !soundOn;
-        video.volume = 0.18;
+        video.muted = !soundOn || video !== audioTrack;
+        video.volume = video === audioTrack ? 0.18 : 0;
       });
       soundButton.textContent = soundOn ? 'Sound on' : 'Sound off';
       soundButton.setAttribute('aria-pressed', String(soundOn));
       playbackStatus.textContent = soundOn
-        ? 'Original audio is on at a restrained level.'
-        : 'Original audio is off.';
+        ? 'Original soundtrack on once, at a restrained level.'
+        : 'Original soundtrack off.';
     };
 
+    carouselVideos.forEach((video) => {
+      video.addEventListener('waiting', onBuffering);
+      video.addEventListener('stalled', onBuffering);
+    });
     playAllButton.addEventListener('click', onPlayAll);
     soundButton.addEventListener('click', onToggleSound);
     cleanups.push(() => {
+      carouselVideos.forEach((video) => {
+        video.removeEventListener('waiting', onBuffering);
+        video.removeEventListener('stalled', onBuffering);
+      });
       playAllButton.removeEventListener('click', onPlayAll);
       soundButton.removeEventListener('click', onToggleSound);
     });

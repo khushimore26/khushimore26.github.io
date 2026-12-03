@@ -90,11 +90,11 @@ The mockup checks the full swipe experience, not just isolated artwork: text sca
 
 ### Sound design
 
-The videos retain their original audio. Because four independent tracks would compete in a simultaneous review, the preview wall starts muted and offers one deliberate sound control at a restrained level. Sound supports the motion, but the names and profile information remain complete without it—important for social feeds where people often watch silently.
+All four source videos use the same soundtrack. Playing four copies together would stack the level and can sound phasey if playback starts even slightly out of sync. The wall therefore uses one master audio track, starts muted, and makes sound opt-in at a restrained level. The typography carries the information, so the work remains complete in silent-feed contexts.
 
 ### Four student treatments
 
-These motion previews show four student variations. Start them together to compare how the shared structure adapts to each profile; the individual video controls remain available as well.
+These motion previews show four student variations. Choose Play all to wait for every clip to buffer before they start together. If any clip stalls, the whole group pauses and realigns before resuming.
 
 <div class="carousel-process__showcase" data-carousel-wall>
   <div class="carousel-process__toolbar">
@@ -107,7 +107,7 @@ These motion previews show four student variations. Start them together to compa
   </div>
   <div class="carousel-process__video-grid" id="carousel-video-grid">
   <figure class="carousel-process__student">
-    <video controls preload="none" playsinline muted loop data-carousel-video poster="/videos/carousel-2026/aastha-carousel-poster.png" aria-label="Aastha's student carousel preview">
+    <video controls preload="none" playsinline muted loop data-carousel-video data-carousel-audio poster="/videos/carousel-2026/aastha-carousel-poster.png" aria-label="Aastha's student carousel preview">
       <source src="/videos/carousel-2026/aastha-carousel.mp4" type="video/mp4" />
     </video>
     <figcaption><strong>Aastha</strong><span>Student carousel preview</span></figcaption>
