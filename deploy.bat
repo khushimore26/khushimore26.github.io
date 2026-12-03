@@ -11,6 +11,6 @@ git commit -m "%msg%"
 git push
 echo.
 echo   Done. The live site updates in about a minute:
-echo   https://khushimore26-sudo.github.io
+echo   https://khushimore26.github.io
 echo.
 pause

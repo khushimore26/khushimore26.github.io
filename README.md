@@ -1,9 +1,9 @@
 # Portfolio
 
-**Live:** https://khushimore26-sudo.github.io
-**Repo:** https://github.com/khushimore26-sudo/khushimore26-sudo.github.io
+**Live:** https://khushimore26.github.io
+**Repo:** https://github.com/khushimore26/khushimore26.github.io
 
-A long-scroll graphic story site. Static output — no backend, no database, no
+A long-scroll graphic story site. Static output â€” no backend, no database, no
 paid services, no renewal.
 
 Built with [Astro](https://astro.build), GSAP and Lenis.
@@ -78,11 +78,11 @@ the chapter names: `Begin`, `The Detour`, `Graduate School`, `First Studio`,
 
 Each chapter uses one of the offset classes (`offset-a`, `offset-b`,
 `offset-c`, `offset-d`) to place the text column differently. Change the class
-to change the layout of that chapter — that is the whole trick of the design.
+to change the layout of that chapter â€” that is the whole trick of the design.
 
 Add `data-split` to a paragraph to get the word-by-word reveal.
 
-### Still placeholders — change these
+### Still placeholders â€” change these
 
 | Where | What |
 |---|---|
@@ -100,11 +100,11 @@ Story images:
 
 1. Drop your file into `public/images/` (e.g. `portrait.jpg`).
 2. In `index.astro`, change `src="/images/01.svg"` to `src="/images/portrait.jpg"`.
-3. Delete `note="Image 01 — replace"` from that `<Media>` tag.
+3. Delete `note="Image 01 â€” replace"` from that `<Media>` tag.
 
 Project covers: change `cover:` in each `src/content/projects/*.md` file.
 
-Aim for 1600–2000 px wide. The blue duotone is done in CSS
+Aim for 1600â€“2000 px wide. The blue duotone is done in CSS
 (`mix-blend-mode: luminosity` over the blue background), so **any** photo turns
 blue automatically. To keep a photo in full colour, add this to `global.css`:
 
@@ -112,7 +112,7 @@ blue automatically. To keep a photo in full colour, add this to `global.css`:
 .media--colour img { mix-blend-mode: normal; filter: none; }
 ```
 
-and use `<Media ... class="media--colour" />` — or remove the blend rules from
+and use `<Media ... class="media--colour" />` â€” or remove the blend rules from
 `.media img` if you want every image in colour.
 
 ---
@@ -122,19 +122,19 @@ and use `<Media ... class="media--colour" />` — or remove the blend rules from
 | Thing | Value |
 |---|---|
 | Host | GitHub Pages (free, permanent, HTTPS) |
-| Repo | `khushimore26-sudo/khushimore26-sudo.github.io` (public) |
+| Repo | `khushimore26/khushimore26.github.io` (public) |
 | Source | GitHub Actions, via `.github/workflows/deploy.yml` |
-| URL | https://khushimore26-sudo.github.io |
-| Cost | ₹0, no renewal, no card |
+| URL | https://khushimore26.github.io |
+| Cost | â‚¹0, no renewal, no card |
 
-The repo name `khushimore26-sudo.github.io` is what makes the site live at the
+The repo name `khushimore26.github.io` is what makes the site live at the
 root of the domain. If you rename it to anything else, set `base: '/new-name'`
 in `astro.config.mjs` and update `site`.
 
 ### Custom domain later
 
 A `.me` domain from the GitHub Student Pack (Namecheap, 1 year free) can be
-attached for free: **Settings → Pages → Custom domain**, then add a `CNAME`
+attached for free: **Settings â†’ Pages â†’ Custom domain**, then add a `CNAME`
 file in `public/` containing just the domain. The domain itself is only free
 for the first year.
 
