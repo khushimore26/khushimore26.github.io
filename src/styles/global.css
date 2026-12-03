@@ -526,6 +526,55 @@ html.lenis body {
 .prose a:hover {
   opacity: 0.65;
 }
+.carousel-process__figure {
+  margin: clamp(32px, 5vw, 72px) 0;
+}
+.carousel-process__figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid rgb(27 28 30 / 0.12);
+}
+.carousel-process__figure figcaption {
+  margin-top: 10px;
+  color: var(--grey);
+  font-size: clamp(12px, 0.95vw, 15px);
+  line-height: 1.4;
+}
+.carousel-process__video-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 28px);
+  margin-block: clamp(28px, 4vw, 56px);
+}
+.carousel-process__student {
+  min-width: 0;
+}
+.carousel-process__student video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background: #111116;
+  border: 7px solid #111116;
+  border-radius: clamp(18px, 2.4vw, 30px);
+}
+.carousel-process__student figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 9px;
+}
+.carousel-process__student figcaption strong {
+  font-size: clamp(15px, 1.2vw, 19px);
+  font-weight: 600;
+}
+.carousel-process__student figcaption span {
+  font-size: clamp(11px, 0.85vw, 13px);
+  opacity: 0.65;
+}
 .prose h2 {
   font-size: clamp(24px, 2.6vw, 42px);
   font-weight: 600;
@@ -590,6 +639,9 @@ html.lenis body {
   .prose {
     margin-left: 0;
     width: 100%;
+  }
+  .carousel-process__video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .projects {
     grid-template-columns: 1fr;
