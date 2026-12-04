@@ -21,13 +21,13 @@ The research in my process book framed vessel noise as one of several pressures 
   <figcaption>Research translated into a design focus: communicate a behaviour boat operators can control.</figcaption>
 </figure>
 
-## 02 — Reduce the subject
+## 02 — Study the subject
 
-I studied the orca’s profile before simplifying it. The dorsal fin and blunt head carry recognition; the eye and mouth become small areas of negative space. I kept the flippers, but removed details that would close up at the assignment’s 15 mm minimum.
+Before drawing the pictogram, I made a field sheet of the orca’s form and studied it from multiple views. I noted the dorsal fin, rounded head, flippers and tail, then decided which features had to survive simplification. That original research gave me a reference for the symbol.
 
 <figure class="orca-process__figure">
-  <img src="/images/orca-slow-down/anatomy-to-pictogram.jpg" alt="Orca anatomy study and decisions about which features to keep, simplify or remove in the pictogram." loading="lazy" decoding="async" />
-  <figcaption>From anatomy study to a silhouette designed to stay legible at small sizes.</figcaption>
+  <img src="/images/orca-slow-down/species-study.jpg" alt="Original hand-drawn orca field notes beside a multi-view anatomy blueprint." loading="lazy" decoding="async" />
+  <figcaption>My field notes and drawn reference study informed which features I retained in the pictogram.</figcaption>
 </figure>
 
 ## 03 — Make the instruction specific
