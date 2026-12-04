@@ -11,6 +11,30 @@ let teardown: Cleanup | null = null;
 const prefersReduced = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** Swap the monogram between Devanagari and Latin, remembering the choice. */
+function mountScriptToggle(): Cleanup {
+  const root = document.documentElement;
+  const btn = document.querySelector<HTMLButtonElement>('[data-lang-toggle]');
+  if (!btn) return () => {};
+
+  const current = () => (root.getAttribute('data-script') === 'latin' ? 'latin' : 'deva');
+  const sync = () => btn.setAttribute('aria-pressed', String(current() === 'latin'));
+
+  sync();
+
+  const onClick = () => {
+    const next = current() === 'latin' ? 'deva' : 'latin';
+    root.setAttribute('data-script', next);
+    sync();
+    try {
+      localStorage.setItem('mark-script', next);
+    } catch {}
+  };
+
+  btn.addEventListener('click', onClick);
+  return () => btn.removeEventListener('click', onClick);
+}
+
 /** Split an element's text into word spans so each can rise independently. */
 function splitWords(root: HTMLElement) {
   if (root.dataset.split === 'done') return;
@@ -83,6 +107,23 @@ function mount(): Cleanup {
       nav?.classList.remove('is-hidden');
     });
   }
+
+  /* Intro — hold the mark on blue, then hand the page over */
+  const intro = document.querySelector<HTMLElement>('.intro');
+  const introSkipped = document.documentElement.classList.contains('intro-skip');
+  if (intro && !noMotion && !introSkipped) {
+    lenis?.stop();
+    const release = window.setTimeout(() => lenis?.start(), 2600);
+    cleanups.push(() => {
+      window.clearTimeout(release);
+      lenis?.start();
+    });
+  }
+  try {
+    sessionStorage.setItem('intro-seen', '1');
+  } catch {}
+
+  cleanups.push(mountScriptToggle());
 
   const ctx = gsap.context(() => {
     /* Word-by-word text reveal */

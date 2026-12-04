@@ -8,13 +8,13 @@ interface Props {
 }
 
 const {
-  title = 'Your Name — Graphic Designer',
-  description = 'Portfolio and story of Your Name, a graphic designer working across type, image and motion.',
+  title = 'Khushi More — Graphic Designer',
+  description = 'Portfolio and story of Khushi More, a graphic designer working across type, image and motion.',
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-script="deva">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,9 +33,30 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+
+    <script is:inline>
+      // Restore the chosen monogram before first paint, and decide whether the
+      // intro should play. Both are purely presentational, so failures are silent.
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        try {
+          var s = localStorage.getItem('mark-script');
+          if (s === 'latin' || s === 'deva') root.setAttribute('data-script', s);
+          if (sessionStorage.getItem('intro-seen') === '1') root.classList.add('intro-skip');
+        } catch (e) {}
+      })();
+    </script>
   </head>
 
   <body>
+    <div class="intro" aria-hidden="true">
+      <div class="intro__inner">
+        <span class="mark mark--deva"></span>
+        <span class="mark mark--latin"></span>
+      </div>
+    </div>
+
     <Nav />
     <main>
       <slot />

@@ -3,7 +3,7 @@
 **Live:** https://khushimore26.github.io
 **Repo:** https://github.com/khushimore26/khushimore26.github.io
 
-A long-scroll graphic story site. Static output â€” no backend, no database, no
+A long-scroll graphic story site. Static output — no backend, no database, no
 paid services, no renewal.
 
 Built with [Astro](https://astro.build), GSAP and Lenis.
@@ -65,6 +65,9 @@ src/
 public/
   images/01-06.svg                 <- story placeholders (replace these)
   covers/*.svg                    <- project placeholders (replace these)
+  logo-deva.svg                   <- Devanagari monogram
+  logo-latin.svg                  <- Latin monogram
+  favicon.svg                     <- generated from the Devanagari mark
 deploy.bat                        <- double-click to publish
 ```
 
@@ -78,19 +81,34 @@ the chapter names: `Begin`, `The Detour`, `Graduate School`, `First Studio`,
 
 Each chapter uses one of the offset classes (`offset-a`, `offset-b`,
 `offset-c`, `offset-d`) to place the text column differently. Change the class
-to change the layout of that chapter â€” that is the whole trick of the design.
+to change the layout of that chapter — that is the whole trick of the design.
 
 Add `data-split` to a paragraph to get the word-by-word reveal.
 
-### Still placeholders â€” change these
+### Still placeholders — change these
 
 | Where | What |
 |---|---|
-| `src/components/Nav.astro` | brand reads `Your Name` |
-| `src/layouts/Base.astro` | default page title, description |
 | `src/pages/index.astro` | email `hello@yourname.com`, social links |
 | `public/images/` | six story images |
 | `public/covers/` | six project covers |
+
+---
+
+## Brand: monogram, intro, script switch
+
+- **`public/logo-deva.svg` / `logo-latin.svg`** — your two monograms, cropped from
+  the assignment PDFs. They are used as CSS masks, so they take the colour of
+  whatever they sit inside (black on paper, white in the inverted nav).
+- **Intro** — the blue field with the mark, then it lifts away. Pure CSS
+  animation, so it still clears itself if JavaScript fails. Plays once per tab;
+  `sessionStorage.intro-seen` controls that.
+- **`अ / A`** — top right of the nav. Swaps the monogram between Devanagari and
+  Latin, remembers the choice in `localStorage`, and crossfades over 0.7s. It
+  changes the mark only, not the copy.
+
+To change the default script, edit `data-script="deva"` on `<html>` in
+`src/layouts/Base.astro`.
 
 ---
 
@@ -100,11 +118,11 @@ Story images:
 
 1. Drop your file into `public/images/` (e.g. `portrait.jpg`).
 2. In `index.astro`, change `src="/images/01.svg"` to `src="/images/portrait.jpg"`.
-3. Delete `note="Image 01 â€” replace"` from that `<Media>` tag.
+3. Delete `note="Image 01 — replace"` from that `<Media>` tag.
 
 Project covers: change `cover:` in each `src/content/projects/*.md` file.
 
-Aim for 1600â€“2000 px wide. The blue duotone is done in CSS
+Aim for 1600–2000 px wide. The blue duotone is done in CSS
 (`mix-blend-mode: luminosity` over the blue background), so **any** photo turns
 blue automatically. To keep a photo in full colour, add this to `global.css`:
 
@@ -112,7 +130,7 @@ blue automatically. To keep a photo in full colour, add this to `global.css`:
 .media--colour img { mix-blend-mode: normal; filter: none; }
 ```
 
-and use `<Media ... class="media--colour" />` â€” or remove the blend rules from
+and use `<Media ... class="media--colour" />` — or remove the blend rules from
 `.media img` if you want every image in colour.
 
 ---
@@ -125,7 +143,7 @@ and use `<Media ... class="media--colour" />` â€” or remove the blend rules
 | Repo | `khushimore26/khushimore26.github.io` (public) |
 | Source | GitHub Actions, via `.github/workflows/deploy.yml` |
 | URL | https://khushimore26.github.io |
-| Cost | â‚¹0, no renewal, no card |
+| Cost | ₹0, no renewal, no card |
 
 The repo name `khushimore26.github.io` is what makes the site live at the
 root of the domain. If you rename it to anything else, set `base: '/new-name'`
@@ -134,7 +152,7 @@ in `astro.config.mjs` and update `site`.
 ### Custom domain later
 
 A `.me` domain from the GitHub Student Pack (Namecheap, 1 year free) can be
-attached for free: **Settings â†’ Pages â†’ Custom domain**, then add a `CNAME`
+attached for free: **Settings → Pages → Custom domain**, then add a `CNAME`
 file in `public/` containing just the domain. The domain itself is only free
 for the first year.
 

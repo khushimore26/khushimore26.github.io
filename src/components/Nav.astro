@@ -16,18 +16,34 @@ const isActive = (href: string) => {
 ---
 
 <header class="nav">
-  <a class="brand" href="/">Your Name</a>
+  <a class="brand" href="/" aria-label="Khushi More — home">
+    <span class="mark mark--deva" aria-hidden="true"></span>
+    <span class="mark mark--latin" aria-hidden="true"></span>
+  </a>
 
-  <nav class="nav__links" aria-label="Primary">
-    {links.map((link) => (
-      <a
-        class="nav__link"
-        href={link.href}
-        aria-current={isActive(link.href) ? 'page' : undefined}
-      >
-        {link.label}
-      </a>
-    ))}
-    <a class="nav__link" href="/#contact">Contact</a>
-  </nav>
+  <div class="nav__right">
+    <nav class="nav__links" aria-label="Primary">
+      {links.map((link) => (
+        <a
+          class="nav__link"
+          href={link.href}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a class="nav__link" href="/#contact">Contact</a>
+    </nav>
+
+    <button
+      class="lang"
+      type="button"
+      data-lang-toggle
+      aria-pressed="false"
+      aria-label="Switch logo between Devanagari and Latin"
+    >
+      <span class="lang__opt lang__opt--deva" aria-hidden="true">अ</span>
+      <span class="lang__opt lang__opt--latin" aria-hidden="true">A</span>
+    </button>
+  </div>
 </header>
