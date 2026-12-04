@@ -35,6 +35,30 @@ function mountReader(root: HTMLElement) {
     throw new Error('The Ukiyo-e reader is missing required controls.');
   }
 
+  let canvas: HTMLCanvasElement | null = null;
+
+  const resizeCanvasForDisplay = () => {
+    if (!canvas) {
+      throw new Error('The Ukiyo-e reader canvas could not be created.');
+    }
+
+    const bounds = canvas.getBoundingClientRect();
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    const width = Math.round(bounds.width * scale);
+    const height = Math.round(bounds.height * scale);
+
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+
+    const context = canvas.getContext('2d');
+    if (!context) {
+      throw new Error('The Ukiyo-e reader canvas context is unavailable.');
+    }
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+  };
+
   const pageFlip = new PageFlip(bookElement, {
     width: 595,
     height: 842,
@@ -66,12 +90,22 @@ function mountReader(root: HTMLElement) {
   });
 
   pageFlip.on('init', () => {
+    resizeCanvasForDisplay();
     updateControls(pageFlip.getCurrentPageIndex());
     progress.disabled = false;
     status.textContent = 'Use the arrows, swipe, or the page slider to explore.';
   });
 
   pageFlip.loadFromImages(pageImages);
+  canvas = bookElement.querySelector<HTMLCanvasElement>('canvas');
+  if (!canvas) {
+    throw new Error('The Ukiyo-e reader canvas could not be created.');
+  }
+  window.addEventListener(
+    'resize',
+    () => window.requestAnimationFrame(resizeCanvasForDisplay),
+    { passive: true },
+  );
 
   previous.addEventListener('click', () => pageFlip.flipPrev('top'));
   next.addEventListener('click', () => pageFlip.flipNext('top'));
