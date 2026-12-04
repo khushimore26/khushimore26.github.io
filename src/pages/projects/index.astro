@@ -22,7 +22,11 @@ const projects = (await getCollection('projects')).sort(
       >
         {projects.map((project, i) => (
           <a
-            class:list={['card', project.id === 'kopiko-a4-home-printers' && 'card--kopiko']}
+            class:list={[
+              'card',
+              project.id === 'kopiko-a4-home-printers' && 'card--kopiko',
+              project.id === 'slow-down-orca-pictogram' && 'card--orca',
+            ]}
             href={`/projects/${project.id}/`}
             data-reveal
           >

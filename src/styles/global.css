@@ -484,6 +484,17 @@ html.intro-skip .intro {
   mix-blend-mode: normal;
   transform: none;
 }
+.project-cover--orca .media--full {
+  height: auto;
+  aspect-ratio: 1208 / 859;
+  background: #053272;
+}
+.project-cover--orca .media img {
+  filter: none;
+  mix-blend-mode: normal;
+  object-fit: contain;
+  transform: none;
+}
 .media--tall {
   height: clamp(320px, 92vh, 1000px);
 }
@@ -557,6 +568,18 @@ html.intro-skip .intro {
   transform: none;
 }
 .card--kopiko:hover .media img {
+  transform: none;
+}
+.card--orca .media {
+  background: #053272;
+}
+.card--orca .media img {
+  filter: none;
+  mix-blend-mode: normal;
+  object-fit: contain;
+  transform: none;
+}
+.card--orca:hover .media img {
   transform: none;
 }
 .card__row {
@@ -696,10 +719,37 @@ html.intro-skip .intro {
   width: 100%;
   margin-left: 0;
 }
+.prose--orca {
+  width: 100%;
+  margin-left: 0;
+}
 .prose--kopiko > .body-xl,
 .prose--kopiko > div > * {
   width: min(62%, 900px);
   margin-left: 33.33%;
+}
+.prose--orca > .body-xl,
+.prose--orca > div > :not(.orca-process__figure) {
+  width: min(62%, 900px);
+  margin-left: 33.33%;
+}
+.orca-process__figure {
+  width: 100%;
+  margin-block: clamp(24px, 3vw, 42px);
+}
+.orca-process__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: none;
+  mix-blend-mode: normal;
+}
+.orca-process__figure figcaption {
+  max-width: 720px;
+  margin-top: 8px;
+  color: var(--grey);
+  font-size: clamp(11px, 0.8vw, 13px);
+  line-height: 1.4;
 }
 .kopiko-process__figure {
   margin-block: clamp(24px, 3vw, 42px);
@@ -922,6 +972,11 @@ html.intro-skip .intro {
   }
   .prose--kopiko > .body-xl,
   .prose--kopiko > div > * {
+    margin-left: 0;
+    width: 100%;
+  }
+  .prose--orca > .body-xl,
+  .prose--orca > div > :not(.orca-process__figure) {
     margin-left: 0;
     width: 100%;
   }
