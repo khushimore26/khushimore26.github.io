@@ -3,7 +3,7 @@ import { PageFlip, type PageFlipEvent } from 'page-flip';
 const pageImages = Array.from(
   { length: 8 },
   (_, index) =>
-    `/images/ukiyoe-flipbook/page-${String(index + 1).padStart(2, '0')}.jpg`,
+    `/images/ukiyoe-flipbook/page-${String(index + 1).padStart(2, '0')}.webp`,
 );
 
 function mountReader(root: HTMLElement) {

@@ -74,6 +74,29 @@ function mount(): Cleanup {
     Array.from(document.querySelectorAll<T>(sel));
   const noMotion = prefersReduced();
 
+  const preventMediaContextMenu = (event: MouseEvent) => {
+    if (
+      event.target instanceof Element &&
+      event.target.closest('img, canvas')
+    ) {
+      event.preventDefault();
+    }
+  };
+  const preventMediaDrag = (event: DragEvent) => {
+    if (
+      event.target instanceof Element &&
+      event.target.closest('img, canvas')
+    ) {
+      event.preventDefault();
+    }
+  };
+  document.addEventListener('contextmenu', preventMediaContextMenu, true);
+  document.addEventListener('dragstart', preventMediaDrag, true);
+  cleanups.push(() => {
+    document.removeEventListener('contextmenu', preventMediaContextMenu, true);
+    document.removeEventListener('dragstart', preventMediaDrag, true);
+  });
+
   const carouselWall = document.querySelector<HTMLElement>('[data-carousel-wall]');
   const carouselVideos = carouselWall
     ? Array.from(

@@ -16,5 +16,6 @@ const { src, alt = '', note, size = 'full', eager = false } = Astro.props;
     alt={alt}
     loading={eager ? 'eager' : 'lazy'}
     decoding="async"
+    draggable="false"
   />
 </figure>
