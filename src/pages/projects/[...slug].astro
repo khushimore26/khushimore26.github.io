@@ -75,13 +75,12 @@ const next = all[index + 1] ?? all[0];
       ]}>
         <p class="body-xl" data-split>{project.data.summary}</p>
         <div style="margin-top: clamp(28px, 4vw, 56px);">
-          <Content />
+          <Content components={{ KopikoStrategy }} />
         </div>
       </div>
     </div>
   </section>
 
-  {project.id === 'kopiko-a4-home-printers' && <KopikoStrategy />}
   {project.id === 'japanese-ukiyoe-impressionism' && <UkiyoeFlipbook />}
 
   <section class="section section--tight">

@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import mdx from '@astrojs/mdx';
 
 // ---------------------------------------------------------------------------
 // DEPLOYMENT
@@ -11,6 +12,7 @@ import { defineConfig } from 'astro/config';
 // ---------------------------------------------------------------------------
 
 export default defineConfig({
+  integrations: [mdx()],
   site: 'https://khushimore26.github.io',
   // base: '/repo-name',
   build: {
