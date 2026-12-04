@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Media from '../../components/Media.astro';
+import KopikoStrategy from '../../components/KopikoStrategy.astro';
 import UkiyoeFlipbook from '../../components/UkiyoeFlipbook.astro';
 import { getCollection, render } from 'astro:content';
 
@@ -80,6 +81,7 @@ const next = all[index + 1] ?? all[0];
     </div>
   </section>
 
+  {project.id === 'kopiko-a4-home-printers' && <KopikoStrategy />}
   {project.id === 'japanese-ukiyoe-impressionism' && <UkiyoeFlipbook />}
 
   <section class="section section--tight">
