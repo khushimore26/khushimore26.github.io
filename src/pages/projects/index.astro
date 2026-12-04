@@ -21,7 +21,11 @@ const projects = (await getCollection('projects')).sort(
         style="margin-top: clamp(40px, 6vw, 90px);"
       >
         {projects.map((project, i) => (
-          <a class="card" href={`/projects/${project.id}/`} data-reveal>
+          <a
+            class:list={['card', project.id === 'kopiko-a4-home-printers' && 'card--kopiko']}
+            href={`/projects/${project.id}/`}
+            data-reveal
+          >
             <Media src={project.data.cover} alt={project.data.title} size="half" />
             <div class="card__row">
               <span class="card__title">

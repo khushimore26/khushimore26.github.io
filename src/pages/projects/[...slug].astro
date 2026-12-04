@@ -55,11 +55,10 @@ const next = all[index + 1] ?? all[0];
     </div>
   </section>
 
-  <section class="section section--flush">
+  <section class:list={['section section--flush', project.id === 'kopiko-a4-home-printers' && 'project-cover--kopiko']}>
     <Media
       src={project.data.cover}
       alt={project.data.title}
-      note="Cover — replace"
       size="full"
       eager
     />
@@ -67,7 +66,11 @@ const next = all[index + 1] ?? all[0];
 
   <section class="section">
     <div class="content">
-      <div class="prose">
+      <div class:list={[
+        'prose',
+        project.id === 'batch-in-type' && 'prose--carousel',
+        project.id === 'kopiko-a4-home-printers' && 'prose--kopiko',
+      ]}>
         <p class="body-xl" data-split>{project.data.summary}</p>
         <div style="margin-top: clamp(28px, 4vw, 56px);">
           <Content />
