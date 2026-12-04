@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Media from '../../components/Media.astro';
+import UkiyoeFlipbook from '../../components/UkiyoeFlipbook.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -78,6 +79,8 @@ const next = all[index + 1] ?? all[0];
       </div>
     </div>
   </section>
+
+  {project.id === 'japanese-ukiyoe-impressionism' && <UkiyoeFlipbook />}
 
   <section class="section section--tight">
     <div class="content">

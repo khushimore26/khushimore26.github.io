@@ -1,0 +1,156 @@
+import { PageFlip, type PageFlipEvent } from 'page-flip';
+
+const pageImages = Array.from(
+  { length: 8 },
+  (_, index) =>
+    `/images/ukiyoe-flipbook/page-${String(index + 1).padStart(2, '0')}.jpg`,
+);
+
+function mountReader(root: HTMLElement) {
+  const bookElement = root.querySelector<HTMLElement>('[data-reader-book]');
+  const status = root.querySelector<HTMLElement>('[data-reader-status]');
+  const previous = root.querySelector<HTMLButtonElement>(
+    '[data-reader-previous]',
+  );
+  const next = root.querySelector<HTMLButtonElement>('[data-reader-next]');
+  const pageCount = root.querySelector<HTMLElement>(
+    '[data-reader-page-count]',
+  );
+  const progress = root.querySelector<HTMLInputElement>(
+    '[data-reader-progress]',
+  );
+  const fullscreen = root.querySelector<HTMLButtonElement>(
+    '[data-reader-fullscreen]',
+  );
+
+  if (
+    !bookElement ||
+    !status ||
+    !previous ||
+    !next ||
+    !pageCount ||
+    !progress ||
+    !fullscreen
+  ) {
+    throw new Error('The Ukiyo-e reader is missing required controls.');
+  }
+
+  const pageFlip = new PageFlip(bookElement, {
+    width: 595,
+    height: 842,
+    size: 'stretch',
+    minWidth: 250,
+    maxWidth: 1100,
+    minHeight: 350,
+    maxHeight: 1550,
+    showCover: true,
+    usePortrait: true,
+    flippingTime: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 250
+      : 800,
+    maxShadowOpacity: 0.35,
+    autoSize: false,
+    mobileScrollSupport: true,
+  });
+
+  const updateControls = (index: number) => {
+    const lastPage = pageFlip.getPageCount() - 1;
+    pageCount.textContent = `Page ${index + 1} of ${lastPage + 1}`;
+    progress.value = String(index);
+    previous.disabled = index <= 0;
+    next.disabled = index >= lastPage;
+  };
+
+  pageFlip.on('flip', (event: PageFlipEvent) => {
+    updateControls(Number(event.data));
+  });
+
+  pageFlip.on('init', () => {
+    updateControls(pageFlip.getCurrentPageIndex());
+    progress.disabled = false;
+    status.textContent = 'Use the arrows, swipe, or the page slider to explore.';
+  });
+
+  pageFlip.loadFromImages(pageImages);
+
+  previous.addEventListener('click', () => pageFlip.flipPrev('top'));
+  next.addEventListener('click', () => pageFlip.flipNext('top'));
+  progress.addEventListener('change', () => {
+    pageFlip.flip(Number(progress.value), 'top');
+  });
+
+  root.addEventListener('keydown', (event: KeyboardEvent) => {
+    if (
+      event.target instanceof HTMLInputElement ||
+      event.target instanceof HTMLButtonElement
+    ) {
+      return;
+    }
+
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      pageFlip.flipPrev('top');
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      pageFlip.flipNext('top');
+    }
+  });
+
+  const updateFullscreenLabel = () => {
+    const isFullscreen = document.fullscreenElement === root;
+    fullscreen.textContent = isFullscreen ? 'Exit full screen' : 'Full screen';
+    fullscreen.setAttribute(
+      'aria-label',
+      isFullscreen ? 'Exit full screen' : 'Enter full screen',
+    );
+    fullscreen.title = isFullscreen ? 'Exit full screen' : 'Enter full screen';
+  };
+
+  fullscreen.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement === root) {
+        await document.exitFullscreen();
+      } else {
+        await root.requestFullscreen();
+      }
+    } catch (error) {
+      console.error('Unable to change the Ukiyo-e reader full-screen mode.', error);
+      status.textContent =
+        'Full screen is unavailable in this browser. You can still read the book here or open the PDF.';
+    }
+  });
+
+  document.addEventListener('fullscreenchange', updateFullscreenLabel);
+}
+
+function mountReaderSafely(root: HTMLElement) {
+  try {
+    mountReader(root);
+  } catch (error) {
+    console.error('Unable to load the Ukiyo-e page-turning reader.', error);
+    const status = root.querySelector<HTMLElement>('[data-reader-status]');
+    if (status) {
+      status.textContent =
+        'The page-turning reader could not be loaded. Open the original PDF to continue.';
+    }
+  }
+}
+
+document.querySelectorAll<HTMLElement>('[data-ukiyoe-reader]').forEach((root) => {
+  if (!('IntersectionObserver' in window)) {
+    mountReaderSafely(root);
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        mountReaderSafely(root);
+      }
+    },
+    { rootMargin: '120px' },
+  );
+
+  observer.observe(root);
+});

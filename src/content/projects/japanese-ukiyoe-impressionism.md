@@ -29,7 +29,3 @@ The copies make influence visible, but they are not simply replicas. As the sour
 ## 05 — Conclusion
 
 The study frames Japanese influence on European art as an exchange across cultures, artists, technologies, and time. Imitation can be the starting point; transformation is what makes the idea new.
-
-## Research document
-
-The full research and image comparisons are in the [Japanese Ukiyo-e and Impressionism PDF](/documents/japanese-ukiyoe-impressionism.pdf).
