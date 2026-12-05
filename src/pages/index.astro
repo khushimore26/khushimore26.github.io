@@ -12,20 +12,20 @@ import Media from '../components/Media.astro';
 
 const beliefs = [
   {
+    title: 'Clarity is a form of respect.',
+    text: 'If a reader has to work to understand the page, the design has already failed. Understanding is the first thing I design for.',
+  },
+  {
     title: 'Watch before you ask.',
-    text: 'People are unreliable narrators of their own behaviour. They will tell you what they meant to do. Watch what they actually do.',
+    text: 'People are unreliable narrators of their own behaviour. The brief tells me what someone meant to do. Watching tells me what they do.',
   },
   {
-    title: 'Context is not a mood.',
-    text: 'It is the room, the light, the queue, the device, the person waiting behind. I design for the conditions the work will actually meet.',
+    title: 'Constraints are material.',
+    text: 'The budget, the printer, the deadline. I design with them, not around them. A constraint is information, not an obstacle.',
   },
   {
-    title: 'The gap is the work.',
-    text: 'Where behaviour and intention disagree, there is a design problem wearing the costume of a user error.',
-  },
-  {
-    title: 'Taste needs an argument.',
-    text: 'A choice I cannot defend is a preference, not a decision. I can tell you why the margin is that margin.',
+    title: 'Finish is part of the idea.',
+    text: 'The file names, the margins, the last two per cent. That is where a project becomes trustworthy — or does not.',
   },
 ];
 
@@ -46,16 +46,12 @@ const notes = [
 
 const process = [
   {
-    title: 'Watch',
-    text: 'Sit with the thing before opening a file. Who uses it, when, and what else is competing for their attention?',
+    title: 'Listen',
+    text: 'Understand the job before touching the page. Who is it for, what do they need to do, and what happens if they cannot?',
   },
   {
-    title: 'Notice',
-    text: 'Find the friction: the pause, the workaround, the step people do twice. That is where the design is failing quietly.',
-  },
-  {
-    title: 'Name',
-    text: 'Say the real problem in one sentence. Name the gap, not the symptom. The whole project can be argued against that sentence.',
+    title: 'Frame',
+    text: 'Turn what I have seen into one sentence I can design against. If I cannot write that sentence, I do not understand the job yet.',
   },
   {
     title: 'Shape',
@@ -63,11 +59,11 @@ const process = [
   },
   {
     title: 'Test',
-    text: 'Put it in front of someone who was not in the room. If they hesitate, the work is not finished. Their hesitation is data.',
+    text: 'Show it to someone who was not in the room. If they hesitate, the work is not finished. Their hesitation is data.',
   },
   {
     title: 'Hand over',
-    text: 'Files named, specs written, a system the next person can keep using. A project should end properly, not trail off.',
+    text: 'Clean files, written specs, and a system the next person can keep using. A project should end properly, not trail off.',
   },
 ];
 
@@ -146,12 +142,11 @@ const tools = [
     <div class="content">
       <div class="chapter__label" data-reveal>
         <span>Manifesto</span>
-        <em>(Three sentences)</em>
+        <em>(In one line)</em>
       </div>
 
       <p class="display--sm" data-split style="max-width: 19ch;">
-        Intention is the brief. Behaviour is the evidence. Design lives between
-        them.
+        Start with the job. Then make it beautiful.
       </p>
     </div>
   </section>
@@ -166,8 +161,12 @@ const tools = [
 
       <div class="offset-b">
         <p class="body-xl" data-split>
-          Nothing in the work is by accident. Every choice starts with
-          something I noticed.
+          Design is not decoration. It is the shape of a decision.
+        </p>
+        <p class="body-lg" data-split style="margin-top: 0.9em;">
+          Most of the work I care about does something ordinary and necessary:
+          helps someone find a room, understand a form, choose a book, trust a
+          brand. If it does that, it has earned the right to be beautiful.
         </p>
         <p class="body-lg" data-split style="margin-top: 0.9em;">
           I design for context. A poster is read standing up, in a hurry, beside
@@ -175,10 +174,9 @@ const tools = [
           waiting behind. The room decides more than the reference does.
         </p>
         <p class="body-lg" data-split style="margin-top: 0.9em;">
-          I look for the place where behaviour and intention disagree — the door
-          everyone pulls, the field everyone leaves blank, the instruction
-          nobody reads. That gap is usually the real brief. My job is to see it,
-          name it, and design the thing that closes it.
+          Nothing in the work is by accident. Every margin and every word is
+          there because of something I noticed — usually a gap between what was
+          intended and what actually happens.
         </p>
       </div>
     </div>
@@ -233,7 +231,7 @@ const tools = [
     <div class="content">
       <div class="chapter__label" data-reveal>
         <span>How I work</span>
-        <em>(Six steps, not a formula)</em>
+        <em>(Five steps, not a formula)</em>
       </div>
 
       <div class="process">
@@ -336,27 +334,26 @@ const tools = [
       <div class="why">
         <div class="why__item" data-reveal>
           <span class="mono">01</span>
-          <h3>I watch before I ask.</h3>
+          <h3>I ask first.</h3>
           <p>
-            I would rather spend an hour watching the thing being used than a
-            week guessing at it. The questions come after.
+            I would rather spend an hour understanding the job than a week
+            guessing at it. The questions are part of the work.
           </p>
         </div>
         <div class="why__item" data-reveal>
           <span class="mono">02</span>
-          <h3>I name the gap.</h3>
-          <p>
-            If the brief and the behaviour disagree, I will put both on the
-            table before we spend the budget. A polite disagreement early is
-            cheaper than a bad result later.
-          </p>
-        </div>
-        <div class="why__item" data-reveal>
-          <span class="mono">03</span>
           <h3>I finish.</h3>
           <p>
             Files are named, specs are written, and the thing works when I hand
             it over. No loose ends left for someone else to tidy.
+          </p>
+        </div>
+        <div class="why__item" data-reveal>
+          <span class="mono">03</span>
+          <h3>I say no.</h3>
+          <p>
+            If the brief is wrong, I will tell you before we spend the budget.
+            A polite disagreement early is cheaper than a bad result later.
           </p>
         </div>
       </div>
