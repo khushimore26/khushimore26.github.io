@@ -1042,9 +1042,6 @@ html[data-script="latin"] .intro__logo--deva {
   .nav__link:last-child {
     display: none;
   }
-  .nav__links .nav__link:not([aria-current="page"]):nth-child(1) {
-    display: none;
-  }
   .lang {
     margin-left: 12px;
   }
@@ -1257,4 +1254,269 @@ html[data-script="latin"] .intro__logo--deva {
     padding: 8px 10px;
     font-size: 10px;
   }
+}
+
+/* =========================================================
+   Practice page
+   ========================================================= */
+.hero--practice .hero__title {
+  /* "Practice" is one unbreakable word — keep it inside the frame */
+  font-size: clamp(70px, 17vw, 280px);
+}
+
+/* Beliefs */
+.creed {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 24px) clamp(24px, 5vw, 90px);
+}
+.creed__item {
+  border-top: 1px solid var(--ink);
+  padding-block: clamp(14px, 1.8vw, 22px) clamp(24px, 3vw, 40px);
+}
+.creed__index {
+  opacity: 0.55;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+.creed__title {
+  font-size: clamp(23px, 2.6vw, 40px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  max-width: 18ch;
+  margin-top: 0.45em;
+}
+.creed__text {
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.45;
+  color: var(--grey);
+  max-width: 44ch;
+  margin-top: 0.55em;
+}
+
+/* Process */
+.process {
+  border-bottom: 1px solid var(--ink);
+}
+.process__row {
+  display: grid;
+  grid-template-columns: 56px minmax(150px, 3fr) minmax(0, 6fr);
+  gap: clamp(14px, 3vw, 56px);
+  align-items: start;
+  border-top: 1px solid var(--ink);
+  padding-block: clamp(16px, 2.2vw, 28px);
+}
+.process__index {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  opacity: 0.55;
+  padding-top: 0.55em;
+}
+.process__title {
+  font-size: clamp(22px, 2.4vw, 38px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+.process__text {
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.45;
+  color: var(--grey);
+  max-width: 62ch;
+}
+
+/* About */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: start;
+}
+.about__media {
+  width: 100%;
+  max-width: 560px;
+}
+.about__facts {
+  margin-top: clamp(24px, 3.4vw, 46px);
+  border-top: 1px solid var(--ink);
+}
+.about__facts div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding-block: 10px;
+  border-bottom: 1px solid rgb(27 28 30 / 0.18);
+}
+.about__facts span:first-child {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+.about__facts span:last-child {
+  font-size: clamp(13px, 1vw, 16px);
+  text-align: right;
+}
+
+/* Domains — the oversized staggered block */
+.domains__intro {
+  max-width: 46ch;
+  color: var(--grey);
+  margin-bottom: clamp(26px, 4vw, 60px);
+}
+.domains {
+  overflow: hidden;
+}
+.domains__row {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(10px, 1.4vw, 24px);
+  padding-block: clamp(2px, 0.4vw, 8px);
+}
+.domains__no {
+  flex: none;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  opacity: 0.55;
+  transform: translateY(-0.5em);
+}
+.domains__name {
+  font-size: clamp(26px, 6.8vw, 112px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.domains__row:nth-child(2) {
+  margin-left: 8%;
+}
+.domains__row:nth-child(5) {
+  margin-left: 8%;
+}
+.domains__row:nth-child(6) {
+  margin-left: 22%;
+}
+
+/* Why */
+.why {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3.4vw, 50px);
+  margin-top: clamp(32px, 5vw, 72px);
+  border-top: 1px solid var(--ink);
+  padding-top: clamp(18px, 2.4vw, 30px);
+}
+.why__item .mono {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  opacity: 0.55;
+}
+.why__item h3 {
+  font-size: clamp(19px, 1.7vw, 26px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  margin-top: 0.5em;
+}
+.why__item p {
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.45;
+  margin-top: 0.55em;
+  max-width: 38ch;
+}
+
+/* CV */
+.cv {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 3.4vw, 54px);
+}
+.cv__col h3 {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.55;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 6px;
+}
+.cv__entry {
+  padding-block: 11px 13px;
+  border-bottom: 1px solid rgb(27 28 30 / 0.16);
+}
+.cv__entry strong {
+  display: block;
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.cv__entry span {
+  display: block;
+  font-size: clamp(11.5px, 0.85vw, 13.5px);
+  color: var(--grey);
+  margin-top: 3px;
+}
+.cv__list li {
+  padding-block: 7px;
+  border-bottom: 1px solid rgb(27 28 30 / 0.12);
+  font-size: clamp(13.5px, 1vw, 16.5px);
+  line-height: 1.35;
+}
+
+@media (max-width: 1100px) {
+  .cv {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .creed,
+  .about,
+  .why {
+    grid-template-columns: 1fr;
+  }
+  .about__media {
+    max-width: 100%;
+  }
+  .process__row {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .process__text {
+    grid-column: 2;
+  }
+  .domains__row:nth-child(2),
+  .domains__row:nth-child(5),
+  .domains__row:nth-child(6) {
+    margin-left: 0;
+  }
+  .why {
+    gap: 26px;
+  }
+  .why__item p {
+    max-width: 60ch;
+  }
+}
+@media (max-width: 640px) {
+  .cv {
+    grid-template-columns: 1fr;
+  }
+  .hero--practice .hero__title {
+    font-size: clamp(46px, 15.5vw, 96px);
+  }
+  .domains__no {
+    transform: none;
+    align-self: flex-start;
+    padding-top: 0.4em;
+  }
+}
+
+/* Section anchors clear the fixed nav */
+section[id] {
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+.section--blue .chapter__label em {
+  color: rgb(27 28 30 / 0.62);
 }
