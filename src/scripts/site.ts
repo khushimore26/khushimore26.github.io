@@ -352,16 +352,69 @@ function mount(): Cleanup {
     });
   }
 
-  /* Intro — hold the mark on blue, then hand the page over */
+  /* Intro — the mark holds on blue, then travels into the header as the page arrives */
   const intro = document.querySelector<HTMLElement>('.intro');
   const introSkipped = document.documentElement.classList.contains('intro-skip');
   if (intro && !noMotion && !introSkipped) {
-    lenis?.stop();
-    const release = window.setTimeout(() => lenis?.start(), 2600);
-    cleanups.push(() => {
-      window.clearTimeout(release);
-      lenis?.start();
-    });
+    const root = document.documentElement;
+    const brand = document.querySelector<HTMLElement>('.brand');
+    const script = root.dataset.script === 'latin' ? 'latin' : 'deva';
+    const logo = intro.querySelector<HTMLElement>(`.intro__logo--${script}`);
+    const mark = brand?.querySelector<HTMLElement>(`.mark--${script}`);
+    const bg = intro.querySelector<HTMLElement>('.intro__bg');
+
+    if (logo && brand && mark && bg) {
+      root.classList.add('intro-run');
+      lenis?.stop();
+
+      const from = logo.getBoundingClientRect();
+      const to = mark.getBoundingClientRect();
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        root.classList.remove('intro-run');
+        intro.style.display = 'none';
+        lenis?.start();
+      };
+
+      gsap.set(logo, {
+        position: 'fixed',
+        left: from.left,
+        top: from.top,
+        width: from.width,
+        height: from.height,
+        margin: 0,
+        transform: 'none',
+      });
+
+      const tl = gsap.timeline({
+        delay: 1.15,
+        defaults: { ease: 'power3.inOut' },
+        onComplete: finish,
+      });
+      tl.to(bg, { yPercent: -100, duration: 1.15 }, 0).to(
+        logo,
+        {
+          left: to.left,
+          top: to.top,
+          width: to.width,
+          height: to.height,
+          duration: 1.15,
+        },
+        0,
+      );
+
+      // Safety net: never leave the page covered.
+      const safety = window.setTimeout(finish, 4200);
+      cleanups.push(() => {
+        window.clearTimeout(safety);
+        tl.kill();
+        finish();
+      });
+    } else {
+      intro.style.display = 'none';
+    }
   }
   try {
     sessionStorage.setItem('intro-seen', '1');
