@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="Blog — Khushi More"
+  description="Journal notes and visual essays by Khushi More."
+>
+  <section class="journal-intro section">
+    <div class="content">
+      <div class="chapter__label" data-reveal>
+        <span>Notes & observations</span>
+        <em>01</em>
+      </div>
+      <h1 class="display journal-intro__title" data-split>Blog</h1>
+      <p class="body-xl journal-intro__summary" data-split>
+        A journal of things I notice, make, and keep thinking about.
+      </p>
+    </div>
+  </section>
+
+  <article class="journal-entry" id="a-world-through-my-lens">
+    <header class="journal-entry__head">
+      <div class="content">
+        <p class="mono">Photography <span aria-hidden="true">·</span> 2026</p>
+        <h2 class="display--sm" data-split>A world through my lens</h2>
+        <p class="body-lg">
+          On unfamiliar places, fleeting movement, and learning to look again.
+        </p>
+      </div>
+    </header>
+
+    <figure class="journal-entry__lead">
+      <img
+        src="/images/photography-book/page-03.jpg"
+        alt="Birds lifting into flight, photographed for A World Through My Lens"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class="content">A moment that lasted only a few seconds.</figcaption>
+    </figure>
+
+    <div class="content journal-entry__body">
+      <p class="body-xl">
+        It took me to unfamiliar places, introduced me to new perspectives, and
+        taught me to look beyond what was immediately in front of me.
+      </p>
+      <p>
+        Somewhere along the way, I stopped simply looking at the world and
+        started seeing it differently. That became the thread running through
+        this photo book: not one subject or destination, but the small moments
+        that made me pause.
+      </p>
+
+      <blockquote>
+        “A collection of moments, discoveries &amp; perspectives.”
+      </blockquote>
+
+      <p>
+        The pages move between birds in motion, light on water, portraits, a
+        print workshop, and objects in a museum. Each asks for a slightly
+        different kind of attention. Some moments are quiet; others disappear
+        almost as soon as they arrive.
+      </p>
+    </div>
+
+    <div class="journal-entry__pair">
+      <figure>
+        <img
+          src="/images/photography-book/page-08.jpg"
+          alt="Late light scattered across the surface of the water"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Light changing on the water.</figcaption>
+      </figure>
+      <figure>
+        <img
+          src="/images/photography-book/page-14.jpg"
+          alt="Inside a print workshop, with a large press in the foreground"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>A workshop, seen between moments of work.</figcaption>
+      </figure>
+    </div>
+
+    <div class="content journal-entry__body">
+      <p>
+        I kept both stillness and blur. A sharp photograph can hold detail; a
+        blurred one can hold the feeling of movement. Together, they remind me
+        that looking is not always about making everything perfectly clear.
+      </p>
+      <p>
+        This book is a record of what caught my attention, and an invitation to
+        spend a little longer with it.
+      </p>
+      <a class="link-lg" href="/photography/">
+        Explore the photo book <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </article>
+
+  <footer class="footer">
+    <span>© {new Date().getFullYear()} Khushi More</span>
+    <span><a href="/">Back to my story</a></span>
+  </footer>
+</Base>

@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import PhotographyBook from '../../components/PhotographyBook.astro';
+---
+
+<Base
+  title="Photography — Khushi More"
+  description="A photographic book by Khushi More: moments, discoveries and perspectives, presented as an interactive page-turning reader."
+>
+  <section class="photography-intro section">
+    <div class="content">
+      <div class="chapter__label" data-reveal>
+        <span>Visual journal</span>
+        <em>(2026)</em>
+      </div>
+      <h1 class="display photography-intro__title" data-split>Photography</h1>
+      <p class="body-xl photography-intro__summary" data-split>
+        A collection of moments, discoveries and perspectives — gathered into a
+        book called <em>A World Through My Lens</em>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--flush photography-image">
+    <figure>
+      <img
+        src="/images/photography-book/page-10.jpg"
+        alt="A portrait from A World Through My Lens"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <figcaption class="content">
+        A moment from the photo book.
+      </figcaption>
+    </figure>
+  </section>
+
+  <PhotographyBook />
+
+  <section class="section section--tight photography-foot">
+    <div class="content">
+      <a class="next-project" href="/blog/">
+        <span class="mono">From the journal →</span>
+        <span class="display--sm">Read the blog</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© {new Date().getFullYear()} Khushi More</span>
+    <span><a href="/projects/">All projects</a></span>
+  </footer>
+</Base>
