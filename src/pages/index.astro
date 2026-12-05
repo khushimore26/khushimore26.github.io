@@ -12,31 +12,50 @@ import Media from '../components/Media.astro';
 
 const beliefs = [
   {
-    title: 'Clarity is a form of respect.',
-    text: 'If a reader has to work to understand the page, the design has already failed. Understanding is the first thing I design for.',
+    title: 'Watch before you ask.',
+    text: 'People are unreliable narrators of their own behaviour. They will tell you what they meant to do. Watch what they actually do.',
   },
   {
-    title: 'The brief is a question.',
-    text: 'A brief says what someone is trying to do. It rarely says what the answer is. My job starts where the brief stops.',
+    title: 'Context is not a mood.',
+    text: 'It is the room, the light, the queue, the device, the person waiting behind. I design for the conditions the work will actually meet.',
   },
   {
-    title: 'Constraints are material.',
-    text: 'The budget, the printer, the deadline. I design with them, not around them. A constraint is information, not an obstacle.',
+    title: 'The gap is the work.',
+    text: 'Where behaviour and intention disagree, there is a design problem wearing the costume of a user error.',
   },
   {
-    title: 'Finish is part of the idea.',
-    text: 'The file names, the margins, the last two per cent. That is where a project becomes trustworthy — or does not.',
+    title: 'Taste needs an argument.',
+    text: 'A choice I cannot defend is a preference, not a decision. I can tell you why the margin is that margin.',
+  },
+];
+
+const notes = [
+  {
+    title: 'The bin is where the litter is.',
+    text: 'Not where the plan says it should go. Put it where people already drop things and the ground stays clean.',
+  },
+  {
+    title: 'The floor argues with the sign.',
+    text: 'People follow the worn path, the taped line, the person ahead of them. If the space disagrees with the sign, the space wins.',
+  },
+  {
+    title: 'The form is not being filled in wrong.',
+    text: 'When everyone skips the same field, that is not carelessness. The question does not fit the moment it is asked in.',
   },
 ];
 
 const process = [
   {
-    title: 'Listen',
-    text: 'Understand the job before touching the page. Who is it for, what do they need to do, and what happens if they cannot?',
+    title: 'Watch',
+    text: 'Sit with the thing before opening a file. Who uses it, when, and what else is competing for their attention?',
   },
   {
-    title: 'Frame',
-    text: 'Turn the brief into one sentence I can design against. If I cannot write that sentence, I do not understand the job yet.',
+    title: 'Notice',
+    text: 'Find the friction: the pause, the workaround, the step people do twice. That is where the design is failing quietly.',
+  },
+  {
+    title: 'Name',
+    text: 'Say the real problem in one sentence. Name the gap, not the symptom. The whole project can be argued against that sentence.',
   },
   {
     title: 'Shape',
@@ -44,11 +63,11 @@ const process = [
   },
   {
     title: 'Test',
-    text: 'Show it to someone who was not in the room. If they hesitate, the work is not finished. Their confusion is data.',
+    text: 'Put it in front of someone who was not in the room. If they hesitate, the work is not finished. Their hesitation is data.',
   },
   {
     title: 'Hand over',
-    text: 'Clean files, written specs, and a system the next person can keep using. A project should end properly, not trail off.',
+    text: 'Files named, specs written, a system the next person can keep using. A project should end properly, not trail off.',
   },
 ];
 
@@ -102,7 +121,7 @@ const tools = [
 
 <Base
   title="Practice — Khushi More"
-  description="Khushi More is a graphic designer working across type, image and motion. Purpose, beliefs, process, domains and CV."
+  description="Khushi More is a graphic designer working across type, image and motion. She designs from observation — the gap between what people intend and what they do."
 >
   <!-- ================= HERO ================= -->
   <section class="hero hero--practice">
@@ -115,8 +134,8 @@ const tools = [
 
     <div class="hero__foot">
       <p class="hero__intro">
-        I design for clarity first, beauty second. This is the long way round:
-        what I believe, how I work, and what I make.
+        I design from what people actually do, not what they say they do.
+        Most of the work is noticing the difference.
       </p>
       <span class="hero__scroll mono">Scroll ↓</span>
     </div>
@@ -127,11 +146,12 @@ const tools = [
     <div class="content">
       <div class="chapter__label" data-reveal>
         <span>Manifesto</span>
-        <em>(In one line)</em>
+        <em>(Three sentences)</em>
       </div>
 
       <p class="display--sm" data-split style="max-width: 19ch;">
-        Start with the job. Then make it beautiful.
+        Intention is the brief. Behaviour is the evidence. Design lives between
+        them.
       </p>
     </div>
   </section>
@@ -146,17 +166,19 @@ const tools = [
 
       <div class="offset-b">
         <p class="body-xl" data-split>
-          Design is not decoration. It is the shape of a decision.
+          Nothing in the work is by accident. Every choice starts with
+          something I noticed.
         </p>
         <p class="body-lg" data-split style="margin-top: 0.9em;">
-          Most of the work I care about does something ordinary and necessary:
-          helps someone find a room, understand a form, choose a book, trust a
-          brand. If it does that, it has earned the right to be beautiful.
+          I design for context. A poster is read standing up, in a hurry, beside
+          nine others. A form is filled in a queue, on a phone, with someone
+          waiting behind. The room decides more than the reference does.
         </p>
         <p class="body-lg" data-split style="margin-top: 0.9em;">
-          I am a graphic designer finishing an M.Des in 2026. Before design I
-          studied business, which is why I ask what a thing is for before I ask
-          what it should look like.
+          I look for the place where behaviour and intention disagree — the door
+          everyone pulls, the field everyone leaves blank, the instruction
+          nobody reads. That gap is usually the real brief. My job is to see it,
+          name it, and design the thing that closes it.
         </p>
       </div>
     </div>
@@ -182,12 +204,36 @@ const tools = [
     </div>
   </section>
 
+  <!-- ================= FIELD NOTES ================= -->
+  <section class="section" id="notes">
+    <div class="content">
+      <div class="chapter__label" data-reveal>
+        <span>Field notes</span>
+        <em>(What I look for)</em>
+      </div>
+
+      <div class="notes">
+        {notes.map((note, i) => (
+          <div class="notes__item" data-reveal>
+            <span class="mono">0{i + 1}</span>
+            <h2>{note.title}</h2>
+            <p>{note.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="notes__foot" data-reveal>
+        The tools got faster. Noticing did not.
+      </p>
+    </div>
+  </section>
+
   <!-- ================= PROCESS ================= -->
   <section class="section" id="process">
     <div class="content">
       <div class="chapter__label" data-reveal>
         <span>How I work</span>
-        <em>(Five steps, not a formula)</em>
+        <em>(Six steps, not a formula)</em>
       </div>
 
       <div class="process">
@@ -227,8 +273,13 @@ const tools = [
           </p>
           <p class="body-lg" data-split style="margin-top: 0.9em;">
             I work independently, with a small number of clients at a time. Most
-            of my projects begin with a conversation about what a thing is for,
-            and end with a system someone else can keep using.
+            projects begin with a conversation about what a thing is for, and a
+            long look at how it is used now.
+          </p>
+          <p class="body-lg" data-split style="margin-top: 0.9em;">
+            Before design I studied business, which taught me to ask what a
+            thing costs, who it is for, and what happens if it fails. I read the
+            room before I open a file.
           </p>
           <p class="body-lg" data-split style="margin-top: 0.9em;">
             The work is quiet on purpose. I would rather make something plain
@@ -285,26 +336,27 @@ const tools = [
       <div class="why">
         <div class="why__item" data-reveal>
           <span class="mono">01</span>
-          <h3>I ask first.</h3>
+          <h3>I watch before I ask.</h3>
           <p>
-            I would rather spend an hour understanding the job than a week
-            guessing at it. The questions are part of the work.
+            I would rather spend an hour watching the thing being used than a
+            week guessing at it. The questions come after.
           </p>
         </div>
         <div class="why__item" data-reveal>
           <span class="mono">02</span>
-          <h3>I finish.</h3>
+          <h3>I name the gap.</h3>
           <p>
-            Files are named, specs are written, and the thing works when I hand
-            it over. No loose ends left for someone else to tidy.
+            If the brief and the behaviour disagree, I will put both on the
+            table before we spend the budget. A polite disagreement early is
+            cheaper than a bad result later.
           </p>
         </div>
         <div class="why__item" data-reveal>
           <span class="mono">03</span>
-          <h3>I say no.</h3>
+          <h3>I finish.</h3>
           <p>
-            If the brief is wrong, I will tell you before we spend the budget.
-            A polite disagreement early is cheaper than a bad result later.
+            Files are named, specs are written, and the thing works when I hand
+            it over. No loose ends left for someone else to tidy.
           </p>
         </div>
       </div>
