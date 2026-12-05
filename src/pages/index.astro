@@ -10,60 +10,41 @@ import Media from '../components/Media.astro';
  * - /images/01.svg (portrait)
  */
 
-const beliefs = [
-  {
-    title: 'Clarity is a form of respect.',
-    text: 'If a reader has to work to understand the page, the design has already failed. Understanding is the first thing I design for.',
-  },
-  {
-    title: 'Watch before you ask.',
-    text: 'People are unreliable narrators of their own behaviour. The brief tells me what someone meant to do. Watching tells me what they do.',
-  },
-  {
-    title: 'Constraints are material.',
-    text: 'The budget, the printer, the deadline. I design with them, not around them. A constraint is information, not an obstacle.',
-  },
-  {
-    title: 'Finish is part of the idea.',
-    text: 'The file names, the margins, the last two per cent. That is where a project becomes trustworthy — or does not.',
-  },
-];
-
 const notes = [
   {
     title: 'The bin is where the litter is.',
-    text: 'Not where the plan says it should go. Put it where people already drop things and the ground stays clean.',
+    text: 'Not where the plan says. Where people already drop things.',
   },
   {
     title: 'The floor argues with the sign.',
-    text: 'People follow the worn path, the taped line, the person ahead of them. If the space disagrees with the sign, the space wins.',
+    text: 'People follow the worn path. The space usually wins.',
   },
   {
     title: 'The form is not being filled in wrong.',
-    text: 'When everyone skips the same field, that is not carelessness. The question does not fit the moment it is asked in.',
+    text: 'When everyone skips the same field, the question does not fit the moment.',
   },
 ];
 
 const process = [
   {
-    title: 'Listen',
-    text: 'Understand the job before touching the page. Who is it for, what do they need to do, and what happens if they cannot?',
+    title: 'Read',
+    text: 'The brief is one version of the problem. I go and look at the real one: who uses this, when, and what they do instead.',
   },
   {
-    title: 'Frame',
-    text: 'Turn what I have seen into one sentence I can design against. If I cannot write that sentence, I do not understand the job yet.',
+    title: 'Name',
+    text: 'One sentence we can argue against. If I cannot write it, I do not understand the job.',
   },
   {
-    title: 'Shape',
-    text: 'Work wide first — thumbnails, type tests, rough systems — then narrow until the answer is obvious rather than clever.',
+    title: 'Make',
+    text: 'Wide first, then narrow. The first idea is rarely the answer. The fifth is closer.',
   },
   {
-    title: 'Test',
-    text: 'Show it to someone who was not in the room. If they hesitate, the work is not finished. Their hesitation is data.',
+    title: 'Prove',
+    text: 'Put it in front of people who were not in the room. Hesitation is the most honest feedback there is.',
   },
   {
-    title: 'Hand over',
-    text: 'Clean files, written specs, and a system the next person can keep using. A project should end properly, not trail off.',
+    title: 'Leave',
+    text: 'Files, specs, a system your team can keep using. Then I get out of the way.',
   },
 ];
 
@@ -130,8 +111,8 @@ const tools = [
 
     <div class="hero__foot">
       <p class="hero__intro">
-        I design from what people actually do, not what they say they do.
-        Most of the work is noticing the difference.
+        I design from what people do, not what they say they’ll do. The
+        difference is usually the work.
       </p>
       <span class="hero__scroll mono">Scroll ↓</span>
     </div>
@@ -164,40 +145,15 @@ const tools = [
           Design is not decoration. It is the shape of a decision.
         </p>
         <p class="body-lg" data-split style="margin-top: 0.9em;">
-          Most of the work I care about does something ordinary and necessary:
-          helps someone find a room, understand a form, choose a book, trust a
-          brand. If it does that, it has earned the right to be beautiful.
-        </p>
-        <p class="body-lg" data-split style="margin-top: 0.9em;">
           I design for context. A poster is read standing up, in a hurry, beside
           nine others. A form is filled in a queue, on a phone, with someone
           waiting behind. The room decides more than the reference does.
         </p>
         <p class="body-lg" data-split style="margin-top: 0.9em;">
-          Nothing in the work is by accident. Every margin and every word is
-          there because of something I noticed — usually a gap between what was
-          intended and what actually happens.
+          Nothing is by accident. The useful part is usually a gap between what
+          was intended and what actually happens. I look for it, name it, and
+          design across it.
         </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= BELIEFS ================= -->
-  <section class="section" id="beliefs">
-    <div class="content">
-      <div class="chapter__label" data-reveal>
-        <span>What I believe</span>
-        <em>(Four working beliefs)</em>
-      </div>
-
-      <div class="creed">
-        {beliefs.map((belief, i) => (
-          <div class="creed__item" data-reveal>
-            <span class="mono creed__index">0{i + 1}</span>
-            <h2 class="creed__title">{belief.title}</h2>
-            <p class="creed__text">{belief.text}</p>
-          </div>
-        ))}
       </div>
     </div>
   </section>
@@ -231,7 +187,7 @@ const tools = [
     <div class="content">
       <div class="chapter__label" data-reveal>
         <span>How I work</span>
-        <em>(Five steps, not a formula)</em>
+        <em>(Not a formula)</em>
       </div>
 
       <div class="process">
@@ -266,30 +222,18 @@ const tools = [
 
         <div class="about__body">
           <p class="body-xl" data-split>
-            I am Khushi More, a graphic designer working across type, image and
+            I’m Khushi More — a graphic designer working across type, image and
             motion.
           </p>
           <p class="body-lg" data-split style="margin-top: 0.9em;">
-            I work independently, with a small number of clients at a time. Most
-            projects begin with a conversation about what a thing is for, and a
-            long look at how it is used now.
+            I studied business before design, which is why I ask what a thing
+            costs, who it’s for, and what happens if it fails. I work
+            independently, with a few clients at a time.
           </p>
           <p class="body-lg" data-split style="margin-top: 0.9em;">
-            Before design I studied business, which taught me to ask what a
-            thing costs, who it is for, and what happens if it fails. I read the
-            room before I open a file.
+            The work is quiet on purpose. I’d rather make something plain that
+            works than something impressive that doesn’t.
           </p>
-          <p class="body-lg" data-split style="margin-top: 0.9em;">
-            The work is quiet on purpose. I would rather make something plain
-            that works than something impressive that does not.
-          </p>
-
-          <div class="about__facts" data-reveal>
-            <div><span>Based in</span><span>India — working anywhere</span></div>
-            <div><span>Studying</span><span>M.Des, Graphic Design · 2026</span></div>
-            <div><span>Practice</span><span>Independent</span></div>
-            <div><span>Availability</span><span>Select projects</span></div>
-          </div>
         </div>
       </div>
     </div>
@@ -302,11 +246,6 @@ const tools = [
         <span>Domains</span>
         <em>(Where the work lands)</em>
       </div>
-
-      <p class="body-lg domains__intro" data-reveal>
-        Not a menu of services. These are the areas the work keeps returning
-        to — alone, or in combination.
-      </p>
 
       <div class="domains">
         {domains.map((domain, i) => (
@@ -324,37 +263,31 @@ const tools = [
     <div class="content">
       <div class="chapter__label" data-reveal>
         <span>Why work with me</span>
-        <em>(The honest version)</em>
+        <em>(The short answer)</em>
       </div>
 
-      <p class="display--sm" data-split style="max-width: 16ch;">
-        Fewer projects, more attention.
+      <p class="display--sm" data-split style="max-width: 15ch;">
+        You’re too close to it. That’s my job.
+      </p>
+
+      <p class="why__lead" data-reveal>
+        I look at what people do when no one is asking them — where they pause,
+        what they skip, the route they take instead. That is usually where the
+        real brief is. I name it, then design the shortest way across.
       </p>
 
       <div class="why">
         <div class="why__item" data-reveal>
           <span class="mono">01</span>
-          <h3>I ask first.</h3>
-          <p>
-            I would rather spend an hour understanding the job than a week
-            guessing at it. The questions are part of the work.
-          </p>
+          <h3>A brief worth arguing about.</h3>
         </div>
         <div class="why__item" data-reveal>
           <span class="mono">02</span>
-          <h3>I finish.</h3>
-          <p>
-            Files are named, specs are written, and the thing works when I hand
-            it over. No loose ends left for someone else to tidy.
-          </p>
+          <h3>A design that can explain itself.</h3>
         </div>
         <div class="why__item" data-reveal>
           <span class="mono">03</span>
-          <h3>I say no.</h3>
-          <p>
-            If the brief is wrong, I will tell you before we spend the budget.
-            A polite disagreement early is cheaper than a bad result later.
-          </p>
+          <h3>A handover that doesn’t need me.</h3>
         </div>
       </div>
     </div>
@@ -429,7 +362,7 @@ const tools = [
 
           <h3 style="margin-top: 1.6em;">Based in</h3>
           <ul>
-            <li>India — working anywhere</li>
+            <li>India</li>
           </ul>
         </div>
 
