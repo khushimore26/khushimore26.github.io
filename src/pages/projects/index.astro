@@ -29,6 +29,7 @@ const projects = (await getCollection('projects')).sort(
               'card',
               project.id === 'kopiko-a4-home-printers' && 'card--kopiko',
               project.id === 'slow-down-orca-pictogram' && 'card--orca',
+              project.id === 'be-print-ready' && 'card--be-print-ready',
             ]}
             href={`/projects/${project.id}/`}
             data-reveal

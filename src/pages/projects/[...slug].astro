@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Media from '../../components/Media.astro';
 import KopikoStrategy from '../../components/KopikoStrategy.astro';
 import UkiyoeFlipbook from '../../components/UkiyoeFlipbook.astro';
+import BePrintReadyFlipbook from '../../components/BePrintReadyFlipbook.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -61,6 +62,7 @@ const next = all[index + 1] ?? all[0];
     'section section--flush',
     project.id === 'kopiko-a4-home-printers' && 'project-cover--kopiko',
     project.id === 'slow-down-orca-pictogram' && 'project-cover--orca',
+    project.id === 'be-print-ready' && 'project-cover--be-print-ready',
   ]}>
     <Media
       src={project.data.cover}
@@ -77,6 +79,7 @@ const next = all[index + 1] ?? all[0];
         project.id === 'batch-in-type' && 'prose--carousel',
         project.id === 'kopiko-a4-home-printers' && 'prose--kopiko',
         project.id === 'slow-down-orca-pictogram' && 'prose--orca',
+        project.id === 'be-print-ready' && 'prose--be-print-ready',
       ]}>
         <p class="body-xl" data-split>{project.data.summary}</p>
         <div style="margin-top: clamp(28px, 4vw, 56px);">
@@ -87,6 +90,7 @@ const next = all[index + 1] ?? all[0];
   </section>
 
   {project.id === 'japanese-ukiyoe-impressionism' && <UkiyoeFlipbook />}
+  {project.id === 'be-print-ready' && <BePrintReadyFlipbook />}
 
   <section class="section section--tight">
     <div class="content">

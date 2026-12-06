@@ -1,0 +1,81 @@
+<section class="ukiyoe-reader-section be-print-ready-reader-section" aria-labelledby="be-print-ready-reader-title">
+  <div
+    class="ukiyoe-reader be-print-ready-reader"
+    data-be-print-ready-reader
+    role="region"
+    aria-label="Interactive 17-page Be Print Ready process document"
+    tabindex="0"
+  >
+    <header class="ukiyoe-reader__header">
+      <div>
+        <p class="ukiyoe-reader__eyebrow">The process document</p>
+        <h2 id="be-print-ready-reader-title">Be Print Ready</h2>
+      </div>
+      <a
+        class="ukiyoe-reader__pdf"
+        href="/documents/be-print-ready-design-process.pdf"
+        target="_blank"
+        rel="noreferrer"
+      >
+        Open PDF <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <div class="ukiyoe-reader__stage">
+      <button
+        class="ukiyoe-reader__arrow"
+        type="button"
+        aria-label="Previous page"
+        data-reader-previous
+        disabled
+      >←</button>
+      <div class="ukiyoe-reader__book-wrap be-print-ready-reader__book-wrap">
+        <div
+          class="ukiyoe-reader__book"
+          data-reader-book
+          role="img"
+          aria-label="17-page Be Print Ready research and process document by Khushi More"
+        ></div>
+      </div>
+      <button
+        class="ukiyoe-reader__arrow"
+        type="button"
+        aria-label="Next page"
+        data-reader-next
+        disabled
+      >→</button>
+    </div>
+
+    <div class="ukiyoe-reader__status" data-reader-status role="status" aria-live="polite">
+      Loading the page-turning reader…
+    </div>
+
+    <div class="ukiyoe-reader__toolbar">
+      <span class="ukiyoe-reader__page-count" data-reader-page-count>Page 1 of 17</span>
+      <label class="ukiyoe-reader__progress">
+        <span class="ukiyoe-reader__visually-hidden">Go to page</span>
+        <input
+          type="range"
+          min="0"
+          max="16"
+          step="1"
+          value="0"
+          aria-label="Go to page"
+          data-reader-progress
+          disabled
+        />
+      </label>
+      <button
+        class="ukiyoe-reader__fullscreen"
+        type="button"
+        data-reader-fullscreen
+        aria-label="Enter full screen"
+        title="Enter full screen"
+      >Full screen</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/be-print-ready-flipbook';
+</script>
