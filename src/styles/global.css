@@ -1399,7 +1399,7 @@ html[data-script="latin"] .intro__logo--deva {
     aspect-ratio: 595 / 420;
   }
   .ukiyoe-reader__book-wrap.be-print-ready-reader__book-wrap {
-    aspect-ratio: 595 / 420;
+    aspect-ratio: 643.3 / 889.9;
   }
 }
 
@@ -1473,6 +1473,9 @@ html[data-script="latin"] .intro__logo--deva {
 .ukiyoe-reader__book-wrap {
   width: min(100%, 1080px, 110vh);
   aspect-ratio: 1.414 / 1;
+}
+.be-print-ready-reader__book-wrap {
+  aspect-ratio: 1286.6 / 889.9;
 }
 .ukiyoe-reader__book {
   width: 100%;

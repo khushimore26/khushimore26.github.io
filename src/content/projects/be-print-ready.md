@@ -16,6 +16,8 @@ I wanted to make a book that did more than explain print production. It should b
 
 The accompanying process document records how I researched and designed the book. Its 17 landscape pages show the cover idea, my photographs, print experiments and production decisions.
 
+<p><a href="/documents/be-print-ready-design-process.pdf" target="_blank" rel="noreferrer">Open the separate 17-page research and process document ↗</a></p>
+
 <figure class="be-print-ready__figure">
   <img src="/images/be-print-ready/page-02.webp" alt="Project overview showing the six chapters, page count, image count, trim size, paper and binding." loading="lazy" decoding="async" />
   <figcaption>The brief, structure and physical specifications in one view.</figcaption>

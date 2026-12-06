@@ -1,9 +1,9 @@
 import { PageFlip, type PageFlipEvent } from 'page-flip';
 
 const pageImages = Array.from(
-  { length: 17 },
+  { length: 66 },
   (_, index) =>
-    `/images/be-print-ready/page-${String(index + 1).padStart(2, '0')}.webp`,
+    `/images/be-print-ready/book-page-${String(index + 1).padStart(2, '0')}.webp`,
 );
 
 function mountReader(root: HTMLElement) {
@@ -32,13 +32,13 @@ function mountReader(root: HTMLElement) {
     !progress ||
     !fullscreen
   ) {
-    throw new Error('The Be Print Ready reader is missing required controls.');
+    throw new Error('The Be Print Ready book is missing required controls.');
   }
 
   let canvas: HTMLCanvasElement | null = null;
   const resizeCanvas = () => {
     if (!canvas) {
-      throw new Error('The Be Print Ready reader canvas could not be created.');
+      throw new Error('The Be Print Ready book canvas could not be created.');
     }
 
     const bounds = canvas.getBoundingClientRect();
@@ -53,19 +53,19 @@ function mountReader(root: HTMLElement) {
 
     const context = canvas.getContext('2d');
     if (!context) {
-      throw new Error('The Be Print Ready reader canvas context is unavailable.');
+      throw new Error('The Be Print Ready book canvas context is unavailable.');
     }
     context.setTransform(scale, 0, 0, scale, 0, 0);
   };
 
   const pageFlip = new PageFlip(bookElement, {
-    width: 595,
-    height: 420,
+    width: 643,
+    height: 890,
     size: 'stretch',
     minWidth: 250,
     maxWidth: 1100,
-    minHeight: 176,
-    maxHeight: 780,
+    minHeight: 346,
+    maxHeight: 1550,
     showCover: true,
     usePortrait: true,
     flippingTime: window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -92,13 +92,13 @@ function mountReader(root: HTMLElement) {
     resizeCanvas();
     updateControls(pageFlip.getCurrentPageIndex());
     progress.disabled = false;
-    status.textContent = 'Use the arrows, swipe, or page slider to turn the pages.';
+    status.textContent = 'Use the arrows, swipe, or page slider to turn the book.';
   });
 
   pageFlip.loadFromImages(pageImages);
   canvas = bookElement.querySelector<HTMLCanvasElement>('canvas');
   if (!canvas) {
-    throw new Error('The Be Print Ready reader canvas could not be created.');
+    throw new Error('The Be Print Ready book canvas could not be created.');
   }
 
   window.addEventListener(
@@ -148,7 +148,7 @@ function mountReader(root: HTMLElement) {
       }
     } catch (error) {
       console.error(
-        'Unable to change the Be Print Ready reader full-screen mode.',
+        'Unable to change the Be Print Ready book full-screen mode.',
         error,
       );
       status.textContent =
@@ -163,11 +163,11 @@ function mountReaderSafely(root: HTMLElement) {
   try {
     mountReader(root);
   } catch (error) {
-    console.error('Unable to load the Be Print Ready page-turning reader.', error);
+    console.error('Unable to load the Be Print Ready page-turning book.', error);
     const status = root.querySelector<HTMLElement>('[data-reader-status]');
     if (status) {
       status.textContent =
-        'The page-turning reader could not be loaded. Open the PDF to continue.';
+        'The page-turning book could not be loaded.';
     }
   }
 }
