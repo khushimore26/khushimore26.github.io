@@ -25,9 +25,9 @@ The accompanying process document records how I researched and designed the book
 
 ## 02 — Learn by watching and making
 
-I combined three kinds of research: working in the NID Print Labs, watching a production run at Art-O-Print, and checking what I observed against 15 references. In the labs I worked with letterpress, screen-printing and binding. On the press floor I followed sheet-fed offset printing and watched operators check ink density, registration and colour.
+I learned the processes through hands-on testing and independent research. In the NID Print Labs, I worked with letterpress, screen-printing and binding. At Art-O-Print, I followed a sheet-fed offset run and watched operators check ink density, registration and colour. I recorded what I tested and observed through photographs and notes, then used my own research to deepen my understanding of how each process works.
 
-I recorded these processes as photographs and notes, then paired what I had seen or made with the relevant explanation in the book.
+I paired these observations and experiments with explanations in the book, connecting what I saw or tried to how each process works.
 
 <figure class="be-print-ready__figure">
   <img src="/images/be-print-ready/page-04.webp" alt="Research spread pairing photographs of the NID print labs and Art-O-Print with the book's references." loading="lazy" decoding="async" />
@@ -58,7 +58,7 @@ That decision was practical as well as visual. Focus, light and shadow are set a
 
 ## 05 — Test what happens to tone
 
-I compared original photographs with duotone, tritone, halftone and posterised treatments. The experiments let me see which tonal information each method preserved, and where dark areas risked closing up when printed. I used image measurements alongside visual comparison rather than assuming a screen preview would predict the printed result.
+I brought the photographs into Photoshop and experimented with duotone, tritone, halftone and posterised treatments. Comparing the results helped me understand how each process changes tone, which details it preserves, and where shadow areas can close up in print.
 
 <figure class="be-print-ready__figure">
   <img src="/images/be-print-ready/page-13.webp" alt="Print experiments comparing original photographs with duotone, tritone, halftone and posterised treatments, with tonal measurements." loading="lazy" decoding="async" />
@@ -67,7 +67,7 @@ I compared original photographs with duotone, tritone, halftone and posterised t
 
 ## 06 — Make offset screening tangible
 
-Inside the book, I made a hands-on OHP insert from four transparent sheets, one for each process colour. Each carries a halftone screen at its own angle: black at 45°, cyan at 15°, magenta at 75° and yellow at 90°. I arranged the overlays in print sequence—black first, then cyan, magenta and yellow—so the layers build into the rosette pattern used to reproduce continuous tones in offset printing.
+I made the offset halftone dot screens in Illustrator, then turned them into a hands-on OHP insert using four transparent sheets, one for each process colour. Each screen has its own angle: black at 45°, cyan at 15°, magenta at 75° and yellow at 90°. I arranged the overlays in print sequence—black first, then cyan, magenta and yellow—so the layers build into the rosette pattern used to reproduce continuous tones in offset printing.
 
 I set each specimen at 16 LPI, with a 4.5 pt pitch and 35% dots. I enlarged the dots 9.4× so they can be seen with the naked eye; at production scale, a 150 LPI screen's pitch is only 0.169 mm. The enlargement makes the underlying pattern tangible without passing the teaching model off as production-sized dots.
 
