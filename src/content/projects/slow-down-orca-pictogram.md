@@ -4,7 +4,7 @@ year: "2026"
 discipline: "Pictogram & Signage"
 client: "Course project"
 role: "Research & sign design"
-order: 7
+order: -1
 cover: "/images/orca-slow-down/cover.jpg"
 accent: "#053272"
 summary: "A research-led sign concept asking boaters in the San Juan Islands to slow down near Southern Resident orcas."
