@@ -352,6 +352,53 @@ function mount(): Cleanup {
     });
   }
 
+  /* Scroll cue — appears after a beat, then leaves on the first move */
+  const cue = document.querySelector<HTMLElement>('[data-scroll-cue]');
+  if (cue) {
+    const cueTimer = window.setTimeout(
+      () => cue.classList.add('is-visible'),
+      noMotion ? 0 : 3000,
+    );
+
+    const hideCue = () => {
+      window.clearTimeout(cueTimer);
+      cue.classList.remove('is-visible');
+    };
+
+    const onCueScroll = ({ scroll }: { scroll: number }) => {
+      if (scroll > 40) hideCue();
+    };
+
+    const onWindowScroll = () => {
+      if (window.scrollY > 40) hideCue();
+    };
+
+    const onCueClick = (event: MouseEvent) => {
+      const href = cue.getAttribute('href');
+      if (!href?.startsWith('#')) return;
+      const target = document.querySelector<HTMLElement>(href);
+      if (!target) return;
+      event.preventDefault();
+      hideCue();
+      if (lenis) {
+        lenis.scrollTo(target, { offset: -8 });
+      } else {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    if (lenis) lenis.on('scroll', onCueScroll);
+    else window.addEventListener('scroll', onWindowScroll, { passive: true });
+    cue.addEventListener('click', onCueClick);
+
+    cleanups.push(() => {
+      window.clearTimeout(cueTimer);
+      cue.classList.remove('is-visible');
+      cue.removeEventListener('click', onCueClick);
+      if (!lenis) window.removeEventListener('scroll', onWindowScroll);
+    });
+  }
+
   /* Intro — the mark holds on blue, then travels into the header as the page arrives */
   const intro = document.querySelector<HTMLElement>('.intro');
   const introSkipped = document.documentElement.classList.contains('intro-skip');

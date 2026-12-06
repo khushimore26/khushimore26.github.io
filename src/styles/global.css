@@ -420,9 +420,67 @@ html[data-script="latin"] .intro__logo--deva {
   font-size: clamp(16px, 1.3vw, 21px);
   line-height: 1.4;
 }
-.hero__scroll {
+/* Scroll cue — waits a beat, then leaves on the first scroll */
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   white-space: nowrap;
-  opacity: 0.6;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease),
+    visibility 0s linear 0.7s;
+  pointer-events: none;
+}
+.scroll-cue.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease),
+    visibility 0s linear 0s;
+  pointer-events: auto;
+}
+.scroll-cue__line {
+  position: relative;
+  width: 1.5px;
+  height: 52px;
+  background: rgb(27 28 30 / 0.22);
+}
+.scroll-cue__dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 999px;
+  background: var(--blue);
+  box-shadow: 0 0 0 3px rgb(104 174 245 / 0.18);
+  animation: scroll-cue-dot 1.9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.scroll-cue__label {
+  opacity: 0.75;
+}
+@keyframes scroll-cue-dot {
+  0% {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(52px);
+    opacity: 0;
+  }
 }
 
 /* =========================================================
@@ -1109,6 +1167,15 @@ html[data-script="latin"] .intro__logo--deva {
   .media img {
     transform: none;
     filter: grayscale(1) brightness(1.18) contrast(0.82);
+  }
+  .scroll-cue,
+  .scroll-cue.is-visible {
+    transition: none;
+  }
+  .scroll-cue__dot {
+    top: 50%;
+    margin-top: -3.5px;
+    animation: none;
   }
 }
 

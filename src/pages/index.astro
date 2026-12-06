@@ -124,12 +124,22 @@ const tools = [
         I design from what people do, not what they say they’ll do. The
         difference is usually the work.
       </p>
-      <span class="hero__scroll mono">Scroll ↓</span>
+      <a
+        class="scroll-cue"
+        href="#manifesto"
+        aria-label="Scroll to the manifesto"
+        data-scroll-cue
+      >
+        <span class="scroll-cue__line" aria-hidden="true">
+          <span class="scroll-cue__dot"></span>
+        </span>
+        <span class="scroll-cue__label mono">Scroll</span>
+      </a>
     </div>
   </section>
 
   <!-- ================= MANIFESTO ================= -->
-  <section class="section section--blue">
+  <section class="section section--blue" id="manifesto">
     <div class="content">
       <div class="chapter__label" data-reveal>
         <span>Manifesto</span>
