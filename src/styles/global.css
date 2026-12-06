@@ -1137,9 +1137,6 @@ html[data-script="latin"] .intro__logo--deva {
 .photography-reader-section .ukiyoe-reader {
   min-height: min(78vh, 1050px);
 }
-.photography-foot .next-project {
-  color: var(--ink);
-}
 .journal-intro__summary {
   margin-bottom: clamp(12px, 2vw, 28px);
 }
