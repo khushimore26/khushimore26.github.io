@@ -5,7 +5,7 @@ discipline: "Editorial & Print Production"
 client: "Course project · National Institute of Design"
 role: "Research, photography & book design"
 order: 8
-cover: "/images/be-print-ready/page-01.webp"
+cover: "/images/be-print-ready/book-cover.webp"
 accent: "#97C674"
 summary: "A field manual for bringing designed work to press, built from print-lab practice, an industrial visit and production research."
 ---
@@ -39,8 +39,8 @@ For the cover I returned to Beatrice Warde's “The Crystal Goblet,” an essay 
 I kept the back quieter, and left crop marks, registration targets and colour bars visible on the cover and inside pages. Those marks usually disappear after trimming; here they make the production process part of the book's visual language.
 
 <figure class="be-print-ready__figure">
-  <img src="/images/be-print-ready/page-08.webp" alt="Cover concept showing the essay text, the word PRINT cut out of the page, and an explanation of how the title is read." loading="lazy" decoding="async" />
-  <figcaption>The title is formed by absence: PRINT is the word that is not printed.</figcaption>
+  <img src="/images/be-print-ready/book-cover.webp" alt="The finished Be Print Ready wraparound cover spread, with crop marks, colour bars, the title and Beatrice Warde essay typography." loading="lazy" decoding="async" />
+  <figcaption>The finished cover spread keeps crop marks and colour bars visible as part of the book's print language.</figcaption>
 </figure>
 
 ## 04 — Photograph for reproduction

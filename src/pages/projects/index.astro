@@ -34,7 +34,13 @@ const projects = (await getCollection('projects')).sort(
             href={`/projects/${project.id}/`}
             data-reveal
           >
-            <Media src={project.data.cover} alt={project.data.title} size="half" />
+            <Media
+              src={project.data.cover}
+              alt={project.id === 'be-print-ready'
+                ? 'Be Print Ready wraparound cover spread with crop marks, colour bars and typographic essay'
+                : project.data.title}
+              size="half"
+            />
             <div class="card__row">
               <span class="card__title">
                 <span class="mono" style="opacity:.5; margin-right:.6em;">
