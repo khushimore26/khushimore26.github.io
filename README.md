@@ -3,8 +3,8 @@
 **Live:** https://khushimore26.github.io
 **Repo:** https://github.com/khushimore26/khushimore26.github.io
 
-A long-scroll graphic story site. Static output — no backend, no database, no
-paid services, no renewal.
+A long-scroll practice site. Static output — no backend, no database, no paid
+services, no renewal.
 
 Built with [Astro](https://astro.build), GSAP and Lenis.
 
@@ -53,8 +53,8 @@ npm run preview  # preview the production build
 
 ```
 src/
-  pages/index.astro               <- the story page (all chapters)
-  pages/manifesto.astro           <- manifesto
+  pages/index.astro               <- Practice page (hero, method, about, CV)
+  pages/manifesto.astro           <- manifesto (live, unlinked)
   pages/projects/index.astro      <- project grid
   pages/projects/[...slug].astro  <- project detail
   components/Nav.astro            <- fixed nav (inverts against the background)
@@ -63,8 +63,10 @@ src/
   styles/global.css               <- colours, type, layout
   scripts/site.ts                 <- smooth scroll + word reveals + parallax
 public/
-  images/01-06.svg                 <- story placeholders (replace these)
-  covers/*.svg                    <- project placeholders (replace these)
+  images/khushi.jpg               <- portrait, cropped from the CV
+  images/01-06.svg                <- story placeholders
+  covers/*.svg                    <- project placeholders
+  khushi-more-cv.pdf              <- downloadable CV
   logo-deva.svg                   <- Devanagari monogram
   logo-latin.svg                  <- Latin monogram
   favicon.svg                     <- generated from the Devanagari mark
@@ -75,23 +77,22 @@ deploy.bat                        <- double-click to publish
 
 ## Edit the text
 
-All of it is in `src/pages/index.astro`, as plain HTML paragraphs. Search for
-the chapter names: `Begin`, `The Detour`, `Graduate School`, `First Studio`,
-`Bad Experience`, `Another Story`, `Recognition`, `Contact`.
-
-Each chapter uses one of the offset classes (`offset-a`, `offset-b`,
-`offset-c`, `offset-d`) to place the text column differently. Change the class
-to change the layout of that chapter — that is the whole trick of the design.
+All of it is in `src/pages/index.astro`, as plain HTML paragraphs. The page
+runs in this order: Hero, Manifesto, Purpose, Field notes, How I work, About,
+Domains, Why work with me, CV, Contact.
 
 Add `data-split` to a paragraph to get the word-by-word reveal.
 
-### Still placeholders — change these
+### Content sources
 
 | Where | What |
 |---|---|
-| `src/pages/index.astro` | email `hello@yourname.com`, social links |
-| `public/images/` | six story images |
-| `public/covers/` | six project covers |
+| `src/pages/index.astro` | CV columns, contact details, social links |
+| `public/images/khushi.jpg` | portrait |
+| `public/khushi-more-cv.pdf` | downloadable CV |
+
+When the CV changes, replace the PDF and update the four CV columns in
+`index.astro` so the page and the download stay in sync.
 
 ---
 
@@ -112,13 +113,12 @@ To change the default script, edit `data-script="deva"` on `<html>` in
 
 ---
 
-## Replace the images
+## Replace the portrait
 
-Story images:
-
-1. Drop your file into `public/images/` (e.g. `portrait.jpg`).
-2. In `index.astro`, change `src="/images/01.svg"` to `src="/images/portrait.jpg"`.
-3. Delete `note="Image 01 — replace"` from that `<Media>` tag.
+1. Drop the file into `public/images/` (e.g. `khushi.jpg`).
+2. In `index.astro`, point the About `<Media>` tag at it.
+3. The circular crop and blue duotone are done in CSS; no extra treatment is
+   needed.
 
 Project covers: change `cover:` in each `src/content/projects/*.md` file.
 

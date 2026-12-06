@@ -1093,6 +1093,11 @@ html[data-script="latin"] .intro__logo--deva {
     margin-inline: var(--pad);
   }
 }
+@media (max-width: 360px) {
+  .lang {
+    display: none;
+  }
+}
 
 /* =========================================================
    Reduced motion
@@ -1497,6 +1502,9 @@ html[data-script="latin"] .intro__logo--deva {
   width: 100%;
   max-width: 560px;
 }
+.about__media .media {
+  border-radius: 50%;
+}
 
 /* Domains — the oversized staggered block */
 .domains {
@@ -1598,12 +1606,49 @@ html[data-script="latin"] .intro__logo--deva {
   font-size: clamp(11.5px, 0.85vw, 13.5px);
   color: var(--grey);
   margin-top: 3px;
+  white-space: pre-line;
 }
 .cv__list li {
   padding-block: 7px;
   border-bottom: 1px solid rgb(27 28 30 / 0.12);
   font-size: clamp(13.5px, 1vw, 16.5px);
   line-height: 1.35;
+}
+.cv__foot {
+  margin-top: clamp(30px, 4vw, 54px);
+  padding-top: clamp(16px, 2vw, 26px);
+  border-top: 1px solid var(--ink);
+  display: grid;
+  gap: 10px;
+}
+.cv__foot-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 32px);
+  align-items: baseline;
+}
+.cv__foot-row .mono {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  opacity: 0.55;
+}
+.cv__foot-row p {
+  font-size: clamp(13.5px, 1vw, 16px);
+  line-height: 1.45;
+  color: var(--grey);
+  max-width: 90ch;
+}
+.cv__download {
+  width: fit-content;
+  margin-top: 8px;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+.cv__download:hover {
+  opacity: 0.6;
 }
 
 @media (max-width: 1100px) {
@@ -1637,6 +1682,10 @@ html[data-script="latin"] .intro__logo--deva {
 @media (max-width: 640px) {
   .cv {
     grid-template-columns: 1fr;
+  }
+  .cv__foot-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
   .hero--practice .hero__title {
     font-size: clamp(46px, 15.5vw, 96px);

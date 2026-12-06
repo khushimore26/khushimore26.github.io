@@ -3,11 +3,8 @@ import Base from '../layouts/Base.astro';
 import Media from '../components/Media.astro';
 
 /**
- * Placeholders to replace with your own copy:
- * - the CV entries/dates in the "CV" section
- * - the email address in "Contact"
- * - the social URLs in "Contact"
- * - /images/01.svg (portrait)
+ * CV data and contact details are sourced from the current CV.
+ * Portrait: /images/khushi.jpg (cropped from the CV).
  */
 
 const notes = [
@@ -61,50 +58,63 @@ const cv = [
   {
     label: 'Education',
     entries: [
-      { title: 'M.Des, Graphic Design', meta: '2024–2026 · expected' },
-      { title: 'BBA, Business Administration', meta: 'Before design' },
+      {
+        title: 'M.Des, Graphic Design',
+        meta: 'National Institute of Design\nAhmedabad · 2026–2028',
+      },
+      {
+        title: 'BBA, Finance',
+        meta: 'Sandip University, Nashik\n2023–2026 · 9.0 CGPA',
+      },
     ],
   },
   {
     label: 'Experience',
     entries: [
-      { title: 'Independent practice', meta: '2024–now' },
-      { title: 'Studio internship', meta: '2023' },
-      { title: 'Brand & marketing, in-house', meta: '2021–2023' },
+      {
+        title: 'Independent designer',
+        meta: 'Identity, editorial, motion · 2024–now',
+      },
+      {
+        title: 'Marketing Strategist & Manager',
+        meta: 'Siddharth Mushroom Research Centre, Nashik\nFeb–Aug 2024',
+      },
     ],
   },
 ];
 
 const skills = [
-  'Editorial & type',
-  'Identity systems',
-  'Packaging',
-  'Information design',
-  'Interface design',
-  'Motion & video',
-  'Print production',
-  'Research & writing',
+  'Identity & typography',
+  'Editorial & print',
+  'Icon systems',
+  'Motion graphics',
+  'Financial modelling',
+  'Ratio & competitive analysis',
+  'Dashboards',
+  'Excel / VBA',
 ];
 
 const tools = [
   'Illustrator',
   'InDesign',
   'Photoshop',
-  'Figma',
   'After Effects',
   'Premiere Pro',
+  'Python',
+  'HTML / CSS',
+  'MySQL',
 ];
 ---
 
 <Base
   title="Practice — Khushi More"
-  description="Khushi More is a graphic designer working across type, image and motion. She designs from observation — the gap between what people intend and what they do."
+  description="Khushi More is a graphic designer working across identity, editorial and motion. She is currently studying at the National Institute of Design, Ahmedabad."
 >
   <!-- ================= HERO ================= -->
   <section class="hero hero--practice">
     <div class="hero__meta">
       <span class="mono">Khushi More — Graphic Designer</span>
-      <span class="mono">MDes · Graphic Design · 2026</span>
+      <span class="mono">M.Des, NID Ahmedabad</span>
     </div>
 
     <h1 class="hero__title" data-split>Practice</h1>
@@ -150,9 +160,9 @@ const tools = [
           waiting behind. The room decides more than the reference does.
         </p>
         <p class="body-lg" data-split style="margin-top: 0.9em;">
-          Nothing is by accident. The useful part is usually a gap between what
-          was intended and what actually happens. I look for it, name it, and
-          design across it.
+          Nothing is by accident. A poster, a form, a sign — each one quietly
+          tells someone what to do next. I try to make that instruction
+          deliberate.
         </p>
       </div>
     </div>
@@ -213,22 +223,22 @@ const tools = [
       <div class="about">
         <div class="about__media" data-reveal>
           <Media
-            src="/images/01.svg"
-            alt="Portrait"
-            note="Portrait — replace"
+            src="/images/khushi.jpg"
+            alt="Portrait of Khushi More"
             size="square"
           />
         </div>
 
         <div class="about__body">
           <p class="body-xl" data-split>
-            I’m Khushi More — a graphic designer working across type, image and
-            motion.
+            I’m Khushi More — a graphic designer working across identity,
+            editorial and motion. I also write the code that makes a system
+            repeatable.
           </p>
           <p class="body-lg" data-split style="margin-top: 0.9em;">
-            I studied business before design, which is why I ask what a thing
-            costs, who it’s for, and what happens if it fails. I work
-            independently, with a few clients at a time.
+            I studied finance before design, which is why I ask what a thing
+            costs, who it’s for, and what happens if it fails. I’m now doing my
+            M.Des at NID Ahmedabad.
           </p>
           <p class="body-lg" data-split style="margin-top: 0.9em;">
             The work is quiet on purpose. I’d rather make something plain that
@@ -332,6 +342,23 @@ const tools = [
           </ul>
         </div>
       </div>
+
+      <div class="cv__foot" data-reveal>
+        <div class="cv__foot-row">
+          <span class="mono">Recognition</span>
+          <p>
+            Winner, international debate competition · State-level hackathon,
+            Thakur Engineering College, Mumbai · Organising member, Finance Club
+          </p>
+        </div>
+        <div class="cv__foot-row">
+          <span class="mono">Languages</span>
+          <p>English, Hindi, Marathi, German (basic)</p>
+        </div>
+        <a class="cv__download" href="/khushi-more-cv.pdf" download>
+          Download CV (PDF) ↓
+        </a>
+      </div>
     </div>
   </section>
 
@@ -350,29 +377,33 @@ const tools = [
           <h3>Write to me</h3>
           <ul>
             <li>
-              <a href="mailto:hello@yourname.com">hello@yourname.com</a>
+              <a href="mailto:theinvestedtime@gmail.com">
+                theinvestedtime@gmail.com
+              </a>
             </li>
+            <li><a href="tel:+919156717017">+91 91567 17017</a></li>
           </ul>
 
           <h3 style="margin-top: 1.6em;">Currently</h3>
           <ul>
-            <li>Independent practice</li>
-            <li>M.Des, Graphic Design — 2026</li>
+            <li>M.Des, NID Ahmedabad — 2026–2028</li>
+            <li>Independent design work</li>
           </ul>
 
           <h3 style="margin-top: 1.6em;">Based in</h3>
           <ul>
-            <li>India</li>
+            <li>Ahmedabad, India</li>
           </ul>
         </div>
 
         <div class="contact__col">
           <h3>Elsewhere</h3>
           <ul>
-            <li><a href="https://behance.net/" rel="noopener">Behance</a></li>
-            <li><a href="https://instagram.com/" rel="noopener">Instagram</a></li>
-            <li><a href="https://linkedin.com/" rel="noopener">LinkedIn</a></li>
-            <li><a href="https://are.na/" rel="noopener">Are.na</a></li>
+            <li>
+              <a href="https://linkedin.com/in/khushi-more" rel="noopener">
+                LinkedIn
+              </a>
+            </li>
             <li>
               <a href="https://github.com/khushimore26" rel="noopener">
                 GitHub
