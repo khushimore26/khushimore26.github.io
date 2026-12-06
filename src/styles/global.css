@@ -482,6 +482,28 @@ html[data-script="latin"] .intro__logo--deva {
     opacity: 0;
   }
 }
+/* Touch screens scroll by swiping up — run the cue the other way */
+@media (hover: none) and (pointer: coarse) {
+  .scroll-cue__dot {
+    animation-name: scroll-cue-dot-up;
+  }
+}
+@keyframes scroll-cue-dot-up {
+  0% {
+    transform: translateY(52px);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+}
 
 /* =========================================================
    Chapter blocks
