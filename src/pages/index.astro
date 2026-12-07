@@ -126,8 +126,8 @@ const tools = [
       </p>
       <a
         class="scroll-cue"
-        href="#manifesto"
-        aria-label="Scroll to the manifesto"
+        href="#about"
+        aria-label="Scroll to the about section"
         data-scroll-cue
       >
         <span class="scroll-cue__line" aria-hidden="true">
@@ -135,6 +135,118 @@ const tools = [
         </span>
         <span class="scroll-cue__label mono">Scroll</span>
       </a>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section" id="about">
+    <div class="content">
+      <div class="chapter__label" data-reveal>
+        <span>About</span>
+        <em>(In short)</em>
+      </div>
+
+      <div class="about">
+        <div class="about__media" data-reveal>
+          <Media
+            src="/images/khushi.jpg"
+            alt="Portrait of Khushi More"
+            size="square"
+          />
+        </div>
+
+        <div class="about__body">
+          <p class="body-xl" data-split>
+            I’m Khushi More — a graphic designer working across identity,
+            editorial and motion. I also write the code that makes a system
+            repeatable.
+          </p>
+          <p class="body-lg" data-split style="margin-top: 0.9em;">
+            I studied finance before design, which is why I ask what a thing
+            costs, who it’s for, and what happens if it fails. I’m now doing my
+            M.Des at NID Ahmedabad.
+          </p>
+          <p class="body-lg" data-split style="margin-top: 0.9em;">
+            The work is quiet on purpose. I’d rather make something plain that
+            works than something impressive that doesn’t.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DOMAINS ================= -->
+  <section class="section" id="domains">
+    <div class="content content--wide">
+      <div class="chapter__label" data-reveal>
+        <span>Domains</span>
+        <em>(Where the work lands)</em>
+      </div>
+
+      <div class="domains">
+        {domains.map((domain, i) => (
+          <div class="domains__row" data-reveal>
+            <span class="mono domains__no">0{i + 1}</span>
+            <span class="domains__name">{domain}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CV ================= -->
+  <section class="section" id="cv">
+    <div class="content">
+      <div class="chapter__label" data-reveal>
+        <span>CV</span>
+        <em>(The short version)</em>
+      </div>
+
+      <div class="cv">
+        {cv.map((group) => (
+          <div class="cv__col" data-reveal>
+            <h3>{group.label}</h3>
+            {group.entries.map((entry) => (
+              <div class="cv__entry">
+                <strong>{entry.title}</strong>
+                <span>{entry.meta}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+
+        <div class="cv__col" data-reveal>
+          <h3>Skills</h3>
+          <ul class="cv__list">
+            {skills.map((skill) => (
+              <li>{skill}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="cv__col" data-reveal>
+          <h3>Tools</h3>
+          <ul class="cv__list">
+            {tools.map((tool) => (
+              <li>{tool}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="cv__foot" data-reveal>
+        <div class="cv__foot-row">
+          <span class="mono">Recognition</span>
+          <p>
+            Winner, international debate competition · State-level hackathon,
+            Thakur Engineering College, Mumbai · Organising member, Finance Club
+          </p>
+        </div>
+        <div class="cv__foot-row">
+          <span class="mono">Languages</span>
+          <p>English, Hindi, Marathi, German (basic)</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -222,64 +334,8 @@ const tools = [
     </div>
   </section>
 
-  <!-- ================= ABOUT ================= -->
-  <section class="section" id="about">
-    <div class="content">
-      <div class="chapter__label" data-reveal>
-        <span>About</span>
-        <em>(In short)</em>
-      </div>
-
-      <div class="about">
-        <div class="about__media" data-reveal>
-          <Media
-            src="/images/khushi.jpg"
-            alt="Portrait of Khushi More"
-            size="square"
-          />
-        </div>
-
-        <div class="about__body">
-          <p class="body-xl" data-split>
-            I’m Khushi More — a graphic designer working across identity,
-            editorial and motion. I also write the code that makes a system
-            repeatable.
-          </p>
-          <p class="body-lg" data-split style="margin-top: 0.9em;">
-            I studied finance before design, which is why I ask what a thing
-            costs, who it’s for, and what happens if it fails. I’m now doing my
-            M.Des at NID Ahmedabad.
-          </p>
-          <p class="body-lg" data-split style="margin-top: 0.9em;">
-            The work is quiet on purpose. I’d rather make something plain that
-            works than something impressive that doesn’t.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= DOMAINS ================= -->
-  <section class="section" id="domains">
-    <div class="content content--wide">
-      <div class="chapter__label" data-reveal>
-        <span>Domains</span>
-        <em>(Where the work lands)</em>
-      </div>
-
-      <div class="domains">
-        {domains.map((domain, i) => (
-          <div class="domains__row" data-reveal>
-            <span class="mono domains__no">0{i + 1}</span>
-            <span class="domains__name">{domain}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- ================= WHY ================= -->
-  <section class="section section--blue" id="why">
+  <section class="section" id="why">
     <div class="content">
       <div class="chapter__label" data-reveal>
         <span>Why work with me</span>
@@ -308,62 +364,6 @@ const tools = [
         <div class="why__item" data-reveal>
           <span class="mono">03</span>
           <h3>A handover that doesn’t need me.</h3>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= CV ================= -->
-  <section class="section" id="cv">
-    <div class="content">
-      <div class="chapter__label" data-reveal>
-        <span>CV</span>
-        <em>(The short version)</em>
-      </div>
-
-      <div class="cv">
-        {cv.map((group) => (
-          <div class="cv__col" data-reveal>
-            <h3>{group.label}</h3>
-            {group.entries.map((entry) => (
-              <div class="cv__entry">
-                <strong>{entry.title}</strong>
-                <span>{entry.meta}</span>
-              </div>
-            ))}
-          </div>
-        ))}
-
-        <div class="cv__col" data-reveal>
-          <h3>Skills</h3>
-          <ul class="cv__list">
-            {skills.map((skill) => (
-              <li>{skill}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div class="cv__col" data-reveal>
-          <h3>Tools</h3>
-          <ul class="cv__list">
-            {tools.map((tool) => (
-              <li>{tool}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div class="cv__foot" data-reveal>
-        <div class="cv__foot-row">
-          <span class="mono">Recognition</span>
-          <p>
-            Winner, international debate competition · State-level hackathon,
-            Thakur Engineering College, Mumbai · Organising member, Finance Club
-          </p>
-        </div>
-        <div class="cv__foot-row">
-          <span class="mono">Languages</span>
-          <p>English, Hindi, Marathi, German (basic)</p>
         </div>
       </div>
     </div>
@@ -432,3 +432,4 @@ const tools = [
     <span>Built with Astro</span>
   </footer>
 </Base>
+
