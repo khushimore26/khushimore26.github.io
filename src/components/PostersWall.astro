@@ -3,28 +3,49 @@ const posters = {
   green: {
     image: 'only-dead-fish-green.jpg',
     alt: 'Green and magenta typography poster reading “Only dead fish go with the flow.”',
+    title: 'Only dead fish go with the flow',
+    note: 'Colour study · 01',
   },
   blue: {
     image: 'only-dead-fish-blue.jpg',
     alt: 'Blue typography poster reading “Only dead fish go with the flow.”',
+    title: 'Only dead fish go with the flow',
+    note: 'Colour study · 02',
   },
   violet: {
     image: 'only-dead-fish-violet.jpg',
     alt: 'Violet and blue typography poster reading “Only dead fish go with the flow.”',
+    title: 'Only dead fish go with the flow',
+    note: 'Colour study · 03',
   },
   stories: {
     image: 'we-are-all-stories.jpg',
     alt: 'Black typography poster reading “We are all stories. Not atoms.”',
+    title: 'We are all stories. Not atoms.',
+    note: 'Typographic poster',
   },
   entries: {
     image: 'call-for-entries.jpg',
     alt: 'Black and white geometric call-for-entries poster with abstract fish shapes.',
+    title: 'Call for Entries',
+    note: 'Black and white study',
   },
   think: {
     image: 'think-beyond.jpg',
     alt: 'Hand-drawn black and white poster of intertwined figures and objects, with the words “Think Beyond.”',
+    title: 'Think Beyond',
+    note: 'Illustrated poster',
   },
 };
+
+const prints = [
+  posters.green,
+  posters.blue,
+  posters.violet,
+  posters.stories,
+  posters.entries,
+  posters.think,
+];
 
 const columns = [
   [
@@ -80,6 +101,37 @@ const columns = [
   </div>
 </section>
 
+<section class="poster-prints section" aria-label="Poster prints unrolling">
+  <div class="content">
+    <div class="chapter__label" data-reveal>
+      <span>From roll to print</span>
+      <em>(The posters, unrolled)</em>
+    </div>
+  </div>
+  <div class="poster-prints__grid">
+    {prints.map((poster, index) => (
+      <figure class="poster-prints__card" data-poster-card>
+        <div class="poster-prints__sheet" data-poster-sheet>
+          <span class="poster-prints__roller" data-poster-roller aria-hidden="true"></span>
+          <img
+            src={`/images/posters/${poster.image}`}
+            alt={poster.alt}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption>
+          <span class="poster-prints__number mono">{String(index + 1).padStart(2, '0')}</span>
+          <span class="poster-prints__caption">
+            <strong>{poster.title}</strong>
+            <span>{poster.note}</span>
+          </span>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
 <style>
   .poster-wall {
     height: 190vh;
@@ -126,6 +178,97 @@ const columns = [
     object-fit: cover;
   }
 
+  .poster-prints {
+    overflow: hidden;
+    padding-block: clamp(72px, 10vw, 144px);
+  }
+
+  .poster-prints__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(44px, 7vw, 100px) clamp(16px, 2vw, 30px);
+    width: min(87.5vw, 1500px);
+    margin: clamp(34px, 6vw, 88px) auto 0;
+  }
+
+  .poster-prints__card {
+    min-width: 0;
+    perspective: 1300px;
+  }
+
+  .poster-prints__sheet {
+    position: relative;
+    transform-origin: top center;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    will-change: transform, clip-path;
+  }
+
+  .poster-prints__sheet img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 595.3 / 841.9;
+    object-fit: cover;
+    background: #e8e7e2;
+    filter: grayscale(1);
+    transition: filter 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .poster-prints__card:hover img {
+    filter: grayscale(0);
+  }
+
+  .poster-prints__roller {
+    position: absolute;
+    z-index: 1;
+    top: -8px;
+    left: -1%;
+    width: 102%;
+    height: 18px;
+    border-radius: 999px;
+    background: linear-gradient(
+      180deg,
+      #898a88 0%,
+      #e5e5e0 30%,
+      #c3c4bf 60%,
+      #777875 100%
+    );
+    box-shadow: 0 3px 8px rgb(27 28 30 / 0.24);
+    pointer-events: none;
+  }
+
+  .poster-prints__card figcaption {
+    display: grid;
+    grid-template-columns: 2em minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .poster-prints__number {
+    padding-top: 2px;
+    color: var(--grey);
+    font-size: 11px;
+  }
+
+  .poster-prints__caption {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .poster-prints__caption strong {
+    font-size: clamp(13px, 1vw, 16px);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .poster-prints__caption > span {
+    color: var(--grey);
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
   @media (max-width: 700px) {
     .poster-wall {
       height: 165vh;
@@ -145,6 +288,24 @@ const columns = [
 
     .poster-wall__column:last-child {
       display: none;
+    }
+
+    .poster-prints__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: calc(100% - 2 * var(--pad));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .poster-prints__grid {
+      grid-template-columns: 1fr;
+      width: min(calc(100% - 2 * var(--pad)), 440px);
+    }
+  }
+
+  @media (hover: none) {
+    .poster-prints__sheet img {
+      filter: none;
     }
   }
 
@@ -167,6 +328,16 @@ const columns = [
       margin-top: 0;
       will-change: auto;
       transform: none !important;
+    }
+
+    .poster-prints__sheet {
+      clip-path: none !important;
+      transform: none !important;
+      will-change: auto;
+    }
+
+    .poster-prints__roller {
+      display: none;
     }
   }
 </style>

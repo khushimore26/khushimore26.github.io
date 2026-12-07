@@ -564,6 +564,41 @@ function mount(): Cleanup {
           },
         );
       });
+
+      all<HTMLElement>('[data-poster-sheet]').forEach((sheet) => {
+        const card = sheet.closest<HTMLElement>('[data-poster-card]');
+        if (!card) return;
+
+        const roller = sheet.querySelector<HTMLElement>('[data-poster-roller]');
+        const unroll = gsap.timeline({
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 84%',
+            end: 'top 45%',
+            scrub: 0.7,
+          },
+        });
+
+        unroll.fromTo(
+          sheet,
+          {
+            clipPath: 'inset(0% 0% 92% 0%)',
+            rotateX: -62,
+            y: -18,
+            transformOrigin: 'top center',
+          },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            rotateX: 0,
+            y: 0,
+            ease: 'none',
+          },
+        );
+
+        if (roller) {
+          unroll.to(roller, { y: -16, autoAlpha: 0, ease: 'none' }, 0.72);
+        }
+      });
     }
   });
 
