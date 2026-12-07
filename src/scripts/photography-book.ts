@@ -152,7 +152,7 @@ function mountBook(root: HTMLElement) {
         error,
       );
       status.textContent =
-        'Full screen is unavailable in this browser. You can still read the book or open the PDF.';
+        'Full screen is unavailable in this browser. You can still read the book here.';
     }
   });
 
@@ -167,7 +167,7 @@ function mountBookSafely(root: HTMLElement) {
     const status = root.querySelector<HTMLElement>('[data-reader-status]');
     if (status) {
       status.textContent =
-        'The page-turning reader could not be loaded. Open the PDF to continue.';
+        'The page-turning reader could not be loaded. Please try reloading the page.';
     }
   }
 }

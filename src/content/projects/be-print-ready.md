@@ -16,8 +16,6 @@ I wanted to make a book that did more than explain print production. It should b
 
 The accompanying process document records how I researched and designed the book. Its 17 landscape pages show the cover idea, my photographs, print experiments and production decisions.
 
-<p><a href="/documents/be-print-ready-design-process.pdf" target="_blank" rel="noreferrer">Open the separate 17-page research and process document ↗</a></p>
-
 <figure class="be-print-ready__figure">
   <img src="/images/be-print-ready/page-02.webp" alt="Project overview showing the six chapters, page count, image count, trim size, paper and binding." loading="lazy" decoding="async" />
   <figcaption>The brief, structure and physical specifications in one view.</figcaption>
@@ -74,7 +72,7 @@ I set each specimen at 16 LPI, with a 4.5 pt pitch and 35% dots. I enlarged the 
 <figure class="be-print-ready__figure be-print-ready__figure--pair">
   <img src="/images/be-print-ready/ohp-sheets-01.webp" alt="OHP halftone specimens for black at 45 degrees and cyan at 15 degrees." loading="lazy" decoding="async" />
   <img src="/images/be-print-ready/ohp-sheets-02.webp" alt="OHP halftone specimens for magenta at 75 degrees and yellow at 90 degrees." loading="lazy" decoding="async" />
-  <figcaption>The four enlarged, angled screens can be overlaid by hand to reveal the rosette. <a href="/documents/moire-dot-screens.pdf" target="_blank" rel="noreferrer">Open the OHP screen specimens PDF ↗</a></figcaption>
+  <figcaption>The four enlarged, angled screens can be overlaid by hand to reveal the rosette.</figcaption>
 </figure>
 
 ## 07 — Make the object
