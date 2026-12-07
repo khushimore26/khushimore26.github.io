@@ -352,6 +352,69 @@ function mount(): Cleanup {
     });
   }
 
+  const posterDialog =
+    document.querySelector<HTMLDialogElement>('[data-poster-lightbox]');
+  const posterDialogImage = posterDialog?.querySelector<HTMLImageElement>(
+    '[data-poster-lightbox-image]',
+  );
+  const posterDialogClose = posterDialog?.querySelector<HTMLButtonElement>(
+    '[data-poster-close]',
+  );
+
+  if (posterDialog && posterDialogImage && posterDialogClose) {
+    const posterOpeners = all<HTMLButtonElement>('[data-poster-open]');
+    const onPosterOpen = (event: Event) => {
+      const button = event.currentTarget;
+      if (!(button instanceof HTMLButtonElement)) return;
+      const image = button.querySelector('img');
+      if (!image) return;
+
+      posterDialogImage.src = image.currentSrc || image.src;
+      posterDialogImage.alt = image.alt;
+      posterDialog.showModal();
+      lenis?.stop();
+    };
+    const onPosterClose = () => posterDialog.close();
+    const onPosterBackdrop = (event: MouseEvent) => {
+      if (event.target === posterDialog) posterDialog.close();
+    };
+    const onPosterCancel = (event: Event) => {
+      event.preventDefault();
+      posterDialog.close();
+    };
+    const onPosterKeydown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || !posterDialog.open) return;
+      event.preventDefault();
+      posterDialog.close();
+    };
+    const onPosterDialogClose = () => {
+      posterDialogImage.removeAttribute('src');
+      posterDialogImage.alt = '';
+      lenis?.start();
+    };
+
+    posterOpeners.forEach((button) =>
+      button.addEventListener('click', onPosterOpen),
+    );
+    posterDialogClose.addEventListener('click', onPosterClose);
+    posterDialog.addEventListener('click', onPosterBackdrop);
+    posterDialog.addEventListener('cancel', onPosterCancel);
+    posterDialog.addEventListener('close', onPosterDialogClose);
+    document.addEventListener('keydown', onPosterKeydown);
+
+    cleanups.push(() => {
+      posterOpeners.forEach((button) =>
+        button.removeEventListener('click', onPosterOpen),
+      );
+      posterDialogClose.removeEventListener('click', onPosterClose);
+      posterDialog.removeEventListener('click', onPosterBackdrop);
+      posterDialog.removeEventListener('cancel', onPosterCancel);
+      posterDialog.removeEventListener('close', onPosterDialogClose);
+      document.removeEventListener('keydown', onPosterKeydown);
+      if (posterDialog.open) posterDialog.close();
+    });
+  }
+
   /* Scroll cue — appears after a beat, then leaves on the first move */
   const cue = document.querySelector<HTMLElement>('[data-scroll-cue]');
   if (cue) {
