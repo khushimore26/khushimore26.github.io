@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <g transform="translate(2 2) rotate(45) scale(0.98)">
+  <g transform="translate(2 2) rotate(45)">
     <path
-      d="M0 0 C4 -5.8 13 -7.4 21 -2.6 L31 -7.2 L31 7.2 L21 2.6 C13 7.4 4 5.8 0 0 Z"
+      d="M0 0 C3 -3.9 10 -5.6 17.5 -2.2 L23.5 -4.2 L23.5 4.2 L17.5 2.2 C10 5.6 3 3.9 0 0 Z"
       fill="#6b7280"
     />
-    <circle cx="7" cy="-2.4" r="2" fill="#ffffff" />
+    <circle cx="5.4" cy="-1.1" r="1.5" fill="#ffffff" />
   </g>
 </svg>
