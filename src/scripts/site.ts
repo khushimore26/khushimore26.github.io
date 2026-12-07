@@ -542,6 +542,29 @@ function mount(): Cleanup {
         );
       });
     }
+
+    /* Opposing scroll drift for the poster wall */
+    if (!noMotion) {
+      all<HTMLElement>('[data-poster-column]').forEach((column) => {
+        const direction = column.dataset.posterDirection === 'down' ? 1 : -1;
+
+        gsap.fromTo(
+          column,
+          { y: () => -direction * window.innerHeight * 0.18 },
+          {
+            y: () => direction * window.innerHeight * 0.18,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: column.closest('[data-poster-wall]'),
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 0.8,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+      });
+    }
   });
 
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

@@ -38,7 +38,9 @@ const projects = (await getCollection('projects')).sort(
               src={project.data.cover}
               alt={project.id === 'be-print-ready'
                 ? 'Be Print Ready wraparound cover spread with crop marks, colour bars and typographic essay'
-                : project.data.title}
+                : project.id === 'posters'
+                  ? 'Green and magenta typography poster reading “Only dead fish go with the flow.”'
+                  : project.data.title}
               size="half"
             />
             <div class="card__row">

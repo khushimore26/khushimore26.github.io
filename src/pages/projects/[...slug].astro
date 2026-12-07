@@ -4,6 +4,7 @@ import Media from '../../components/Media.astro';
 import KopikoStrategy from '../../components/KopikoStrategy.astro';
 import UkiyoeFlipbook from '../../components/UkiyoeFlipbook.astro';
 import BePrintReadyFlipbook from '../../components/BePrintReadyFlipbook.astro';
+import PostersWall from '../../components/PostersWall.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -58,21 +59,25 @@ const next = all[index + 1] ?? all[0];
     </div>
   </section>
 
-  <section class:list={[
-    'section section--flush',
-    project.id === 'kopiko-a4-home-printers' && 'project-cover--kopiko',
-    project.id === 'slow-down-orca-pictogram' && 'project-cover--orca',
-    project.id === 'be-print-ready' && 'project-cover--be-print-ready',
-  ]}>
-    <Media
-      src={project.data.cover}
-      alt={project.id === 'be-print-ready'
-        ? 'Be Print Ready wraparound cover spread with crop marks, colour bars and typographic essay'
-        : project.data.title}
-      size="full"
-      eager
-    />
-  </section>
+  {project.id === 'posters' ? (
+    <PostersWall />
+  ) : (
+    <section class:list={[
+      'section section--flush',
+      project.id === 'kopiko-a4-home-printers' && 'project-cover--kopiko',
+      project.id === 'slow-down-orca-pictogram' && 'project-cover--orca',
+      project.id === 'be-print-ready' && 'project-cover--be-print-ready',
+    ]}>
+      <Media
+        src={project.data.cover}
+        alt={project.id === 'be-print-ready'
+          ? 'Be Print Ready wraparound cover spread with crop marks, colour bars and typographic essay'
+          : project.data.title}
+        size="full"
+        eager
+      />
+    </section>
+  )}
 
   <section class="section">
     <div class="content">

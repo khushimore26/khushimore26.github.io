@@ -1,0 +1,172 @@
+---
+const posters = {
+  green: {
+    image: 'only-dead-fish-green.jpg',
+    alt: 'Green and magenta typography poster reading “Only dead fish go with the flow.”',
+  },
+  blue: {
+    image: 'only-dead-fish-blue.jpg',
+    alt: 'Blue typography poster reading “Only dead fish go with the flow.”',
+  },
+  violet: {
+    image: 'only-dead-fish-violet.jpg',
+    alt: 'Violet and blue typography poster reading “Only dead fish go with the flow.”',
+  },
+  stories: {
+    image: 'we-are-all-stories.jpg',
+    alt: 'Black typography poster reading “We are all stories. Not atoms.”',
+  },
+  entries: {
+    image: 'call-for-entries.jpg',
+    alt: 'Black and white geometric call-for-entries poster with abstract fish shapes.',
+  },
+  think: {
+    image: 'think-beyond.jpg',
+    alt: 'Hand-drawn black and white poster of intertwined figures and objects, with the words “Think Beyond.”',
+  },
+};
+
+const columns = [
+  [
+    posters.green,
+    posters.stories,
+    posters.entries,
+    posters.violet,
+    posters.blue,
+    posters.think,
+  ],
+  [
+    posters.blue,
+    posters.think,
+    posters.green,
+    posters.stories,
+    posters.entries,
+    posters.violet,
+  ],
+  [
+    posters.entries,
+    posters.violet,
+    posters.blue,
+    posters.think,
+    posters.green,
+    posters.stories,
+  ],
+];
+---
+
+<section class="poster-wall" data-poster-wall aria-label="Poster wall">
+  <div class="poster-wall__sticky">
+    <div class="poster-wall__columns">
+      {columns.map((column, index) => (
+        <div
+          class="poster-wall__column"
+          data-poster-column
+          data-poster-direction={index === 1 ? 'down' : 'up'}
+          aria-hidden={index > 0 ? 'true' : undefined}
+        >
+          {column.map((poster, posterIndex) => (
+            <figure class="poster-wall__item">
+              <img
+                src={`/images/posters/${poster.image}`}
+                alt={index === 0 ? poster.alt : ''}
+                loading={posterIndex === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </figure>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .poster-wall {
+    height: 190vh;
+    height: 190svh;
+    background: #171719;
+  }
+
+  .poster-wall__sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .poster-wall__columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(8px, 1.4vw, 20px);
+    height: 100%;
+    padding: clamp(8px, 1.4vw, 20px);
+  }
+
+  .poster-wall__column {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: clamp(8px, 1.4vw, 20px);
+    margin-top: -18vh;
+    will-change: transform;
+  }
+
+  .poster-wall__item {
+    flex: 0 0 auto;
+    margin: 0;
+    overflow: hidden;
+    background: #efeee9;
+  }
+
+  .poster-wall__item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 595.3 / 841.9;
+    object-fit: cover;
+  }
+
+  @media (max-width: 700px) {
+    .poster-wall {
+      height: 165vh;
+      height: 165svh;
+    }
+
+    .poster-wall__columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 8px;
+    }
+
+    .poster-wall__column {
+      gap: 8px;
+      margin-top: -18vh;
+    }
+
+    .poster-wall__column:last-child {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .poster-wall {
+      height: auto;
+    }
+
+    .poster-wall__sticky {
+      position: static;
+      height: auto;
+      overflow: visible;
+    }
+
+    .poster-wall__columns {
+      align-items: start;
+    }
+
+    .poster-wall__column {
+      margin-top: 0;
+      will-change: auto;
+      transform: none !important;
+    }
+  }
+</style>
