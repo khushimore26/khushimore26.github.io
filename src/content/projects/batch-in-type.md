@@ -4,7 +4,7 @@ year: "2026"
 discipline: "Typography & Social Media"
 client: "Course project"
 role: "Content strategy, visual system & motion"
-order: 0
+order: 3
 cover: "/images/carousel-process/slide-43.png"
 accent: "#91FF23"
 summary: "An Instagram carousel system introducing the M.Des Graphic Design 2026 cohort through a shared 4:5 framework and four individual student profiles."

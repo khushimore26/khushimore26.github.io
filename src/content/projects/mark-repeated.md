@@ -4,7 +4,7 @@ year: "2024"
 discipline: "Identity System"
 client: "Small studio"
 role: "Identity design"
-order: 5
+order: 9
 cover: "/covers/mark.svg"
 accent: "#17160F"
 summary: "A flexible identity built from one mark that can be rotated, cropped and tiled without ever losing its identity."

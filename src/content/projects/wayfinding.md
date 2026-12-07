@@ -4,7 +4,7 @@ year: "2025"
 discipline: "Identity & Signage"
 client: "Regional museum"
 role: "Identity, signage, wayfinding"
-order: 3
+order: 7
 cover: "/covers/wayfinding.svg"
 accent: "#1B2740"
 summary: "An identity and signage system for a museum with more rooms than staff, built around one repeated gesture."

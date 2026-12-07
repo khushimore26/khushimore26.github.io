@@ -4,7 +4,7 @@ year: "2023"
 discipline: "Digital Product"
 client: "Self-initiated"
 role: "Concept, design, build"
-order: 6
+order: 10
 cover: "/covers/archive.svg"
 accent: "#B4341E"
 summary: "A small web archive for objects too ordinary to photograph and too specific to throw away."

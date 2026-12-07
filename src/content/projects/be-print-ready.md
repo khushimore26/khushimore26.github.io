@@ -4,7 +4,7 @@ year: "2026"
 discipline: "Editorial & Print Production"
 client: "Course project · National Institute of Design"
 role: "Research, photography & book design"
-order: -2
+order: 0
 cover: "/images/be-print-ready/book-cover.webp"
 accent: "#97C674"
 summary: "A field manual for bringing designed work to press, built from print-lab practice, an industrial visit and production research."

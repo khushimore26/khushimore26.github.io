@@ -4,7 +4,7 @@ year: "2026"
 discipline: "Art History"
 client: "Course project"
 role: "Research & visual analysis"
-order: 1
+order: 4
 cover: "/covers/japanese-ukiyoe.jpg"
 accent: "#B4341E"
 summary: "An art-history investigation into how Japanese Ukiyo-e prints travelled into European art and became new visual ideas."
