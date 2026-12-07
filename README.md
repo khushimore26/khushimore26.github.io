@@ -53,7 +53,7 @@ npm run preview  # preview the production build
 
 ```
 src/
-  pages/index.astro               <- Practice page (hero, method, about, CV)
+  pages/index.astro               <- Practice page (hero, about, domains, CV, method)
   pages/manifesto.astro           <- manifesto (live, unlinked)
   pages/projects/index.astro      <- project grid
   pages/projects/[...slug].astro  <- project detail
@@ -66,7 +66,7 @@ public/
   images/khushi.jpg               <- portrait, cropped from the CV
   images/01-06.svg                <- story placeholders
   covers/*.svg                    <- project placeholders
-  khushi-more-cv.pdf              <- downloadable CV
+  khushi-more-cv.pdf              <- CV source (not linked)
   logo-deva.svg                   <- Devanagari monogram
   logo-latin.svg                  <- Latin monogram
   favicon.svg                     <- generated from the Devanagari mark
@@ -79,8 +79,8 @@ deploy.bat                        <- double-click to publish
 ## Edit the text
 
 All of it is in `src/pages/index.astro`, as plain HTML paragraphs. The page
-runs in this order: Hero, Manifesto, Purpose, Field notes, How I work, About,
-Domains, Why work with me, CV, Contact.
+runs in this order: Hero, About, Domains, CV, Manifesto, Purpose, Field notes,
+How I work, Why work with me, Contact.
 
 Add `data-split` to a paragraph to get the word-by-word reveal.
 
@@ -90,11 +90,10 @@ Add `data-split` to a paragraph to get the word-by-word reveal.
 |---|---|
 | `src/pages/index.astro` | CV columns, contact details, social links |
 | `public/images/khushi.jpg` | portrait |
-| `public/khushi-more-cv.pdf` | downloadable CV |
+| `public/khushi-more-cv.pdf` | CV source (kept, no longer linked) |
 | `public/fish-cursor.png` | grey fish cursor (32 px, angled, hotspot 2 2) |
 
-When the CV changes, replace the PDF and update the four CV columns in
-`index.astro` so the page and the download stay in sync.
+When the CV changes, update the four CV columns in `index.astro`.
 
 The fish cursor is set on `html` in `global.css`. Links, buttons and form
 fields keep the native cursor so clicking stays exact.
