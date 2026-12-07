@@ -1919,10 +1919,12 @@ section[id] {
    Fish cursor
    The page background uses the fish; links, buttons and
    fields keep the native cursor so clicking stays exact.
-   The hotspot sits on the fish's nose.
+   The fish is angled like the arrow so its body crosses a
+   text line instead of lying along it; the hotspot is the
+   nose at the top-left corner.
    ========================================================= */
 html {
-  cursor: url('/fish-cursor.png') 2 16, auto;
+  cursor: url('/fish-cursor.png') 2 2, auto;
 }
 a,
 button,

@@ -91,7 +91,7 @@ Add `data-split` to a paragraph to get the word-by-word reveal.
 | `src/pages/index.astro` | CV columns, contact details, social links |
 | `public/images/khushi.jpg` | portrait |
 | `public/khushi-more-cv.pdf` | downloadable CV |
-| `public/fish-cursor.png` | grey fish cursor (32 px, hotspot 2 16) |
+| `public/fish-cursor.png` | grey fish cursor (32 px, angled, hotspot 2 2) |
 
 When the CV changes, replace the PDF and update the four CV columns in
 `index.astro` so the page and the download stay in sync.
