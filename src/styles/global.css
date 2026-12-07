@@ -1914,3 +1914,32 @@ section[id] {
     text-align: left;
   }
 }
+
+/* =========================================================
+   Fish cursor
+   The page background uses the fish; links, buttons and
+   fields keep the native cursor so clicking stays exact.
+   The hotspot sits on the fish's nose.
+   ========================================================= */
+html {
+  cursor: url('/fish-cursor.png') 2 16, auto;
+}
+a,
+button,
+[role='button'],
+summary,
+label,
+select,
+input[type='button'],
+input[type='submit'],
+input[type='reset'],
+input[type='checkbox'],
+input[type='radio'],
+input[type='range'] {
+  cursor: pointer;
+}
+input,
+textarea,
+[contenteditable='true'] {
+  cursor: text;
+}

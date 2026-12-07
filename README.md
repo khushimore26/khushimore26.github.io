@@ -70,6 +70,7 @@ public/
   logo-deva.svg                   <- Devanagari monogram
   logo-latin.svg                  <- Latin monogram
   favicon.svg                     <- generated from the Devanagari mark
+  fish-cursor.png                 <- grey fish cursor (hotspot on the nose)
 deploy.bat                        <- double-click to publish
 ```
 
@@ -90,9 +91,13 @@ Add `data-split` to a paragraph to get the word-by-word reveal.
 | `src/pages/index.astro` | CV columns, contact details, social links |
 | `public/images/khushi.jpg` | portrait |
 | `public/khushi-more-cv.pdf` | downloadable CV |
+| `public/fish-cursor.png` | grey fish cursor (32 px, hotspot 2 16) |
 
 When the CV changes, replace the PDF and update the four CV columns in
 `index.astro` so the page and the download stay in sync.
+
+The fish cursor is set on `html` in `global.css`. Links, buttons and form
+fields keep the native cursor so clicking stays exact.
 
 ---
 
