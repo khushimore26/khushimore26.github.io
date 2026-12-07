@@ -112,6 +112,12 @@ fields keep the native cursor so clicking stays exact.
   Latin, remembers the choice in `localStorage`, and crossfades over 0.7s. It
   changes the mark only, not the copy.
 
+On phones (620px and under) the hero hands itself over: once the word and the
+line under it have had time to be read, the page glides down to About. It waits
+5.2s (plus the intro on a first visit), stops if you touch or scroll first, runs
+once per tab, and never runs with reduced motion turned on. Tune the wait with
+`READ_MS` in `src/scripts/site.ts`.
+
 To change the default script, edit `data-script="deva"` on `<html>` in
 `src/layouts/Base.astro`.
 

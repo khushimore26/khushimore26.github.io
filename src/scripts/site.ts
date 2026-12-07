@@ -462,6 +462,72 @@ function mount(): Cleanup {
     });
   }
 
+  /* Mobile hand-off — the hero holds long enough to be read, then About takes over */
+  const aboutSection = document.querySelector<HTMLElement>('#about');
+  const phone = window.matchMedia('(max-width: 620px)');
+  const handoffKey = 'practice-handoff';
+  let handoffSeen = false;
+  try {
+    handoffSeen = sessionStorage.getItem(handoffKey) === '1';
+  } catch {}
+
+  if (aboutSection && phone.matches && !noMotion && !handoffSeen) {
+    const READ_MS = 5200;
+    const introOn =
+      !!document.querySelector('.intro') &&
+      !document.documentElement.classList.contains('intro-skip');
+    const cancelEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
+    let timer = 0;
+    let retry = 0;
+    let cancelled = false;
+
+    const stop = () => {
+      if (cancelled) return;
+      cancelled = true;
+      window.clearTimeout(timer);
+      window.clearTimeout(retry);
+      for (const name of cancelEvents) window.removeEventListener(name, stop);
+      window.removeEventListener('scroll', onHandoffScroll);
+    };
+
+    const onHandoffScroll = () => {
+      if (window.scrollY > 8) stop();
+    };
+
+    const handOff = () => {
+      if (cancelled) return;
+      if (document.documentElement.classList.contains('intro-run')) {
+        retry = window.setTimeout(handOff, 400);
+        return;
+      }
+      if (window.scrollY > 8 || document.visibilityState !== 'visible') {
+        stop();
+        return;
+      }
+      try {
+        sessionStorage.setItem(handoffKey, '1');
+      } catch {}
+      stop();
+      if (lenis) {
+        lenis.scrollTo(aboutSection, {
+          offset: 8,
+          duration: 1.2,
+          easing: (t: number) => 1 - Math.pow(1 - t, 3),
+        });
+      } else {
+        aboutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    for (const name of cancelEvents) {
+      window.addEventListener(name, stop, { passive: true });
+    }
+    window.addEventListener('scroll', onHandoffScroll, { passive: true });
+    timer = window.setTimeout(handOff, READ_MS + (introOn ? 2400 : 0));
+
+    cleanups.push(stop);
+  }
+
   /* Intro — the mark holds on blue, then travels into the header as the page arrives */
   const intro = document.querySelector<HTMLElement>('.intro');
   const introSkipped = document.documentElement.classList.contains('intro-skip');
