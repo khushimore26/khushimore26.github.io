@@ -1,0 +1,210 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const posters = [
+  {
+    image: 'only-dead-fish-green.jpg',
+    alt: 'Green and magenta typography poster reading “Only dead fish go with the flow.”',
+    title: 'Only dead fish go with the flow',
+    note: 'Colour study · 01',
+  },
+  {
+    image: 'only-dead-fish-blue.jpg',
+    alt: 'Blue typography poster reading “Only dead fish go with the flow.”',
+    title: 'Only dead fish go with the flow',
+    note: 'Colour study · 02',
+  },
+  {
+    image: 'only-dead-fish-violet.jpg',
+    alt: 'Violet and blue typography poster reading “Only dead fish go with the flow.”',
+    title: 'Only dead fish go with the flow',
+    note: 'Colour study · 03',
+  },
+  {
+    image: 'we-are-all-stories.jpg',
+    alt: 'Black typography poster reading “We are all stories. Not atoms.”',
+    title: 'We are all stories. Not atoms.',
+    note: 'Typographic poster',
+  },
+  {
+    image: 'call-for-entries.jpg',
+    alt: 'Black and white geometric poster for a call for entries, with abstract fish and angular shapes.',
+    title: 'Call for Entries',
+    note: 'Black and white study',
+  },
+  {
+    image: 'think-beyond.jpg',
+    alt: 'Hand-drawn black and white poster of intertwined figures and objects, with the words “Think Beyond.”',
+    title: 'Think Beyond',
+    note: 'Illustrated poster',
+  },
+];
+---
+
+<Base
+  title="Posters — Khushi More"
+  description="A selection of typographic, illustrated and print-led posters by Khushi More."
+>
+  <section class="posters-intro section">
+    <div class="content">
+      <div class="chapter__label" data-reveal>
+        <span>Type, image & print</span>
+        <em>(Selected posters)</em>
+      </div>
+      <div class="posters-intro__line">
+        <h1 class="display" data-split>Posters</h1>
+        <p class="body-xl" data-reveal>
+          Quick to meet. Hard to forget. A selection of typographic and image-led
+          experiments made to be seen at a glance.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="posters-gallery section" aria-label="Poster gallery">
+    <div class="posters-gallery__grid content--wide">
+      {posters.map((poster, index) => (
+        <figure class="poster-card" data-reveal>
+          <div class="poster-card__art">
+            <img
+              src={`/images/posters/${poster.image}`}
+              alt={poster.alt}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              fetchpriority={index === 0 ? 'high' : 'auto'}
+              decoding="async"
+            />
+          </div>
+          <figcaption>
+            <span class="poster-card__number mono">{String(index + 1).padStart(2, '0')}</span>
+            <span class="poster-card__details">
+              <strong>{poster.title}</strong>
+              <span>{poster.note}</span>
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© {new Date().getFullYear()} Khushi More</span>
+    <span><a href="/projects/">All projects</a></span>
+  </footer>
+</Base>
+
+<style>
+  .posters-intro {
+    padding-top: calc(var(--nav-h) + clamp(32px, 5vw, 76px));
+    padding-bottom: clamp(34px, 6vw, 88px);
+  }
+
+  .posters-intro__line {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: clamp(24px, 5vw, 80px);
+    margin-top: clamp(30px, 5vw, 72px);
+  }
+
+  .posters-intro__line h1 {
+    flex: 0 0 auto;
+  }
+
+  .posters-intro__line p {
+    width: min(38%, 480px);
+    margin-bottom: 0.12em;
+  }
+
+  .posters-gallery {
+    padding-top: 0;
+    padding-bottom: clamp(64px, 10vw, 150px);
+  }
+
+  .posters-gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(22px, 3.2vw, 48px) clamp(12px, 1.6vw, 24px);
+  }
+
+  .poster-card {
+    min-width: 0;
+  }
+
+  .poster-card__art {
+    overflow: hidden;
+    background: #e8e7e2;
+  }
+
+  .poster-card__art img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 595.3 / 841.9;
+    object-fit: contain;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .poster-card:hover .poster-card__art img {
+    transform: scale(1.025);
+  }
+
+  .poster-card figcaption {
+    display: grid;
+    grid-template-columns: 2em minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .poster-card__number {
+    color: var(--grey);
+    font-size: 11px;
+    padding-top: 2px;
+  }
+
+  .poster-card__details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .poster-card__details strong {
+    font-size: clamp(13px, 1vw, 16px);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .poster-card__details > span {
+    color: var(--grey);
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  @media (max-width: 1000px) {
+    .posters-gallery__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .posters-intro__line p {
+      width: min(42%, 440px);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .posters-intro__line {
+      display: block;
+    }
+
+    .posters-intro__line h1 {
+      font-size: clamp(56px, 18vw, 112px);
+    }
+
+    .posters-intro__line p {
+      width: min(100%, 34ch);
+      margin: 28px 0 0;
+    }
+
+    .posters-gallery__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
