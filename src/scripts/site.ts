@@ -110,6 +110,33 @@ function mount(): Cleanup {
   const playbackStatus =
     carouselWall?.querySelector<HTMLElement>('[data-carousel-status]');
 
+  const posterObserver =
+    'IntersectionObserver' in window
+      ? new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const video = entry.target;
+              if (!(video instanceof HTMLVideoElement)) return;
+              const poster = video.dataset.videoPoster;
+              if (poster) video.poster = poster;
+              observer.unobserve(video);
+            });
+          },
+          { rootMargin: '320px' },
+        )
+      : null;
+
+  if (carouselVideos.length) {
+    carouselVideos.forEach((video) => {
+      const poster = video.dataset.videoPoster;
+      if (!poster) return;
+      if (posterObserver) posterObserver.observe(video);
+      else video.poster = poster;
+    });
+    cleanups.push(() => posterObserver?.disconnect());
+  }
+
   if (
     carouselVideos.length &&
     playAllButton &&
@@ -124,17 +151,12 @@ function mount(): Cleanup {
       carouselWall.querySelector<HTMLVideoElement>('[data-carousel-audio]') ??
       carouselVideos[0];
 
-    const waitForVideoReady = (
-      video: HTMLVideoElement,
-      fullBuffer: boolean,
-    ) => {
-      const requiredState = fullBuffer
-        ? HTMLMediaElement.HAVE_ENOUGH_DATA
-        : HTMLMediaElement.HAVE_FUTURE_DATA;
+    const waitForVideoReady = (video: HTMLVideoElement) => {
+      const requiredState = HTMLMediaElement.HAVE_FUTURE_DATA;
       if (video.readyState >= requiredState) return Promise.resolve();
 
       return new Promise<void>((resolve, reject) => {
-        const readyEvent = fullBuffer ? 'canplaythrough' : 'canplay';
+        const readyEvent = 'canplay';
         const cleanup = () => {
           video.removeEventListener(readyEvent, onReady);
           video.removeEventListener('error', onError);
@@ -150,10 +172,8 @@ function mount(): Cleanup {
 
         video.addEventListener(readyEvent, onReady, { once: true });
         video.addEventListener('error', onError, { once: true });
-        if (fullBuffer) {
-          video.preload = 'auto';
-          video.load();
-        }
+        video.preload = 'auto';
+        video.load();
       });
     };
 
@@ -199,15 +219,15 @@ function mount(): Cleanup {
             video.volume = video === audioTrack ? 0.18 : 0;
           });
           playbackStatus.textContent =
-            'Buffering all four videos before synchronized playback...';
+            'Loading the first frames for synchronized playback...';
 
           let readyCount = 0;
           await Promise.all(
             carouselVideos.map(async (video) => {
-              await waitForVideoReady(video, true);
+              await waitForVideoReady(video);
               readyCount += 1;
               playAllButton.textContent = `Loading ${readyCount}/${carouselVideos.length}...`;
-              playbackStatus.textContent = `${readyCount} of ${carouselVideos.length} videos ready; waiting for the rest.`;
+              playbackStatus.textContent = `${readyCount} of ${carouselVideos.length} videos ready; waiting for the rest to buffer.`;
             }),
           );
           if (!playbackRequested) return;
@@ -219,7 +239,7 @@ function mount(): Cleanup {
             'Waiting until all four videos are ready to resume...';
           recovering = true;
           await Promise.all(
-            carouselVideos.map((video) => waitForVideoReady(video, false)),
+            carouselVideos.map((video) => waitForVideoReady(video)),
           );
           recovering = false;
           if (!playbackRequested) return;
@@ -257,7 +277,7 @@ function mount(): Cleanup {
         'A video is buffering. All four are paused and will realign before resuming.';
 
       void Promise.all(
-        carouselVideos.map((video) => waitForVideoReady(video, false)),
+        carouselVideos.map((video) => waitForVideoReady(video)),
       )
         .then(async () => {
           if (!playbackRequested) return;

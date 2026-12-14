@@ -99,7 +99,7 @@ All four source videos use the same soundtrack. Playing four copies together wou
 
 ### Four student treatments
 
-These motion previews show four student variations. Choose Play all to wait for every clip to buffer before they start together. If any clip stalls, the whole group pauses and realigns before resuming.
+These motion previews show four student variations. Choose Play all to start them together as soon as each clip has enough data to play; buffering continues during playback. If any clip stalls, the whole group pauses and realigns before resuming.
 
 <div class="carousel-process__showcase" data-carousel-wall>
   <div class="carousel-process__toolbar">
@@ -112,25 +112,25 @@ These motion previews show four student variations. Choose Play all to wait for 
   </div>
   <div class="carousel-process__video-grid" id="carousel-video-grid">
   <figure class="carousel-process__student">
-    <video controls preload="none" playsinline muted loop data-carousel-video data-carousel-audio poster="/videos/carousel-2026/aastha-carousel-poster.png" aria-label="Aastha's student carousel preview">
+    <video controls preload="none" playsinline muted loop data-carousel-video data-carousel-audio data-video-poster="/videos/carousel-2026/aastha-carousel-poster.png" aria-label="Aastha's student carousel preview">
       <source src="/videos/carousel-2026/aastha-carousel.mp4" type="video/mp4" />
     </video>
     <figcaption><strong>Aastha</strong><span>Student carousel preview</span></figcaption>
   </figure>
   <figure class="carousel-process__student">
-    <video controls preload="none" playsinline muted loop data-carousel-video poster="/videos/carousel-2026/avanti-carousel-poster.png" aria-label="Avanti's student carousel preview">
+    <video controls preload="none" playsinline muted loop data-carousel-video data-video-poster="/videos/carousel-2026/avanti-carousel-poster.png" aria-label="Avanti's student carousel preview">
       <source src="/videos/carousel-2026/avanti-carousel.mp4" type="video/mp4" />
     </video>
     <figcaption><strong>Avanti</strong><span>Student carousel preview</span></figcaption>
   </figure>
   <figure class="carousel-process__student">
-    <video controls preload="none" playsinline muted loop data-carousel-video poster="/videos/carousel-2026/hrishicaa-carousel-poster.png" aria-label="Hrishicaa's student carousel preview">
+    <video controls preload="none" playsinline muted loop data-carousel-video data-video-poster="/videos/carousel-2026/hrishicaa-carousel-poster.png" aria-label="Hrishicaa's student carousel preview">
       <source src="/videos/carousel-2026/hrishicaa-carousel.mp4" type="video/mp4" />
     </video>
     <figcaption><strong>Hrishicaa</strong><span>Student carousel preview</span></figcaption>
   </figure>
   <figure class="carousel-process__student">
-    <video controls preload="none" playsinline muted loop data-carousel-video poster="/videos/carousel-2026/krishnanshi-carousel-poster.png" aria-label="Krishnanshi's student carousel preview">
+    <video controls preload="none" playsinline muted loop data-carousel-video data-video-poster="/videos/carousel-2026/krishnanshi-carousel-poster.png" aria-label="Krishnanshi's student carousel preview">
       <source src="/videos/carousel-2026/krishnanshi-carousel.mp4" type="video/mp4" />
     </video>
     <figcaption><strong>Krishnanshi</strong><span>Student carousel preview</span></figcaption>

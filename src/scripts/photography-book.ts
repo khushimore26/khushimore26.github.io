@@ -1,4 +1,5 @@
 import { PageFlip, type PageFlipEvent } from 'page-flip';
+import { loadFlipbookImages } from './flipbook-images';
 
 const pageImages = Array.from(
   { length: 18 },
@@ -95,7 +96,7 @@ function mountBook(root: HTMLElement) {
     status.textContent = 'Use the arrows, swipe, or page slider to turn the pages.';
   });
 
-  pageFlip.loadFromImages(pageImages);
+  loadFlipbookImages(pageFlip, pageImages, progress);
   canvas = bookElement.querySelector<HTMLCanvasElement>('canvas');
   if (!canvas) {
     throw new Error('The photography reader canvas could not be created.');

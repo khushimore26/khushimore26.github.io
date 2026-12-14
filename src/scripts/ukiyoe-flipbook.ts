@@ -1,4 +1,5 @@
 import { PageFlip, type PageFlipEvent } from 'page-flip';
+import { loadFlipbookImages } from './flipbook-images';
 
 const pageImages = Array.from(
   { length: 8 },
@@ -96,7 +97,7 @@ function mountReader(root: HTMLElement) {
     status.textContent = 'Use the arrows, swipe, or the page slider to explore.';
   });
 
-  pageFlip.loadFromImages(pageImages);
+  loadFlipbookImages(pageFlip, pageImages, progress);
   canvas = bookElement.querySelector<HTMLCanvasElement>('canvas');
   if (!canvas) {
     throw new Error('The Ukiyo-e reader canvas could not be created.');

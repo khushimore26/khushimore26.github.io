@@ -1,4 +1,5 @@
 import { PageFlip, type PageFlipEvent } from 'page-flip';
+import { loadFlipbookImages } from './flipbook-images';
 
 const pageImages = Array.from(
   { length: 66 },
@@ -95,7 +96,7 @@ function mountReader(root: HTMLElement) {
     status.textContent = 'Use the arrows, swipe, or page slider to turn the book.';
   });
 
-  pageFlip.loadFromImages(pageImages);
+  loadFlipbookImages(pageFlip, pageImages, progress);
   canvas = bookElement.querySelector<HTMLCanvasElement>('canvas');
   if (!canvas) {
     throw new Error('The Be Print Ready book canvas could not be created.');
