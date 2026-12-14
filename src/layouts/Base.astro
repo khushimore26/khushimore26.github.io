@@ -5,16 +5,29 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  /** Page language. Drives the lang attribute and the Devanagari font. */
+  lang?: 'en' | 'hi';
 }
 
 const {
   title = 'Khushi More — Graphic Designer',
   description = 'Portfolio and story of Khushi More, a graphic designer working across type, image and motion.',
+  lang = 'en',
 } = Astro.props;
+
+const isHi = lang === 'hi';
+const site = Astro.site ?? new URL(Astro.url.origin);
+const englishHome = new URL('/', site);
+const hindiHome = new URL('/hi/', site);
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isHome = path === '/' || path === '/hi';
+const fonts = isHi
+  ? 'https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap'
+  : 'https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap';
 ---
 
 <!doctype html>
-<html lang="en" data-script="deva">
+<html lang={lang} data-script="deva">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,14 +38,20 @@ const {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap"
-    />
+    <link rel="stylesheet" href={fonts} />
+
+    {isHome && (
+      <>
+        <link rel="alternate" hreflang="en" href={englishHome.href} />
+        <link rel="alternate" hreflang="hi" href={hindiHome.href} />
+        <link rel="alternate" hreflang="x-default" href={englishHome.href} />
+      </>
+    )}
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={isHi ? 'hi_IN' : 'en_IN'} />
 
     <script is:inline>
       // Restore the chosen monogram before first paint, and decide whether the
