@@ -5,6 +5,7 @@ discipline: "Motion & Type"
 client: "Self-initiated"
 role: "Design & animation"
 order: 5
+showInPortfolio: false
 cover: "/covers/kinetic.svg"
 accent: "#B4341E"
 summary: "A study of letterforms that refuse to sit still — testing how far a typeface can bend before it stops being readable."

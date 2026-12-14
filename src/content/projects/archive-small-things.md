@@ -5,6 +5,7 @@ discipline: "Digital Product"
 client: "Self-initiated"
 role: "Concept, design, build"
 order: 10
+showInPortfolio: false
 cover: "/covers/archive.svg"
 accent: "#B4341E"
 summary: "A small web archive for objects too ordinary to photograph and too specific to throw away."

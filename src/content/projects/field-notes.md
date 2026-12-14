@@ -5,6 +5,7 @@ discipline: "Book & Photography"
 client: "Self-published"
 role: "Photography, editing, design"
 order: 8
+showInPortfolio: false
 cover: "/covers/field-notes.svg"
 accent: "#6E7452"
 summary: "A risograph field guide to the small, overlooked things found on three weeks of walking through the Deccan plateau."

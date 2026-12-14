@@ -12,6 +12,7 @@ const projects = defineCollection({
     order: z.number(),
     cover: z.string(),
     summary: z.string(),
+    showInPortfolio: z.boolean().default(true),
     accent: z.string().default('#B4341E'),
   }),
 });

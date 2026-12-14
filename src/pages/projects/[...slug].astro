@@ -21,8 +21,14 @@ const { Content } = await render(project);
 const all = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order,
 );
-const index = all.findIndex((p) => p.id === project.id);
-const next = all[index + 1] ?? all[0];
+const visibleProjects = all.filter((p) => p.data.showInPortfolio);
+const visibleIndex = visibleProjects.findIndex((p) => p.id === project.id);
+const index =
+  visibleIndex >= 0
+    ? visibleIndex
+    : all.findIndex((p) => p.id === project.id);
+const next =
+  visibleProjects[visibleIndex + 1] ?? visibleProjects[0];
 ---
 
 <Base

@@ -5,6 +5,7 @@ discipline: "Editorial & Type"
 client: "Course project"
 role: "Editorial design"
 order: 6
+showInPortfolio: false
 cover: "/covers/grid.svg"
 accent: "#17160F"
 summary: "A 96-page reader that treats the modular grid as an active participant rather than a neutral container."
