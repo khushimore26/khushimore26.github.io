@@ -868,6 +868,10 @@ html[data-script="latin"] .intro__logo--deva {
   width: 100%;
   margin-left: 0;
 }
+.prose--finding-the-way {
+  width: 100%;
+  margin-left: 0;
+}
 .prose--kopiko > .body-xl,
 .prose--kopiko > div > * {
   width: min(62%, 900px);
@@ -894,6 +898,29 @@ html[data-script="latin"] .intro__logo--deva {
   background: #fff;
 }
 .be-print-ready__figure figcaption {
+  max-width: 720px;
+  margin-top: 8px;
+  color: var(--grey);
+  font-size: clamp(11px, 0.8vw, 13px);
+  line-height: 1.4;
+}
+.prose--finding-the-way > .body-xl,
+.prose--finding-the-way > div > :not(.finding-way__figure) {
+  width: min(62%, 900px);
+  margin-left: 33.33%;
+}
+.finding-way__figure {
+  width: 100%;
+  margin-block: clamp(24px, 3vw, 42px);
+}
+.finding-way__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgb(27 28 30 / 0.14);
+  background: #fff;
+}
+.finding-way__figure figcaption {
   max-width: 720px;
   margin-top: 8px;
   color: var(--grey);
@@ -1157,6 +1184,11 @@ html[data-script="latin"] .intro__logo--deva {
   }
   .prose--be-print-ready > .body-xl,
   .prose--be-print-ready > div > :not(.be-print-ready__figure) {
+    margin-left: 0;
+    width: 100%;
+  }
+  .prose--finding-the-way > .body-xl,
+  .prose--finding-the-way > div > :not(.finding-way__figure) {
     margin-left: 0;
     width: 100%;
   }
