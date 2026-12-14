@@ -1945,3 +1945,197 @@ textarea,
 [contenteditable='true'] {
   cursor: text;
 }
+
+/* =========================================================
+   Language switch
+   Sits beside the monogram toggle; the underline keeps it
+   distinct from the अ / A control.
+   ========================================================= */
+.lang-switch {
+  margin-left: clamp(12px, 1.6vw, 22px);
+  font-size: clamp(12px, 0.95vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  text-decoration-color: rgb(27 28 30 / 0.55);
+  opacity: 0.72;
+  pointer-events: auto;
+  transition:
+    opacity 0.3s var(--ease),
+    text-decoration-color 0.3s var(--ease);
+}
+.lang-switch:hover {
+  opacity: 1;
+  text-decoration-color: currentColor;
+}
+
+/* =========================================================
+   Hindi — Devanagari setting
+   Devanagari needs looser leading and no tracking. The display
+   sizes come down a step because the words are longer than
+   their English counterparts.
+   ========================================================= */
+html[lang="hi"] {
+  --sans: "Archivo", "Noto Sans Devanagari", "Nirmala UI",
+    "Kohinoor Devanagari", "Devanagari Sangam MN", system-ui, sans-serif;
+}
+html[lang="hi"] body {
+  letter-spacing: 0;
+  line-height: 1.62;
+}
+html[lang="hi"] .display,
+html[lang="hi"] .display--sm,
+html[lang="hi"] .hero__title,
+html[lang="hi"] .domains__name,
+html[lang="hi"] .process__title,
+html[lang="hi"] .notes__item h2,
+html[lang="hi"] .notes__foot,
+html[lang="hi"] .why__item h3,
+html[lang="hi"] .contact__title {
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[lang="hi"] .display {
+  line-height: 1.1;
+}
+html[lang="hi"] .display--sm {
+  line-height: 1.32;
+  font-size: clamp(36px, 6.8vw, 104px);
+}
+html[lang="hi"] .hero--practice .hero__title {
+  font-size: clamp(46px, 16.5vw, 250px);
+  line-height: 1.12;
+}
+html[lang="hi"] .hero__intro {
+  max-width: 48ch;
+  line-height: 1.6;
+}
+html[lang="hi"] .body-xl {
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+html[lang="hi"] .body-lg {
+  line-height: 1.62;
+  letter-spacing: 0;
+}
+html[lang="hi"] .mono {
+  letter-spacing: 0.02em;
+}
+html[lang="hi"] .nav__link {
+  font-size: clamp(12px, 0.95vw, 15px);
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+html[lang="hi"] .chapter__label {
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+html[lang="hi"] .chapter__label em {
+  letter-spacing: 0.01em;
+}
+html[lang="hi"] .domains__name {
+  font-size: clamp(24px, 5.6vw, 92px);
+  line-height: 1.28;
+}
+html[lang="hi"] .process__title {
+  font-size: clamp(21px, 2.1vw, 33px);
+  line-height: 1.3;
+}
+html[lang="hi"] .process__text {
+  line-height: 1.65;
+  max-width: 40rem;
+}
+html[lang="hi"] .notes__item h2 {
+  line-height: 1.42;
+  max-width: 26ch;
+}
+html[lang="hi"] .notes__item p {
+  line-height: 1.65;
+  max-width: 30rem;
+}
+html[lang="hi"] .notes__foot {
+  line-height: 1.4;
+}
+html[lang="hi"] .why__lead {
+  line-height: 1.6;
+}
+html[lang="hi"] .why__item h3 {
+  line-height: 1.42;
+}
+html[lang="hi"] .cv__col h3 {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+html[lang="hi"] .cv__entry strong {
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+html[lang="hi"] .cv__entry span,
+html[lang="hi"] .cv__list li {
+  line-height: 1.6;
+}
+html[lang="hi"] .cv__foot-row .mono {
+  letter-spacing: 0.02em;
+}
+html[lang="hi"] .contact__title {
+  font-size: clamp(42px, 9.5vw, 150px);
+  line-height: 1.24;
+}
+html[lang="hi"] .contact__col li {
+  line-height: 1.7;
+}
+html[lang="hi"] .footer {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+/* Give Devanagari ascenders and descenders room inside the
+   overflow-hidden word masks used by the reveal animation. */
+html[lang="hi"] .w {
+  padding-top: 0.18em;
+  margin-top: -0.18em;
+  padding-bottom: 0.3em;
+  margin-bottom: -0.3em;
+}
+@media (max-width: 620px) {
+  .lang::before {
+    display: none;
+  }
+  .lang {
+    margin-left: 14px;
+  }
+  html[lang="hi"] .nav__link {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  html[lang="hi"] .nav__link:last-child {
+    display: inline;
+  }
+  html[lang="hi"] .nav__links {
+    gap: 6px 8px;
+  }
+  html[lang="hi"] .lang-switch {
+    margin-left: 8px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 420px) {
+  html[lang="hi"] .lang {
+    display: none;
+  }
+  html[lang="hi"] .lang-switch {
+    margin-left: 8px;
+  }
+}
+@media (max-width: 640px) {
+  html[lang="hi"] .hero--practice .hero__title {
+    font-size: clamp(42px, 15vw, 100px);
+  }
+  html[lang="hi"] .contact__title {
+    font-size: clamp(38px, 10vw, 72px);
+  }
+  html[lang="hi"] .notes__item h2 {
+    max-width: none;
+  }
+}
