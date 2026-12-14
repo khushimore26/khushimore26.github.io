@@ -905,7 +905,7 @@ html[data-script="latin"] .intro__logo--deva {
   line-height: 1.4;
 }
 .prose--finding-the-way > .body-xl,
-.prose--finding-the-way > div > :not(.finding-way__figure) {
+.prose--finding-the-way > div > :not(.finding-way__figure):not(.finding-way-scans) {
   width: min(62%, 900px);
   margin-left: 33.33%;
 }
@@ -1188,7 +1188,7 @@ html[data-script="latin"] .intro__logo--deva {
     width: 100%;
   }
   .prose--finding-the-way > .body-xl,
-  .prose--finding-the-way > div > :not(.finding-way__figure) {
+  .prose--finding-the-way > div > :not(.finding-way__figure):not(.finding-way-scans) {
     margin-left: 0;
     width: 100%;
   }

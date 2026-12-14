@@ -1,0 +1,169 @@
+---
+const pages = Array.from({ length: 35 }, (_, index) => index + 1);
+---
+
+<section class="finding-way-scans" data-scans-carousel aria-label="Bus terminal fieldwork scans">
+  <div class="finding-way-scans__heading">
+    <p>Fieldwork scans <span aria-hidden="true">·</span> 35 pages</p>
+    <button
+      class="finding-way-scans__toggle"
+      type="button"
+      data-scans-toggle
+      aria-pressed="false"
+    >
+      Pause motion
+    </button>
+  </div>
+  <div class="finding-way-scans__viewport">
+    <div class="finding-way-scans__track">
+      {Array.from({ length: 2 }, (_, copyIndex) => (
+        <div class="finding-way-scans__sequence" aria-hidden={copyIndex === 1 ? 'true' : undefined}>
+          {pages.map((page) => (
+            <figure class="finding-way-scans__item">
+              <img
+                src={`/images/finding-the-way/scans/scan-${String(page).padStart(2, '0')}.webp`}
+                alt={copyIndex === 1 ? '' : `Scanned fieldwork page ${page} of 35`}
+                loading={page <= 4 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+              <figcaption>{String(page).padStart(2, '0')}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-scans-carousel]').forEach((carousel) => {
+    const button = carousel.querySelector<HTMLButtonElement>('[data-scans-toggle]');
+    if (!button) return;
+
+    button.addEventListener('click', () => {
+      const paused = carousel.dataset.paused === 'true';
+      carousel.dataset.paused = String(!paused);
+      button.setAttribute('aria-pressed', String(!paused));
+      button.textContent = paused ? 'Pause motion' : 'Resume motion';
+    });
+  });
+</script>
+
+<style>
+  .finding-way-scans {
+    width: 100%;
+    margin-block: clamp(28px, 4vw, 56px);
+  }
+
+  .finding-way-scans__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .finding-way-scans__heading p {
+    margin: 0;
+    color: var(--grey);
+    font-size: clamp(11px, 0.9vw, 13px);
+    letter-spacing: 0.04em;
+  }
+
+  .finding-way-scans__toggle {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 7px 13px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .finding-way-scans__toggle:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  .finding-way-scans__viewport {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .finding-way-scans__track {
+    display: flex;
+    width: max-content;
+    animation: finding-way-scans-right 150s linear infinite;
+    will-change: transform;
+  }
+
+  .finding-way-scans[data-paused='true'] .finding-way-scans__track,
+  .finding-way-scans:hover .finding-way-scans__track {
+    animation-play-state: paused;
+  }
+
+  .finding-way-scans__sequence {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: flex-start;
+    gap: clamp(12px, 1.8vw, 24px);
+    padding-right: clamp(12px, 1.8vw, 24px);
+  }
+
+  .finding-way-scans__item {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .finding-way-scans__item img {
+    display: block;
+    width: auto;
+    height: clamp(150px, 22vw, 290px);
+    max-width: none;
+    object-fit: contain;
+    border: 1px solid rgb(27 28 30 / 0.14);
+    background: var(--paper);
+  }
+
+  .finding-way-scans__item figcaption {
+    color: var(--grey);
+    font-size: 10px;
+    line-height: 1;
+  }
+
+  @keyframes finding-way-scans-right {
+    from {
+      transform: translateX(-50%);
+    }
+
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .finding-way-scans__toggle {
+      display: none;
+    }
+
+    .finding-way-scans__viewport {
+      overflow-x: auto;
+    }
+
+    .finding-way-scans__track {
+      animation: none;
+      transform: none;
+      will-change: auto;
+    }
+
+    .finding-way-scans__sequence[aria-hidden='true'] {
+      display: none;
+    }
+  }
+</style>

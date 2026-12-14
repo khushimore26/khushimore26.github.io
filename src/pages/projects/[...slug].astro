@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Media from '../../components/Media.astro';
 import KopikoStrategy from '../../components/KopikoStrategy.astro';
+import FindingWayScans from '../../components/FindingWayScans.astro';
 import UkiyoeFlipbook from '../../components/UkiyoeFlipbook.astro';
 import BePrintReadyFlipbook from '../../components/BePrintReadyFlipbook.astro';
 import PostersWall from '../../components/PostersWall.astro';
@@ -97,7 +98,7 @@ const next =
       ]}>
         <p class="body-xl" data-split>{project.data.summary}</p>
         <div style="margin-top: clamp(28px, 4vw, 56px);">
-          <Content components={{ KopikoStrategy }} />
+          <Content components={{ KopikoStrategy, FindingWayScans }} />
         </div>
       </div>
     </div>
