@@ -1369,7 +1369,7 @@ html[data-script="latin"] .intro__logo--deva {
     margin-left: 0;
   }
   .journal-entry__body {
-    width: 100%;
+    width: calc(100% - 2 * var(--pad));
   }
 }
 @media (max-width: 620px) {
