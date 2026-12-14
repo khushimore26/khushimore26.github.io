@@ -4,7 +4,6 @@ const pages = Array.from({ length: 35 }, (_, index) => index + 1);
 
 <section class="finding-way-scans" data-scans-carousel aria-label="Bus terminal fieldwork scans">
   <div class="finding-way-scans__heading">
-    <p>Fieldwork scans <span aria-hidden="true">·</span> 35 pages</p>
     <button
       class="finding-way-scans__toggle"
       type="button"
@@ -58,16 +57,9 @@ const pages = Array.from({ length: 35 }, (_, index) => index + 1);
   .finding-way-scans__heading {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 16px;
     margin-bottom: 14px;
-  }
-
-  .finding-way-scans__heading p {
-    margin: 0;
-    color: var(--grey);
-    font-size: clamp(11px, 0.9vw, 13px);
-    letter-spacing: 0.04em;
   }
 
   .finding-way-scans__toggle {
@@ -96,7 +88,7 @@ const pages = Array.from({ length: 35 }, (_, index) => index + 1);
   .finding-way-scans__track {
     display: flex;
     width: max-content;
-    animation: finding-way-scans-right 150s linear infinite;
+    animation: finding-way-scans-right 75s linear infinite;
     will-change: transform;
   }
 
