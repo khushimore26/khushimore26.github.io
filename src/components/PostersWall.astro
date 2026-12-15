@@ -1,40 +1,59 @@
----
+﻿---
+interface Props {
+  lang?: 'en' | 'hi';
+}
+
+const { lang = 'en' } = Astro.props;
+const hi = lang === 'hi';
+
 const posters = {
   green: {
     image: 'only-dead-fish-green.jpg',
-    alt: 'Green and magenta typography poster reading “Only dead fish go with the flow.”',
-    title: 'Only dead fish go with the flow',
-    note: 'Colour study · 01',
+    alt: hi
+      ? 'à¤¹à¤°à¥‡ à¤”à¤° à¤®à¥ˆà¤œà¥‡à¤‚à¤Ÿà¤¾ à¤Ÿà¤¾à¤‡à¤ªà¥‹à¤—à¥à¤°à¤¾à¤«à¤¼à¥€ à¤ªà¥‹à¤¸à¥à¤Ÿà¤°, à¤œà¤¿à¤¸ à¤ªà¤° à¤²à¤¿à¤–à¤¾ à¤¹à¥ˆ â€œOnly dead fish go with the flow.â€'
+      : 'Green and magenta typography poster reading â€œOnly dead fish go with the flow.â€',
+    title: hi ? 'à¤¸à¤¿à¤°à¥à¤«à¤¼ à¤®à¤°à¥€ à¤®à¤›à¤²à¤¿à¤¯à¤¾à¤ à¤§à¤¾à¤°à¤¾ à¤•à¥‡ à¤¸à¤¾à¤¥ à¤¬à¤¹à¤¤à¥€ à¤¹à¥ˆà¤‚' : 'Only dead fish go with the flow',
+    note: hi ? 'à¤°à¤‚à¤— à¤…à¤§à¥à¤¯à¤¯à¤¨ Â· 01' : 'Colour study Â· 01',
   },
   blue: {
     image: 'only-dead-fish-blue.jpg',
-    alt: 'Blue typography poster reading “Only dead fish go with the flow.”',
-    title: 'Only dead fish go with the flow',
-    note: 'Colour study · 02',
+    alt: hi
+      ? 'à¤¨à¥€à¤²à¥‡ à¤°à¤‚à¤— à¤•à¤¾ à¤Ÿà¤¾à¤‡à¤ªà¥‹à¤—à¥à¤°à¤¾à¤«à¤¼à¥€ à¤ªà¥‹à¤¸à¥à¤Ÿà¤°, à¤œà¤¿à¤¸ à¤ªà¤° à¤²à¤¿à¤–à¤¾ à¤¹à¥ˆ â€œOnly dead fish go with the flow.â€'
+      : 'Blue typography poster reading â€œOnly dead fish go with the flow.â€',
+    title: hi ? 'à¤¸à¤¿à¤°à¥à¤«à¤¼ à¤®à¤°à¥€ à¤®à¤›à¤²à¤¿à¤¯à¤¾à¤ à¤§à¤¾à¤°à¤¾ à¤•à¥‡ à¤¸à¤¾à¤¥ à¤¬à¤¹à¤¤à¥€ à¤¹à¥ˆà¤‚' : 'Only dead fish go with the flow',
+    note: hi ? 'à¤°à¤‚à¤— à¤…à¤§à¥à¤¯à¤¯à¤¨ Â· 02' : 'Colour study Â· 02',
   },
   violet: {
     image: 'only-dead-fish-violet.jpg',
-    alt: 'Violet and blue typography poster reading “Only dead fish go with the flow.”',
-    title: 'Only dead fish go with the flow',
-    note: 'Colour study · 03',
+    alt: hi
+      ? 'à¤¬à¥ˆà¤‚à¤—à¤¨à¥€ à¤”à¤° à¤¨à¥€à¤²à¥‡ à¤°à¤‚à¤— à¤•à¤¾ à¤Ÿà¤¾à¤‡à¤ªà¥‹à¤—à¥à¤°à¤¾à¤«à¤¼à¥€ à¤ªà¥‹à¤¸à¥à¤Ÿà¤°, à¤œà¤¿à¤¸ à¤ªà¤° à¤²à¤¿à¤–à¤¾ à¤¹à¥ˆ â€œOnly dead fish go with the flow.â€'
+      : 'Violet and blue typography poster reading â€œOnly dead fish go with the flow.â€',
+    title: hi ? 'à¤¸à¤¿à¤°à¥à¤«à¤¼ à¤®à¤°à¥€ à¤®à¤›à¤²à¤¿à¤¯à¤¾à¤ à¤§à¤¾à¤°à¤¾ à¤•à¥‡ à¤¸à¤¾à¤¥ à¤¬à¤¹à¤¤à¥€ à¤¹à¥ˆà¤‚' : 'Only dead fish go with the flow',
+    note: hi ? 'à¤°à¤‚à¤— à¤…à¤§à¥à¤¯à¤¯à¤¨ Â· 03' : 'Colour study Â· 03',
   },
   stories: {
     image: 'we-are-all-stories.jpg',
-    alt: 'Black typography poster reading “We are all stories. Not atoms.”',
-    title: 'We are all stories. Not atoms.',
-    note: 'Typographic poster',
+    alt: hi
+      ? 'à¤•à¤¾à¤²à¥‡ à¤°à¤‚à¤— à¤•à¤¾ à¤Ÿà¤¾à¤‡à¤ªà¥‹à¤—à¥à¤°à¤¾à¤«à¤¼à¥€ à¤ªà¥‹à¤¸à¥à¤Ÿà¤°, à¤œà¤¿à¤¸ à¤ªà¤° à¤²à¤¿à¤–à¤¾ à¤¹à¥ˆ â€œWe are all stories. Not atoms.â€'
+      : 'Black typography poster reading â€œWe are all stories. Not atoms.â€',
+    title: hi ? 'à¤¹à¤® à¤¸à¤¬ à¤•à¤¹à¤¾à¤¨à¤¿à¤¯à¤¾à¤ à¤¹à¥ˆà¤‚à¥¤ à¤ªà¤°à¤®à¤¾à¤£à¥ à¤¨à¤¹à¥€à¤‚à¥¤' : 'We are all stories. Not atoms.',
+    note: hi ? 'à¤Ÿà¤¾à¤‡à¤ªà¥‹à¤—à¥à¤°à¤¾à¤«à¤¼à¤¿à¤• à¤ªà¥‹à¤¸à¥à¤Ÿà¤°' : 'Typographic poster',
   },
   entries: {
     image: 'call-for-entries.jpg',
-    alt: 'Black and white geometric call-for-entries poster with abstract fish shapes.',
-    title: 'Call for Entries',
-    note: 'Black and white study',
+    alt: hi
+      ? 'à¤•à¤¾à¤²à¥‡ à¤”à¤° à¤¸à¤«à¤¼à¥‡à¤¦ à¤œà¥à¤¯à¤¾à¤®à¤¿à¤¤à¥€à¤¯ â€œà¤ªà¥à¤°à¤µà¤¿à¤·à¥à¤Ÿà¤¿à¤¯à¤¾à¤ à¤†à¤®à¤‚à¤¤à¥à¤°à¤¿à¤¤â€ à¤ªà¥‹à¤¸à¥à¤Ÿà¤°, à¤œà¤¿à¤¸à¤®à¥‡à¤‚ à¤®à¤›à¤²à¥€ à¤œà¥ˆà¤¸à¥€ à¤…à¤®à¥‚à¤°à¥à¤¤ à¤†à¤•à¥ƒà¤¤à¤¿à¤¯à¤¾à¤ à¤¹à¥ˆà¤‚à¥¤'
+      : 'Black and white geometric call-for-entries poster with abstract fish shapes.',
+    title: hi ? 'à¤ªà¥à¤°à¤µà¤¿à¤·à¥à¤Ÿà¤¿à¤¯à¤¾à¤ à¤†à¤®à¤‚à¤¤à¥à¤°à¤¿à¤¤' : 'Call for Entries',
+    note: hi ? 'à¤•à¤¾à¤²à¥‡-à¤¸à¤«à¤¼à¥‡à¤¦ à¤…à¤§à¥à¤¯à¤¯à¤¨' : 'Black and white study',
   },
   think: {
     image: 'think-beyond.jpg',
-    alt: 'Hand-drawn black and white poster of intertwined figures and objects, with the words “Think Beyond.”',
-    title: 'Think Beyond',
-    note: 'Illustrated poster',
+    alt: hi
+      ? 'à¤¹à¤¾à¤¥ à¤¸à¥‡ à¤¬à¤¨à¤¾ à¤•à¤¾à¤²à¥‡-à¤¸à¤«à¤¼à¥‡à¤¦ à¤ªà¥‹à¤¸à¥à¤Ÿà¤°, à¤œà¤¿à¤¸à¤®à¥‡à¤‚ à¤†à¤ªà¤¸ à¤®à¥‡à¤‚ à¤‰à¤²à¤à¥€ à¤†à¤•à¥ƒà¤¤à¤¿à¤¯à¤¾à¤ à¤”à¤° à¤µà¤¸à¥à¤¤à¥à¤à¤ à¤¹à¥ˆà¤‚, à¤¸à¤¾à¤¥ à¤®à¥‡à¤‚ à¤¶à¤¬à¥à¤¦ â€œThink Beyond.â€'
+      : 'Hand-drawn black and white poster of intertwined figures and objects, with the words â€œThink Beyond.â€',
+    title: hi ? 'à¤¸à¥‹à¤š à¤¸à¥‡ à¤†à¤—à¥‡' : 'Think Beyond',
+    note: hi ? 'à¤‡à¤²à¤¸à¥à¤Ÿà¥à¤°à¥‡à¤Ÿà¥‡à¤¡ à¤ªà¥‹à¤¸à¥à¤Ÿà¤°' : 'Illustrated poster',
   },
 };
 
@@ -75,7 +94,7 @@ const columns = [
 ];
 ---
 
-<section class="poster-wall" data-poster-wall aria-label="Poster wall">
+<section class="poster-wall" data-poster-wall aria-label={hi ? 'à¤ªà¥‹à¤¸à¥à¤Ÿà¤° à¤¦à¥€à¤µà¤¾à¤°' : 'Poster wall'}>
   <div class="poster-wall__sticky">
     <div class="poster-wall__columns">
       {columns.map((column, index) => (
@@ -101,8 +120,12 @@ const columns = [
   </div>
 </section>
 
-<section class="poster-prints section" aria-label="Poster prints">
-  <p class="poster-prints__hint">Hover to see each poster in colour · Click to spotlight</p>
+<section class="poster-prints section" aria-label={hi ? 'à¤ªà¥‹à¤¸à¥à¤Ÿà¤° à¤ªà¥à¤°à¤¿à¤‚à¤Ÿ' : 'Poster prints'}>
+  <p class="poster-prints__hint">
+    {hi
+      ? 'à¤°à¤‚à¤— à¤¦à¥‡à¤–à¤¨à¥‡ à¤•à¥‡ à¤²à¤¿à¤ à¤¹à¥‹à¤µà¤° à¤•à¤°à¥‡à¤‚ Â· à¤¸à¥à¤ªà¥‰à¤Ÿà¤²à¤¾à¤‡à¤Ÿ à¤•à¥‡ à¤²à¤¿à¤ à¤•à¥à¤²à¤¿à¤• à¤•à¤°à¥‡à¤‚'
+      : 'Hover to see each poster in colour Â· Click to spotlight'}
+  </p>
   <div class="poster-prints__grid">
     {prints.map((poster, index) => (
       <figure class="poster-prints__card" data-poster-card>
@@ -112,7 +135,7 @@ const columns = [
             class="poster-prints__open"
             data-poster-open
             type="button"
-            aria-label={`Spotlight: ${poster.title}`}
+            aria-label={`${hi ? 'à¤¸à¥à¤ªà¥‰à¤Ÿà¤²à¤¾à¤‡à¤Ÿ' : 'Spotlight'}: ${poster.title}`}
           >
             <img
               src={`/images/posters/${poster.image}`}
@@ -134,9 +157,14 @@ const columns = [
   </div>
 </section>
 
-<dialog class="poster-lightbox" data-poster-lightbox aria-label="Poster spotlight">
-  <button class="poster-lightbox__close" data-poster-close type="button" aria-label="Close poster spotlight">
-    Close <span aria-hidden="true">×</span>
+<dialog class="poster-lightbox" data-poster-lightbox aria-label={hi ? 'à¤ªà¥‹à¤¸à¥à¤Ÿà¤° à¤¸à¥à¤ªà¥‰à¤Ÿà¤²à¤¾à¤‡à¤Ÿ' : 'Poster spotlight'}>
+  <button
+    class="poster-lightbox__close"
+    data-poster-close
+    type="button"
+    aria-label={hi ? 'à¤ªà¥‹à¤¸à¥à¤Ÿà¤° à¤¸à¥à¤ªà¥‰à¤Ÿà¤²à¤¾à¤‡à¤Ÿ à¤¬à¤‚à¤¦ à¤•à¤°à¥‡à¤‚' : 'Close poster spotlight'}
+  >
+    {hi ? 'à¤¬à¤‚à¤¦ à¤•à¤°à¥‡à¤‚' : 'Close'} <span aria-hidden="true">Ã—</span>
   </button>
   <img data-poster-lightbox-image alt="" />
 </dialog>
@@ -247,6 +275,10 @@ const columns = [
 
   .poster-prints__card:hover img {
     filter: grayscale(0);
+  }
+
+  .poster-lightbox:not([open]) {
+    display: none;
   }
 
   .poster-lightbox {
@@ -433,3 +465,4 @@ const columns = [
     }
   }
 </style>
+

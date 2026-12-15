@@ -1,33 +1,52 @@
 ---
+interface Props {
+  lang?: 'en' | 'hi';
+}
+
+const { lang = 'hi' } = Astro.props;
+const isHi = lang === 'hi';
+
 const raw = Astro.url.pathname.replace(/\/+$/, '');
 const path = raw === '' ? '/' : raw;
-const isHi = path === '/hi' || path.startsWith('/hi/');
+const bare = path === '/en' ? '/' : path.startsWith('/en/') ? path.slice(3) : path;
+
+const home = isHi ? '/' : '/en/';
 
 const links = isHi
   ? [
-      { href: '/hi/#about', label: 'परिचय' },
-      { href: '/hi/#domains', label: 'क्षेत्र' },
-      { href: '/hi/#cv', label: 'सीवी' },
-      { href: '/hi/#contact', label: 'संपर्क' },
+      { href: '/', label: 'प्रैक्टिस' },
+      { href: '/projects/', label: 'परियोजनाएँ' },
+      { href: '/photography/', label: 'फ़ोटोग्राफ़ी' },
+      { href: '/blog/', label: 'ब्लॉग' },
+      { href: '/#contact', label: 'संपर्क' },
     ]
   : [
-      { href: '/', label: 'Practice' },
-      { href: '/projects/', label: 'Projects' },
-      { href: '/photography/', label: 'Photography' },
-      { href: '/blog/', label: 'Blog' },
-      { href: '/#contact', label: 'Contact' },
+      { href: '/en/', label: 'Practice' },
+      { href: '/en/projects/', label: 'Projects' },
+      { href: '/en/photography/', label: 'Photography' },
+      { href: '/en/blog/', label: 'Blog' },
+      { href: '/en/#contact', label: 'Contact' },
     ];
 
 const isActive = (href: string) => {
   if (href.includes('#')) return false;
   const target = href.replace(/\/+$/, '') || '/';
-  if (target === '/') return path === '/';
+  if (target === '/' || target === '/en') return path === target;
   return path === target || path.startsWith(target + '/');
 };
+
+/** The monogram is the language control: same page, other language. */
+const otherHref = isHi
+  ? bare === '/'
+    ? '/en/'
+    : `/en${bare}/`
+  : bare === '/'
+    ? '/'
+    : `${bare}/`;
 ---
 
 <header class="nav">
-  <a class="brand" href={isHi ? '/hi/' : '/'} aria-label={isHi ? 'खुशी मोरे — मुखपृष्ठ' : 'Khushi More — home'}>
+  <a class="brand" href={home} aria-label={isHi ? 'खुशी मोरे — मुखपृष्ठ' : 'Khushi More — home'}>
     <span class="mark mark--deva" aria-hidden="true"></span>
     <span class="mark mark--latin" aria-hidden="true"></span>
   </a>
@@ -38,34 +57,25 @@ const isActive = (href: string) => {
         <a
           class="nav__link"
           href={link.href}
-          aria-current={!isHi && isActive(link.href) ? 'page' : undefined}
+          aria-current={isActive(link.href) ? 'page' : undefined}
         >
           {link.label}
         </a>
       ))}
     </nav>
 
-    <button
+    <a
       class="lang"
-      type="button"
-      data-lang-toggle
-      aria-pressed="false"
+      href={otherHref}
+      hreflang={isHi ? 'en' : 'hi'}
+      lang={isHi ? 'en' : 'hi'}
       aria-label={isHi
-        ? 'लोगो को देवनागरी और लैटिन के बीच बदलें'
-        : 'Switch logo between Devanagari and Latin'}
+        ? 'View this page in English'
+        : 'यह पेज हिंदी में देखें'}
+      title={isHi ? 'English' : 'हिंदी'}
     >
       <span class="lang__opt lang__opt--deva" aria-hidden="true">अ</span>
       <span class="lang__opt lang__opt--latin" aria-hidden="true">A</span>
-    </button>
-
-    <a
-      class="lang-switch"
-      href={isHi ? '/' : '/hi/'}
-      hreflang={isHi ? 'en' : 'hi'}
-      lang={isHi ? 'en' : 'hi'}
-      aria-label={isHi ? 'View this page in English' : 'यह पेज हिंदी में देखें'}
-    >
-      {isHi ? 'English' : 'हिंदी'}
     </a>
   </div>
 </header>

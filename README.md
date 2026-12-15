@@ -53,16 +53,22 @@ npm run preview  # preview the production build
 
 ```
 src/
-  pages/index.astro               <- Practice page (hero, about, domains, CV, method)
-  pages/hi/index.astro            <- the same page in Hindi (see "Hindi edition")
-  pages/manifesto.astro           <- manifesto (live, unlinked)
-  pages/projects/index.astro      <- project grid
-  pages/projects/[...slug].astro  <- project detail
+  pages/index.astro               <- Practice page, Hindi (the site default at /)
+  pages/en/index.astro            <- the same page in English (/en/)
+  pages/projects/index.astro      <- Hindi project grid
+  pages/projects/[...slug].astro  <- Hindi project detail
+  pages/en/projects/...           <- English project grid and detail
+  pages/photography/index.astro   <- Hindi photography page
+  pages/blog/index.astro          <- Hindi blog page
+  pages/manifesto.astro           <- Hindi manifesto (live, unlinked)
+  pages/en/*                      <- the English counterparts of the above
   components/Nav.astro            <- fixed nav (inverts against the background)
   components/Media.astro          <- blue duotone image frame
-  content/projects/*.md           <- one file per project
+  content/projects/*.md           <- one English file per project
+  content/projects-hi/*.md        <- one Hindi file per project, same ids/orders
   styles/global.css               <- colours, type, layout
   scripts/site.ts                 <- smooth scroll + word reveals + parallax
+  scripts/reader-copy.ts          <- book/reader UI strings for both languages
 public/
   images/khushi.jpg               <- portrait, cropped from the CV
   images/01-06.svg                <- story placeholders
@@ -79,14 +85,14 @@ deploy.bat                        <- double-click to publish
 
 ## Edit the text
 
-All of it is in `src/pages/index.astro`, as plain HTML paragraphs. The page
-runs in this order: Hero, About, Domains, CV, Manifesto, Purpose, Field notes,
-How I work, Why work with me, Contact.
+All of it is in `src/pages/index.astro` (Hindi) and `src/pages/en/index.astro`
+(English), as plain HTML paragraphs. The page runs in this order: Hero, About,
+Domains, CV, Manifesto, Purpose, Field notes, How I work, Why work with me,
+Contact.
 
-The Hindi copy is the same structure in `src/pages/hi/index.astro`. It is a
-separate file, so when the CV, contact details or any paragraph changes, update
-both. Section ids and classes are shared on purpose: the scroll cue, reveals and
-mobile hand-off work from the same script.
+The two language files share structure, section ids and classes on purpose: the
+scroll cue, reveals and mobile hand-off work from the same script. When the CV,
+contact details or any paragraph changes, update both files.
 
 Add `data-split` to a paragraph to get the word-by-word reveal.
 
@@ -94,21 +100,22 @@ Add `data-split` to a paragraph to get the word-by-word reveal.
 
 | Where | What |
 |---|---|
-| `src/pages/index.astro` | CV columns, contact details, social links |
-| `src/pages/hi/index.astro` | the same content in Hindi |
+| `src/pages/index.astro` | CV columns, contact details and social links, in Hindi |
+| `src/pages/en/index.astro` | the same content in English |
+| `src/pages/projects/...` | Hindi project copy (from `content/projects-hi`) |
+| `src/pages/en/projects/...` | English project copy (from `content/projects`) |
 | `public/images/khushi.jpg` | portrait |
 | `public/khushi-more-cv.pdf` | CV source (kept, no longer linked) |
 | `public/fish-cursor.png` | grey fish cursor (32 px, angled, hotspot 2 2) |
 
-When the CV changes, update the four CV columns in both `index.astro` and
-`hi/index.astro`.
+When the CV changes, update the four CV columns in both language files.
 
 The fish cursor is set on `html` in `global.css`. Links, buttons and form
 fields keep the native cursor so clicking stays exact.
 
 ---
 
-## Brand: monogram, intro, script switch
+## Brand: monogram, intro, language
 
 - **`public/logo-deva.svg` / `logo-latin.svg`** — your two monograms, cropped from
   the assignment PDFs. They are used as CSS masks, so they take the colour of
@@ -116,23 +123,29 @@ fields keep the native cursor so clicking stays exact.
 - **Intro** — the blue field with the mark, then it lifts away. Pure CSS
   animation, so it still clears itself if JavaScript fails. Plays once per tab;
   `sessionStorage.intro-seen` controls that.
-- **`अ / A`** — top right of the nav. Swaps the monogram between Devanagari and
-  Latin, remembers the choice in `localStorage`, and crossfades over 0.7s. It
-  changes the mark only, not the copy.
-- **`English` / `हिंदी`** — sits beside it. Travels between `/` and `/hi/`, and is
-  the only control that changes the language.
+- **`अ / A`** — top right of the nav, and the only language control. It links the
+  same page in the other language: `अ` bright on a Hindi page, `A` bright on an
+  English page. The monogram follows the page, so there is no separate script
+  switch to keep in sync.
 
-### Hindi edition
+### Two languages, one site
 
-`/hi/` is a full Hindi version of the practice page: translated copy, Hindi
-navigation, `lang="hi"`, and `hreflang` links between the two homes. The English
-page links to it from the nav; the Hindi page links back with `English`.
+Hindi is the default at `/`; English lives under `/en/`. Every route exists in
+both languages with the same slug — `/projects/field-notes/` and
+`/en/projects/field-notes/` — so each language has real URLs, its own `lang`
+attribute and a matching `hreflang` pair in the head. `/hi/` redirects to `/`.
+
+Practice copy is in the two `index.astro` files. Project copy is one file per
+language (`content/projects` and `content/projects-hi`) with mirrored ids and
+orders; the Hindi route reads `projects-hi`. Small UI strings in the page-turning
+books and the carousel follow the page language in `reader-copy.ts` and `site.ts`.
 
 Typography switches under `html[lang="hi"]` in `global.css`: Archivo still sets
 Latin words and numbers, Noto Sans Devanagari sets the Hindi, tracking is turned
 off, and leading opens up because Devanagari needs more room above and below the
-baseline. Only the practice page is translated so far; the project, photography
-and blog pages are still English.
+baseline. The `lang` prop on `Base.astro` sets both `lang` and `data-script`, so
+the monogram and the type change together.
+
 
 On phones (620px and under) the hero hands itself over: once the word and the
 line under it have had time to be read, the page glides down to About. It waits

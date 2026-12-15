@@ -5,29 +5,34 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
-  /** Page language. Drives the lang attribute and the Devanagari font. */
+  /** Page language. Drives lang, the Devanagari font and the nav. */
   lang?: 'en' | 'hi';
 }
 
 const {
-  title = 'Khushi More — Graphic Designer',
-  description = 'Portfolio and story of Khushi More, a graphic designer working across type, image and motion.',
-  lang = 'en',
+  title = 'खुशी मोरे — ग्राफ़िक डिज़ाइनर',
+  description = 'खुशी मोरे का पोर्टफ़ोलियो और कहानी — टाइप, इमेज और मोशन पर काम करती ग्राफ़िक डिज़ाइनर।',
+  lang = 'hi',
 } = Astro.props;
 
 const isHi = lang === 'hi';
 const site = Astro.site ?? new URL(Astro.url.origin);
-const englishHome = new URL('/', site);
-const hindiHome = new URL('/hi/', site);
-const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const isHome = path === '/' || path === '/hi';
+const rawPath = Astro.url.pathname.replace(/\/+$/, '');
+const path = rawPath === '' ? '/' : rawPath;
+
+/** The same page in the other language, so hreflang and the mark can point at it. */
+const bare = path === '/en' ? '/' : path.startsWith('/en/') ? path.slice(3) : path;
+const hindiHref = bare === '/' ? '/' : `${bare}/`;
+const englishHref = bare === '/' ? '/en/' : `/en${bare}/`;
+const selfHref = isHi ? hindiHref : englishHref;
+
 const fonts = isHi
   ? 'https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap'
   : 'https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap';
 ---
 
 <!doctype html>
-<html lang={lang} data-script="deva">
+<html lang={lang} data-script={isHi ? 'deva' : 'latin'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -40,29 +45,28 @@ const fonts = isHi
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href={fonts} />
 
-    {isHome && (
-      <>
-        <link rel="alternate" hreflang="en" href={englishHome.href} />
-        <link rel="alternate" hreflang="hi" href={hindiHome.href} />
-        <link rel="alternate" hreflang="x-default" href={englishHome.href} />
-      </>
-    )}
+    <link rel="alternate" hreflang="hi" href={new URL(hindiHref, site).href} />
+    <link rel="alternate" hreflang="en" href={new URL(englishHref, site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(hindiHref, site).href} />
+    <link rel="canonical" href={new URL(selfHref, site).href} />
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(selfHref, site).href} />
     <meta property="og:locale" content={isHi ? 'hi_IN' : 'en_IN'} />
+    <meta property="og:locale:alternate" content={isHi ? 'en_IN' : 'hi_IN'} />
 
     <script is:inline>
-      // Restore the chosen monogram before first paint, and decide whether the
-      // intro should play. Both are purely presentational, so failures are silent.
+      // Decide whether the intro should play. Purely presentational, so a
+      // failure here is silent.
       (function () {
         var root = document.documentElement;
         root.classList.add('js');
         try {
-          var s = localStorage.getItem('mark-script');
-          if (s === 'latin' || s === 'deva') root.setAttribute('data-script', s);
-          if (sessionStorage.getItem('intro-seen') === '1') root.classList.add('intro-skip');
+          if (sessionStorage.getItem('intro-seen') === '1') {
+            root.classList.add('intro-skip');
+          }
         } catch (e) {}
       })();
     </script>
@@ -75,7 +79,7 @@ const fonts = isHi
       <span class="intro__logo intro__logo--latin"></span>
     </div>
 
-    <Nav />
+    <Nav lang={lang} />
     <main>
       <slot />
     </main>

@@ -15,6 +15,9 @@ export default defineConfig({
   integrations: [mdx()],
   site: 'https://khushimore26.github.io',
   // base: '/repo-name',
+  redirects: {
+    '/hi': '/',
+  },
   build: {
     inlineStylesheets: 'auto',
   },

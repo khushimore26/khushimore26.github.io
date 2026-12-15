@@ -1,14 +1,23 @@
+---
+interface Props {
+  lang?: 'en' | 'hi';
+}
+
+const { lang = 'en' } = Astro.props;
+const hi = lang === 'hi';
+---
+
 <section class="ukiyoe-reader-section be-print-ready-reader-section" aria-labelledby="be-print-ready-reader-title">
   <div
     class="ukiyoe-reader be-print-ready-reader"
     data-be-print-ready-reader
     role="region"
-    aria-label="Interactive 66-page Be Print Ready book"
+    aria-label={hi ? '66 पेज की इंटरैक्टिव Be Print Ready किताब' : 'Interactive 66-page Be Print Ready book'}
     tabindex="0"
   >
     <header class="ukiyoe-reader__header">
       <div>
-        <p class="ukiyoe-reader__eyebrow">The finished book · 66 pages</p>
+        <p class="ukiyoe-reader__eyebrow">{hi ? 'तैयार किताब · 66 पेज' : 'The finished book · 66 pages'}</p>
         <h2 id="be-print-ready-reader-title">Be Print Ready</h2>
       </div>
     </header>
@@ -17,7 +26,7 @@
       <button
         class="ukiyoe-reader__arrow"
         type="button"
-        aria-label="Previous page"
+        aria-label={hi ? 'पिछला पन्ना' : 'Previous page'}
         data-reader-previous
         disabled
       >←</button>
@@ -26,33 +35,35 @@
           class="ukiyoe-reader__book"
           data-reader-book
           role="img"
-          aria-label="66-page Be Print Ready book by Khushi More"
+          aria-label={hi ? 'खुशी मोरे की 66 पेज की Be Print Ready किताब' : '66-page Be Print Ready book by Khushi More'}
         ></div>
       </div>
       <button
         class="ukiyoe-reader__arrow"
         type="button"
-        aria-label="Next page"
+        aria-label={hi ? 'अगला पन्ना' : 'Next page'}
         data-reader-next
         disabled
       >→</button>
     </div>
 
     <div class="ukiyoe-reader__status" data-reader-status role="status" aria-live="polite">
-      Loading the page-turning reader…
+      {hi ? 'पन्ने पलटने वाला पाठक लोड हो रहा है…' : 'Loading the page-turning reader…'}
     </div>
 
     <div class="ukiyoe-reader__toolbar">
-      <span class="ukiyoe-reader__page-count" data-reader-page-count>Page 1 of 66</span>
+      <span class="ukiyoe-reader__page-count" data-reader-page-count>
+        {hi ? 'पेज 1 / 66' : 'Page 1 of 66'}
+      </span>
       <label class="ukiyoe-reader__progress">
-        <span class="ukiyoe-reader__visually-hidden">Go to page</span>
+        <span class="ukiyoe-reader__visually-hidden">{hi ? 'पेज पर जाएँ' : 'Go to page'}</span>
         <input
           type="range"
           min="0"
           max="65"
           step="1"
           value="0"
-          aria-label="Go to page"
+          aria-label={hi ? 'पेज पर जाएँ' : 'Go to page'}
           data-reader-progress
           disabled
         />
@@ -61,9 +72,9 @@
         class="ukiyoe-reader__fullscreen"
         type="button"
         data-reader-fullscreen
-        aria-label="Enter full screen"
-        title="Enter full screen"
-      >Full screen</button>
+        aria-label={hi ? 'पूरी स्क्रीन में खोलें' : 'Enter full screen'}
+        title={hi ? 'पूरी स्क्रीन में खोलें' : 'Enter full screen'}
+      >{hi ? 'पूरी स्क्रीन' : 'Full screen'}</button>
     </div>
   </div>
 </section>

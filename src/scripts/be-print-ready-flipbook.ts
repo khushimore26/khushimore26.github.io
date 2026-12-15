@@ -1,11 +1,18 @@
 import { PageFlip, type PageFlipEvent } from 'page-flip';
 import { loadFlipbookImages } from './flipbook-images';
+import { readerCopy } from './reader-copy';
 
 const pageImages = Array.from(
   { length: 66 },
   (_, index) =>
     `/images/be-print-ready/book-page-${String(index + 1).padStart(2, '0')}.webp`,
 );
+
+const t = readerCopy({
+  hintEn: 'Use the arrows, swipe, or page slider to turn the book.',
+  unavailableEn: 'You can still read the document or open the PDF.',
+  loadFailedEn: 'The page-turning book could not be loaded.',
+});
 
 function mountReader(root: HTMLElement) {
   const bookElement = root.querySelector<HTMLElement>('[data-reader-book]');
@@ -79,7 +86,7 @@ function mountReader(root: HTMLElement) {
 
   const updateControls = (index: number) => {
     const lastPage = pageFlip.getPageCount() - 1;
-    pageCount.textContent = `Page ${index + 1} of ${lastPage + 1}`;
+    pageCount.textContent = t.page(index + 1, lastPage + 1);
     progress.value = String(index);
     previous.disabled = index <= 0;
     next.disabled = index >= lastPage;
@@ -93,7 +100,7 @@ function mountReader(root: HTMLElement) {
     resizeCanvas();
     updateControls(pageFlip.getCurrentPageIndex());
     progress.disabled = false;
-    status.textContent = 'Use the arrows, swipe, or page slider to turn the book.';
+    status.textContent = t.hint;
   });
 
   loadFlipbookImages(pageFlip, pageImages, progress);
@@ -132,12 +139,12 @@ function mountReader(root: HTMLElement) {
 
   const updateFullscreenLabel = () => {
     const isFullscreen = document.fullscreenElement === root;
-    fullscreen.textContent = isFullscreen ? 'Exit full screen' : 'Full screen';
+    fullscreen.textContent = isFullscreen ? t.exitFullscreen : t.fullscreen;
     fullscreen.setAttribute(
       'aria-label',
-      isFullscreen ? 'Exit full screen' : 'Enter full screen',
+      isFullscreen ? t.exitFullscreen : t.enterFullscreen,
     );
-    fullscreen.title = isFullscreen ? 'Exit full screen' : 'Enter full screen';
+    fullscreen.title = isFullscreen ? t.exitFullscreen : t.enterFullscreen;
   };
 
   fullscreen.addEventListener('click', async () => {
@@ -152,8 +159,7 @@ function mountReader(root: HTMLElement) {
         'Unable to change the Be Print Ready book full-screen mode.',
         error,
       );
-      status.textContent =
-        'Full screen is unavailable in this browser. You can still read the document or open the PDF.';
+      status.textContent = t.fullscreenUnavailable;
     }
   });
 
@@ -167,8 +173,7 @@ function mountReaderSafely(root: HTMLElement) {
     console.error('Unable to load the Be Print Ready page-turning book.', error);
     const status = root.querySelector<HTMLElement>('[data-reader-status]');
     if (status) {
-      status.textContent =
-        'The page-turning book could not be loaded.';
+      status.textContent = t.loadFailed;
     }
   }
 }

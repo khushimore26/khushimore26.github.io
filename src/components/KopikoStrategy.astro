@@ -1,36 +1,45 @@
+﻿---
+interface Props {
+  lang?: 'en' | 'hi';
+}
+
+const { lang = 'en' } = Astro.props;
+const hi = lang === 'hi';
+---
+
 <section class="kopiko-strategy" aria-labelledby="kopiko-strategy-title">
   <div class="content">
     <header class="ks-heading">
-      <p class="ks-kicker"><span>Research notes</span> / before I drew</p>
-      <h2 id="kopiko-strategy-title">What I noticed before drawing</h2>
+      <p class="ks-kicker"><span>{hi ? 'à¤¶à¥‹à¤§ à¤¨à¥‹à¤Ÿà¥à¤¸' : 'Research notes'}</span> / {hi ? 'à¤¬à¤¨à¤¾à¤¨à¥‡ à¤¸à¥‡ à¤ªà¤¹à¤²à¥‡' : 'before I drew'}</p>
+      <h2 id="kopiko-strategy-title">{hi ? 'à¤¬à¤¨à¤¾à¤¨à¥‡ à¤¸à¥‡ à¤ªà¤¹à¤²à¥‡ à¤œà¥‹ à¤¦à¥‡à¤–à¤¾' : 'What I noticed before drawing'}</h2>
       <p class="ks-intro">
-        I put the printer-brand scan beside my product notes. One showed me how
-        the category looked; the other helped me decide what kind of signal my
-        KOPIKO letters needed.
+        {hi
+          ? 'à¤®à¥ˆà¤‚à¤¨à¥‡ à¤ªà¥à¤°à¤¿à¤‚à¤Ÿà¤°-à¤¬à¥à¤°à¤¾à¤‚à¤¡ à¤¸à¥à¤•à¥ˆà¤¨ à¤•à¥‹ à¤…à¤ªà¤¨à¥‡ à¤‰à¤¤à¥à¤ªà¤¾à¤¦ à¤¨à¥‹à¤Ÿà¥à¤¸ à¤•à¥‡ à¤¸à¤¾à¤¥ à¤°à¤–à¤¾à¥¤ à¤à¤• à¤¨à¥‡ à¤¦à¤¿à¤–à¤¾à¤¯à¤¾ à¤•à¤¿ à¤¶à¥à¤°à¥‡à¤£à¥€ à¤•à¥ˆà¤¸à¥€ à¤¦à¤¿à¤–à¤¤à¥€ à¤¹à¥ˆ; à¤¦à¥‚à¤¸à¤°à¥‡ à¤¨à¥‡ à¤¤à¤¯ à¤•à¤°à¤¨à¥‡ à¤®à¥‡à¤‚ à¤®à¤¦à¤¦ à¤•à¥€ à¤•à¤¿ à¤®à¥‡à¤°à¥‡ KOPIKO à¤…à¤•à¥à¤·à¤°à¥‹à¤‚ à¤•à¥‹ à¤•à¤¿à¤¸ à¤¤à¤°à¤¹ à¤•à¤¾ à¤¸à¤‚à¤•à¥‡à¤¤ à¤šà¤¾à¤¹à¤¿à¤à¥¤'
+          : 'I put the printer-brand scan beside my product notes. One showed me how the category looked; the other helped me decide what kind of signal my KOPIKO letters needed.'}
       </p>
     </header>
 
     <section class="ks-panel ks-competition" aria-labelledby="ks-competition-title">
       <div class="ks-panel__head">
         <div>
-          <p class="ks-index">01 / My visual scan</p>
-          <h3 id="ks-competition-title">I saw a familiar pattern in the printer marks.</h3>
+          <p class="ks-index">{hi ? '01 / à¤®à¥‡à¤°à¥€ à¤¨à¤œà¤¼à¤° à¤•à¤¾ à¤¸à¥à¤•à¥ˆà¤¨' : '01 / My visual scan'}</p>
+          <h3 id="ks-competition-title">{hi ? 'à¤ªà¥à¤°à¤¿à¤‚à¤Ÿà¤° à¤•à¥‡ à¤šà¤¿à¤¹à¥à¤¨à¥‹à¤‚ à¤®à¥‡à¤‚ à¤®à¥à¤à¥‡ à¤à¤• à¤œà¤¾à¤¨à¤¾-à¤ªà¤¹à¤šà¤¾à¤¨à¤¾ à¤ªà¥ˆà¤Ÿà¤°à¥à¤¨ à¤¦à¤¿à¤–à¤¾à¥¤' : 'I saw a familiar pattern in the printer marks.'}</h3>
         </div>
-        <p class="ks-panel__note">Five identities from my category scan</p>
+        <p class="ks-panel__note">{hi ? 'à¤®à¥‡à¤°à¥‡ à¤¶à¥à¤°à¥‡à¤£à¥€ à¤¸à¥à¤•à¥ˆà¤¨ à¤•à¥€ à¤ªà¤¾à¤à¤š à¤ªà¤¹à¤šà¤¾à¤¨à¥‡à¤‚' : 'Five identities from my category scan'}</p>
       </div>
 
       <figure class="ks-positioning">
         <div class="ks-positioning__topline">
-          <span>My read of the marks</span>
-          <span>Scroll to compare marks&nbsp; ↔</span>
+          <span>{hi ? 'à¤šà¤¿à¤¹à¥à¤¨à¥‹à¤‚ à¤•à¥‹ à¤®à¥‡à¤°à¥€ à¤¸à¤®à¤' : 'My read of the marks'}</span>
+          <span>{hi ? 'à¤šà¤¿à¤¹à¥à¤¨à¥‹à¤‚ à¤•à¥€ à¤¤à¥à¤²à¤¨à¤¾ à¤•à¥‡ à¤²à¤¿à¤ à¤¸à¥à¤•à¥à¤°à¥‰à¤² à¤•à¤°à¥‡à¤‚ â†”' : 'Scroll to compare marks â†”'}</span>
         </div>
-        <div class="ks-chart-scroll" role="region" aria-label="Scroll to explore the competitor positioning map" tabindex="0">
+        <div class="ks-chart-scroll" role="region" aria-label={hi ? 'à¤ªà¥à¤°à¤¤à¤¿à¤¸à¥à¤ªà¤°à¥à¤§à¥€ à¤¸à¥à¤¥à¤¿à¤¤à¤¿ à¤¨à¤•à¥à¤¶à¤¾ à¤¦à¥‡à¤–à¤¨à¥‡ à¤•à¥‡ à¤²à¤¿à¤ à¤¸à¥à¤•à¥à¤°à¥‰à¤² à¤•à¤°à¥‡à¤‚' : 'Scroll to explore the competitor positioning map'} tabindex="0">
           <svg viewBox="0 0 900 440" role="img" aria-labelledby="ks-position-title ks-position-desc">
-            <title id="ks-position-title">Qualitative map of five printer-brand identities</title>
+            <title id="ks-position-title">{hi ? 'à¤ªà¤¾à¤à¤š à¤ªà¥à¤°à¤¿à¤‚à¤Ÿà¤°-à¤¬à¥à¤°à¤¾à¤‚à¤¡ à¤ªà¤¹à¤šà¤¾à¤¨à¥‹à¤‚ à¤•à¤¾ à¤—à¥à¤£à¤¾à¤¤à¥à¤®à¤• à¤¨à¤•à¥à¤¶à¤¾' : 'Qualitative map of five printer-brand identities'}</title>
             <desc id="ks-position-desc">
-              HP sits toward the symbol-led side, Xerox between symbol and wordmark,
-              and Canon, Brother and Epson toward wordmarks. Canon is the serif
-              exception; the others use sans-serif forms.
+              {hi
+                ? 'HP à¤ªà¥à¤°à¤¤à¥€à¤•-à¤ªà¥à¤°à¤§à¤¾à¤¨ à¤¤à¤°à¤«à¤¼ à¤¹à¥ˆ, Xerox à¤ªà¥à¤°à¤¤à¥€à¤• à¤”à¤° à¤µà¤°à¥à¤¡à¤®à¤¾à¤°à¥à¤• à¤•à¥‡ à¤¬à¥€à¤š, à¤”à¤° Canon, Brother à¤¤à¤¥à¤¾ Epson à¤µà¤°à¥à¤¡à¤®à¤¾à¤°à¥à¤• à¤•à¥€ à¤“à¤°à¥¤ Canon à¤¸à¥‡à¤°à¤¿à¤«à¤¼ à¤…à¤ªà¤µà¤¾à¤¦ à¤¹à¥ˆ; à¤¬à¤¾à¤•à¤¼à¥€ à¤¸à¥ˆà¤‚à¤¸-à¤¸à¥‡à¤°à¤¿à¤«à¤¼ à¤°à¥‚à¤ª à¤‡à¤¸à¥à¤¤à¥‡à¤®à¤¾à¤² à¤•à¤°à¤¤à¥‡ à¤¹à¥ˆà¤‚à¥¤'
+                : 'HP sits toward the symbol-led side, Xerox between symbol and wordmark, and Canon, Brother and Epson toward wordmarks. Canon is the serif exception; the others use sans-serif forms.'}
             </desc>
             <defs>
               <linearGradient id="ks-position-field" x1="0" y1="0" x2="1" y2="1">
@@ -44,79 +53,79 @@
             <rect class="ks-positioning__field" x="125" y="34" width="700" height="320" rx="3" />
             <path class="ks-positioning__grid" d="M125 114H825M125 194H825M125 274H825M300 34V354M475 34V354M650 34V354" />
             <path class="ks-positioning__axis" d="M125 354H835M125 354V24" marker-end="url(#ks-axis-arrow)" />
-            <text class="ks-positioning__axis-label" x="125" y="390">SYMBOL / MONOGRAM</text>
-            <text class="ks-positioning__axis-label" x="825" y="390" text-anchor="end">WORDMARK</text>
-            <text class="ks-positioning__axis-label" x="100" y="47" text-anchor="end">SANS</text>
-            <text class="ks-positioning__axis-label" x="100" y="345" text-anchor="end">SERIF</text>
-            <text class="ks-positioning__axis-label ks-positioning__axis-label--vertical" x="24" y="195" text-anchor="middle" transform="rotate(-90 24 195)">LETTERFORM STYLE</text>
+            <text class="ks-positioning__axis-label" x="125" y="390">{hi ? 'à¤ªà¥à¤°à¤¤à¥€à¤• / à¤®à¥‹à¤¨à¥‹à¤—à¥à¤°à¤¾à¤®' : 'SYMBOL / MONOGRAM'}</text>
+            <text class="ks-positioning__axis-label" x="825" y="390" text-anchor="end">{hi ? 'à¤µà¤°à¥à¤¡à¤®à¤¾à¤°à¥à¤•' : 'WORDMARK'}</text>
+            <text class="ks-positioning__axis-label" x="100" y="47" text-anchor="end">{hi ? 'à¤¸à¥ˆà¤‚à¤¸' : 'SANS'}</text>
+            <text class="ks-positioning__axis-label" x="100" y="345" text-anchor="end">{hi ? 'à¤¸à¥‡à¤°à¤¿à¤«à¤¼' : 'SERIF'}</text>
+            <text class="ks-positioning__axis-label ks-positioning__axis-label--vertical" x="24" y="195" text-anchor="middle" transform="rotate(-90 24 195)">{hi ? 'à¤…à¤•à¥à¤·à¤°-à¤°à¥‚à¤ª à¤¶à¥ˆà¤²à¥€' : 'LETTERFORM STYLE'}</text>
 
             <g class="ks-position ks-position--hp" transform="translate(220 112)">
               <circle r="24" />
               <text class="ks-position__name" text-anchor="middle" y="5">hp</text>
-              <text class="ks-position__caption" text-anchor="middle" y="43">monogram</text>
+              <text class="ks-position__caption" text-anchor="middle" y="43">{hi ? 'à¤®à¥‹à¤¨à¥‹à¤—à¥à¤°à¤¾à¤®' : 'monogram'}</text>
             </g>
             <g class="ks-position ks-position--xerox" transform="translate(520 132)">
               <circle r="25" />
               <text class="ks-position__name" text-anchor="middle" y="5">xerox</text>
-              <text class="ks-position__caption" text-anchor="middle" y="45">wordmark + symbol</text>
+              <text class="ks-position__caption" text-anchor="middle" y="45">{hi ? 'à¤µà¤°à¥à¤¡à¤®à¤¾à¤°à¥à¤• + à¤ªà¥à¤°à¤¤à¥€à¤•' : 'wordmark + symbol'}</text>
             </g>
             <g class="ks-position ks-position--brother" transform="translate(675 172)">
               <circle r="27" />
               <text class="ks-position__name" text-anchor="middle" y="5">brother</text>
-              <text class="ks-position__caption" text-anchor="middle" y="48">rounded / lowercase</text>
+              <text class="ks-position__caption" text-anchor="middle" y="48">{hi ? 'à¤—à¥‹à¤² / à¤²à¥‹à¤…à¤°à¤•à¥‡à¤¸' : 'rounded / lowercase'}</text>
             </g>
             <g class="ks-position ks-position--epson" transform="translate(704 83)">
               <circle r="25" />
               <text class="ks-position__name" text-anchor="middle" y="5">EPSON</text>
-              <text class="ks-position__caption" text-anchor="middle" y="45">compact / geometric</text>
+              <text class="ks-position__caption" text-anchor="middle" y="45">{hi ? 'à¤¸à¤˜à¤¨ / à¤œà¥à¤¯à¤¾à¤®à¤¿à¤¤à¥€à¤¯' : 'compact / geometric'}</text>
             </g>
             <g class="ks-position ks-position--canon" transform="translate(704 291)">
               <circle r="26" />
               <text class="ks-position__name" text-anchor="middle" y="5">Canon</text>
-              <text class="ks-position__caption" text-anchor="middle" y="47">serif exception</text>
+              <text class="ks-position__caption" text-anchor="middle" y="47">{hi ? 'à¤¸à¥‡à¤°à¤¿à¤«à¤¼ à¤…à¤ªà¤µà¤¾à¤¦' : 'serif exception'}</text>
             </g>
           </svg>
         </div>
         <figcaption>
-          I placed the brands by what I saw in the scan: whether they lean on a
-          symbol or wordmark, and whether their lettering is serif or sans serif.
+          {hi
+            ? 'à¤®à¥ˆà¤‚à¤¨à¥‡ à¤¬à¥à¤°à¤¾à¤‚à¤¡à¥‹à¤‚ à¤•à¥‹ à¤¸à¥à¤•à¥ˆà¤¨ à¤®à¥‡à¤‚ à¤œà¥‹ à¤¦à¥‡à¤–à¤¾ à¤‰à¤¸à¤•à¥‡ à¤¹à¤¿à¤¸à¤¾à¤¬ à¤¸à¥‡ à¤°à¤–à¤¾: à¤µà¥‡ à¤ªà¥à¤°à¤¤à¥€à¤• à¤ªà¤° à¤Ÿà¤¿à¤•à¥‡ à¤¹à¥ˆà¤‚ à¤¯à¤¾ à¤µà¤°à¥à¤¡à¤®à¤¾à¤°à¥à¤• à¤ªà¤°, à¤”à¤° à¤‰à¤¨à¤•à¥‡ à¤…à¤•à¥à¤·à¤° à¤¸à¥‡à¤°à¤¿à¤«à¤¼ à¤¹à¥ˆà¤‚ à¤¯à¤¾ à¤¸à¥ˆà¤‚à¤¸-à¤¸à¥‡à¤°à¤¿à¤«à¤¼à¥¤'
+            : 'I placed the brands by what I saw in the scan: whether they lean on a symbol or wordmark, and whether their lettering is serif or sans serif.'}
         </figcaption>
       </figure>
 
       <div class="ks-insight">
-        <span class="ks-insight__mark" aria-hidden="true">→</span>
+        <span class="ks-insight__mark" aria-hidden="true">â†’</span>
         <p>
-          <strong>I didn't want to make another generic tech wordmark.</strong>
-          Most of the marks I studied already used clean sans-serif forms, so I
-          looked for a printer detail I could build into the lettering. The two
-          <b>O</b> counters became a way to suggest paper entering and leaving
-          the machine.
+          <strong>{hi ? 'à¤®à¥à¤à¥‡ à¤à¤• à¤”à¤° à¤¸à¤¾à¤®à¤¾à¤¨à¥à¤¯ à¤Ÿà¥‡à¤• à¤µà¤°à¥à¤¡à¤®à¤¾à¤°à¥à¤• à¤¨à¤¹à¥€à¤‚ à¤¬à¤¨à¤¾à¤¨à¤¾ à¤¥à¤¾à¥¤' : "I didn't want to make another generic tech wordmark."}</strong>
+          {hi
+            ? 'à¤®à¥‡à¤°à¥‡ à¤ªà¤¢à¤¼à¥‡ à¤œà¤¼à¥à¤¯à¤¾à¤¦à¤¾à¤¤à¤° à¤šà¤¿à¤¹à¥à¤¨ à¤ªà¤¹à¤²à¥‡ à¤¸à¥‡ à¤¸à¤¾à¤«à¤¼ à¤¸à¥ˆà¤‚à¤¸-à¤¸à¥‡à¤°à¤¿à¤«à¤¼ à¤°à¥‚à¤ª à¤‡à¤¸à¥à¤¤à¥‡à¤®à¤¾à¤² à¤•à¤°à¤¤à¥‡ à¤¥à¥‡, à¤‡à¤¸à¤²à¤¿à¤ à¤®à¥ˆà¤‚à¤¨à¥‡ à¤à¤¸à¥€ à¤ªà¥à¤°à¤¿à¤‚à¤Ÿà¤° à¤¬à¤¾à¤°à¥€à¤•à¥€ à¤–à¥‹à¤œà¥€ à¤œà¤¿à¤¸à¥‡ à¤…à¤•à¥à¤·à¤°à¥‹à¤‚ à¤®à¥‡à¤‚ à¤¬à¤¨à¤¾ à¤¸à¤•à¥‚à¤à¥¤ à¤¦à¥‹ O à¤•à¤¾à¤‰à¤‚à¤Ÿà¤° à¤•à¤¾à¤—à¤œà¤¼ à¤•à¥‡ à¤®à¤¶à¥€à¤¨ à¤®à¥‡à¤‚ à¤†à¤¨à¥‡ à¤”à¤° à¤¨à¤¿à¤•à¤²à¤¨à¥‡ à¤•à¤¾ à¤¸à¤‚à¤•à¥‡à¤¤ à¤¬à¤¨ à¤—à¤à¥¤'
+            : 'Most of the marks I studied already used clean sans-serif forms, so I looked for a printer detail I could build into the lettering. The two O counters became a way to suggest paper entering and leaving the machine.'}
         </p>
-        <span class="ks-insight__tag">My design direction</span>
+        <span class="ks-insight__tag">{hi ? 'à¤®à¥‡à¤°à¥€ à¤¡à¤¿à¤œà¤¼à¤¾à¤‡à¤¨ à¤¦à¤¿à¤¶à¤¾' : 'My design direction'}</span>
       </div>
     </section>
 
     <section class="ks-panel" aria-labelledby="ks-users-title">
       <div class="ks-panel__head">
         <div>
-          <p class="ks-index">02 / My product notes</p>
-          <h3 id="ks-users-title">Print volume, cost and output kept coming up.</h3>
+          <p class="ks-index">{hi ? '02 / à¤®à¥‡à¤°à¥‡ à¤‰à¤¤à¥à¤ªà¤¾à¤¦ à¤¨à¥‹à¤Ÿà¥à¤¸' : '02 / My product notes'}</p>
+          <h3 id="ks-users-title">{hi ? 'à¤ªà¥à¤°à¤¿à¤‚à¤Ÿ à¤•à¥€ à¤®à¤¾à¤¤à¥à¤°à¤¾, à¤²à¤¾à¤—à¤¤ à¤”à¤° à¤†à¤‰à¤Ÿà¤ªà¥à¤Ÿ à¤¬à¤¾à¤°-à¤¬à¤¾à¤° à¤†à¤¤à¥‡ à¤°à¤¹à¥‡à¥¤' : 'Print volume, cost and output kept coming up.'}</h3>
         </div>
-        <p class="ks-panel__note">Rough prompts from the assignment</p>
+        <p class="ks-panel__note">{hi ? 'à¤…à¤¸à¤¾à¤‡à¤¨à¤®à¥‡à¤‚à¤Ÿ à¤¸à¥‡ à¤®à¥‹à¤Ÿà¥‡ à¤¸à¤‚à¤•à¥‡à¤¤' : 'Rough prompts from the assignment'}</p>
       </div>
 
       <figure class="ks-volume-chart">
         <div class="ks-volume-chart__topline">
-          <span>Page volume in my notes</span>
-          <span>Approximate pages / month</span>
+          <span>{hi ? 'à¤®à¥‡à¤°à¥‡ à¤¨à¥‹à¤Ÿà¥à¤¸ à¤®à¥‡à¤‚ à¤ªà¥‡à¤œ à¤•à¥€ à¤®à¤¾à¤¤à¥à¤°à¤¾' : 'Page volume in my notes'}</span>
+          <span>{hi ? 'à¤…à¤¨à¥à¤®à¤¾à¤¨à¤¿à¤¤ à¤ªà¥‡à¤œ / à¤®à¤¹à¥€à¤¨à¤¾' : 'Approximate pages / month'}</span>
         </div>
-        <div class="ks-chart-scroll" role="region" aria-label="Scroll to explore the monthly page-volume chart" tabindex="0">
+        <div class="ks-chart-scroll" role="region" aria-label={hi ? 'à¤®à¤¾à¤¸à¤¿à¤• à¤ªà¥‡à¤œ-à¤®à¤¾à¤¤à¥à¤°à¤¾ à¤šà¤¾à¤°à¥à¤Ÿ à¤¦à¥‡à¤–à¤¨à¥‡ à¤•à¥‡ à¤²à¤¿à¤ à¤¸à¥à¤•à¥à¤°à¥‰à¤² à¤•à¤°à¥‡à¤‚' : 'Scroll to explore the monthly page-volume chart'} tabindex="0">
           <svg viewBox="0 0 900 300" role="img" aria-labelledby="ks-volume-title ks-volume-desc">
-            <title id="ks-volume-title">Approximate monthly print-volume prompts from the project notes</title>
+            <title id="ks-volume-title">{hi ? 'à¤ªà¥à¤°à¥‹à¤œà¥‡à¤•à¥à¤Ÿ à¤¨à¥‹à¤Ÿà¥à¤¸ à¤¸à¥‡ à¤…à¤¨à¥à¤®à¤¾à¤¨à¤¿à¤¤ à¤®à¤¾à¤¸à¤¿à¤• à¤ªà¥à¤°à¤¿à¤‚à¤Ÿ-à¤®à¤¾à¤¤à¥à¤°à¤¾ à¤¸à¤‚à¤•à¥‡à¤¤' : 'Approximate monthly print-volume prompts from the project notes'}</title>
             <desc id="ks-volume-desc">
-              The notes contrast occasional home use below 50 pages per month with
-              regular document use around 100 pages per month. Photo and creative
-              output is discussed by quality, without a volume figure.
+              {hi
+                ? 'à¤¨à¥‹à¤Ÿà¥à¤¸ à¤®à¤¹à¥€à¤¨à¥‡ à¤®à¥‡à¤‚ 50 à¤ªà¥‡à¤œ à¤¸à¥‡ à¤•à¤® à¤•à¥‡ à¤•à¤­à¥€-à¤•à¤­à¤¾à¤° à¤˜à¤°à¥‡à¤²à¥‚ à¤‰à¤ªà¤¯à¥‹à¤— à¤•à¥€ à¤¤à¥à¤²à¤¨à¤¾ à¤®à¤¹à¥€à¤¨à¥‡ à¤®à¥‡à¤‚ à¤²à¤—à¤­à¤— 100 à¤ªà¥‡à¤œ à¤•à¥‡ à¤¨à¤¿à¤¯à¤®à¤¿à¤¤ à¤¦à¤¸à¥à¤¤à¤¾à¤µà¥‡à¤œà¤¼ à¤‰à¤ªà¤¯à¥‹à¤— à¤¸à¥‡ à¤•à¤°à¤¤à¥‡ à¤¹à¥ˆà¤‚à¥¤ à¤«à¤¼à¥‹à¤Ÿà¥‹ à¤”à¤° à¤°à¤šà¤¨à¤¾à¤¤à¥à¤®à¤• à¤†à¤‰à¤Ÿà¤ªà¥à¤Ÿ à¤ªà¤° à¤®à¤¾à¤¤à¥à¤°à¤¾ à¤•à¥‡ à¤†à¤à¤•à¤¡à¤¼à¥‡ à¤•à¥‡ à¤¬à¤¿à¤¨à¤¾, à¤—à¥à¤£à¤µà¤¤à¥à¤¤à¤¾ à¤•à¥‡ à¤¹à¤¿à¤¸à¤¾à¤¬ à¤¸à¥‡ à¤¬à¤¾à¤¤ à¤¹à¥‹à¤¤à¥€ à¤¹à¥ˆà¥¤'
+                : 'The notes contrast occasional home use below 50 pages per month with regular document use around 100 pages per month. Photo and creative output is discussed by quality, without a volume figure.'}
             </desc>
             <defs>
               <linearGradient id="ks-volume-range" x1="0" y1="0" x2="1" y2="0">
@@ -130,24 +139,27 @@
             <text class="ks-volume-chart__tick" x="470" y="240" text-anchor="middle">50</text>
             <text class="ks-volume-chart__tick" x="670" y="240" text-anchor="middle">100</text>
             <text class="ks-volume-chart__tick" x="870" y="240" text-anchor="middle">150</text>
-            <text class="ks-volume-chart__row" x="0" y="89">LIGHT HOME USE</text>
-            <text class="ks-volume-chart__subrow" x="0" y="111">occasional printing</text>
+            <text class="ks-volume-chart__row" x="0" y="89">{hi ? 'à¤¹à¤²à¥à¤•à¤¾ à¤˜à¤°à¥‡à¤²à¥‚ à¤‰à¤ªà¤¯à¥‹à¤—' : 'LIGHT HOME USE'}</text>
+            <text class="ks-volume-chart__subrow" x="0" y="111">{hi ? 'à¤•à¤­à¥€-à¤•à¤­à¤¾à¤° à¤ªà¥à¤°à¤¿à¤‚à¤Ÿà¤¿à¤‚à¤—' : 'occasional printing'}</text>
             <rect class="ks-volume-chart__range" x="270" y="68" width="200" height="34" rx="17" />
             <path class="ks-volume-chart__range-cap" d="M470 58V112" />
             <text class="ks-volume-chart__value" x="490" y="92">&lt; 50</text>
-            <text class="ks-volume-chart__row" x="0" y="163">REGULAR DOCUMENTS</text>
-            <text class="ks-volume-chart__subrow" x="0" y="185">text-led printing</text>
+            <text class="ks-volume-chart__row" x="0" y="163">{hi ? 'à¤¨à¤¿à¤¯à¤®à¤¿à¤¤ à¤¦à¤¸à¥à¤¤à¤¾à¤µà¥‡à¤œà¤¼' : 'REGULAR DOCUMENTS'}</text>
+            <text class="ks-volume-chart__subrow" x="0" y="185">{hi ? 'à¤Ÿà¥‡à¤•à¥à¤¸à¥à¤Ÿ-à¤ªà¥à¤°à¤§à¤¾à¤¨ à¤ªà¥à¤°à¤¿à¤‚à¤Ÿà¤¿à¤‚à¤—' : 'text-led printing'}</text>
             <path class="ks-volume-chart__track" d="M270 159H670" />
             <circle class="ks-volume-chart__marker" cx="670" cy="159" r="13" />
-            <text class="ks-volume-chart__value" x="694" y="165">≈ 100</text>
+            <text class="ks-volume-chart__value" x="694" y="165">â‰ˆ 100</text>
             <text class="ks-volume-chart__note" x="270" y="280">
-              Photo / creative use: output quality noted; no monthly volume given.
+              {hi
+                ? 'à¤«à¤¼à¥‹à¤Ÿà¥‹ / à¤°à¤šà¤¨à¤¾à¤¤à¥à¤®à¤• à¤‰à¤ªà¤¯à¥‹à¤—: à¤†à¤‰à¤Ÿà¤ªà¥à¤Ÿ à¤•à¥€ à¤—à¥à¤£à¤µà¤¤à¥à¤¤à¤¾ à¤¦à¤°à¥à¤œ; à¤®à¤¾à¤¸à¤¿à¤• à¤®à¤¾à¤¤à¥à¤°à¤¾ à¤¨à¤¹à¥€à¤‚ à¤¦à¥€ à¤—à¤ˆà¥¤'
+                : 'Photo / creative use: output quality noted; no monthly volume given.'}
             </text>
           </svg>
         </div>
         <figcaption>
-          These are rough prompts from my assignment notes, not survey results.
-          I used the contrast to keep cost, simplicity and output quality in view.
+          {hi
+            ? 'à¤¯à¥‡ à¤®à¥‡à¤°à¥‡ à¤…à¤¸à¤¾à¤‡à¤¨à¤®à¥‡à¤‚à¤Ÿ à¤¨à¥‹à¤Ÿà¥à¤¸ à¤•à¥‡ à¤®à¥‹à¤Ÿà¥‡ à¤¸à¤‚à¤•à¥‡à¤¤ à¤¹à¥ˆà¤‚, à¤¸à¤°à¥à¤µà¥‡ à¤•à¥‡ à¤¨à¤¤à¥€à¤œà¥‡ à¤¨à¤¹à¥€à¤‚à¥¤ à¤®à¥ˆà¤‚à¤¨à¥‡ à¤‡à¤¸ à¤…à¤‚à¤¤à¤° à¤¸à¥‡ à¤²à¤¾à¤—à¤¤, à¤¸à¤¾à¤¦à¤—à¥€ à¤”à¤° à¤†à¤‰à¤Ÿà¤ªà¥à¤Ÿ à¤•à¥€ à¤—à¥à¤£à¤µà¤¤à¥à¤¤à¤¾ à¤•à¥‹ à¤¨à¤œà¤¼à¤° à¤®à¥‡à¤‚ à¤°à¤–à¤¾à¥¤'
+            : 'These are rough prompts from my assignment notes, not survey results. I used the contrast to keep cost, simplicity and output quality in view.'}
         </figcaption>
       </figure>
     </section>
@@ -155,19 +167,19 @@
     <section class="ks-panel" aria-labelledby="ks-process-title">
       <div class="ks-panel__head">
         <div>
-          <p class="ks-index">03 / My process</p>
-          <h3 id="ks-process-title">How I got from research to the O.</h3>
+          <p class="ks-index">{hi ? '03 / à¤®à¥‡à¤°à¥€ à¤ªà¥à¤°à¤•à¥à¤°à¤¿à¤¯à¤¾' : '03 / My process'}</p>
+          <h3 id="ks-process-title">{hi ? 'à¤¶à¥‹à¤§ à¤¸à¥‡ O à¤¤à¤• à¤•à¥ˆà¤¸à¥‡ à¤ªà¤¹à¥à¤à¤šà¥€à¥¤' : 'How I got from research to the O.'}</h3>
         </div>
-        <p class="ks-panel__note">How I moved through the project</p>
+        <p class="ks-panel__note">{hi ? 'à¤®à¥ˆà¤‚ à¤ªà¥à¤°à¥‹à¤œà¥‡à¤•à¥à¤Ÿ à¤®à¥‡à¤‚ à¤•à¥ˆà¤¸à¥‡ à¤†à¤—à¥‡ à¤¬à¤¢à¤¼à¥€' : 'How I moved through the project'}</p>
       </div>
 
       <figure class="ks-diamond">
       <svg viewBox="0 0 1000 180" role="img" aria-labelledby="ks-diamond-title ks-diamond-desc">
-        <title id="ks-diamond-title">My process from research to final lettering</title>
+        <title id="ks-diamond-title">{hi ? 'à¤¶à¥‹à¤§ à¤¸à¥‡ à¤…à¤‚à¤¤à¤¿à¤® à¤…à¤•à¥à¤·à¤°à¥‹à¤‚ à¤¤à¤• à¤®à¥‡à¤°à¥€ à¤ªà¥à¤°à¤•à¥à¤°à¤¿à¤¯à¤¾' : 'My process from research to final lettering'}</title>
         <desc id="ks-diamond-desc">
-          Two expanding and narrowing shapes map how I moved from researching
-          printers, to choosing a direction, exploring letters, and refining
-          the final wordmark.
+          {hi
+            ? 'à¤¦à¥‹ à¤«à¥ˆà¤²à¤¤à¥‡ à¤”à¤° à¤¸à¤¿à¤•à¥à¤¡à¤¼à¤¤à¥‡ à¤†à¤•à¤¾à¤° à¤¦à¤¿à¤–à¤¾à¤¤à¥‡ à¤¹à¥ˆà¤‚ à¤•à¤¿ à¤®à¥ˆà¤‚ à¤ªà¥à¤°à¤¿à¤‚à¤Ÿà¤°à¥‹à¤‚ à¤•à¥‡ à¤¶à¥‹à¤§ à¤¸à¥‡ à¤¦à¤¿à¤¶à¤¾ à¤šà¥à¤¨à¤¨à¥‡, à¤…à¤•à¥à¤·à¤° à¤–à¥‹à¤œà¤¨à¥‡ à¤”à¤° à¤…à¤‚à¤¤à¤¿à¤® à¤µà¤°à¥à¤¡à¤®à¤¾à¤°à¥à¤• à¤¨à¤¿à¤–à¤¾à¤°à¤¨à¥‡ à¤¤à¤• à¤•à¥ˆà¤¸à¥‡ à¤ªà¤¹à¥à¤à¤šà¥€à¥¤'
+            : 'Two expanding and narrowing shapes map how I moved from researching printers, to choosing a direction, exploring letters, and refining the final wordmark.'}
         </desc>
         <path class="ks-diamond__shape" d="M35 88L245 20L455 88L245 156Z" />
         <path class="ks-diamond__shape ks-diamond__shape--second" d="M545 88L755 20L965 88L755 156Z" />
@@ -180,24 +192,24 @@
       </svg>
         <div class="ks-diamond__phases">
           <article>
-            <span>01 / Look around</span>
-            <h4>I compared</h4>
-            <p>Printer marks, product types and the buying questions in my notes.</p>
+            <span>{hi ? '01 / à¤šà¤¾à¤°à¥‹à¤‚ à¤“à¤° à¤¦à¥‡à¤–à¥‡à¤‚' : '01 / Look around'}</span>
+            <h4>{hi ? 'à¤®à¥ˆà¤‚à¤¨à¥‡ à¤¤à¥à¤²à¤¨à¤¾ à¤•à¥€' : 'I compared'}</h4>
+            <p>{hi ? 'à¤ªà¥à¤°à¤¿à¤‚à¤Ÿà¤° à¤šà¤¿à¤¹à¥à¤¨, à¤‰à¤¤à¥à¤ªà¤¾à¤¦ à¤ªà¥à¤°à¤•à¤¾à¤° à¤”à¤° à¤®à¥‡à¤°à¥‡ à¤¨à¥‹à¤Ÿà¥à¤¸ à¤•à¥‡ à¤–à¤¼à¤°à¥€à¤¦ à¤¸à¤µà¤¾à¤²à¥¤' : 'Printer marks, product types and the buying questions in my notes.'}</p>
           </article>
           <article>
-            <span>02 / Set a direction</span>
-            <h4>I focused</h4>
-            <p>Smart, sleek and futuristic—but still right for a home.</p>
+            <span>{hi ? '02 / à¤¦à¤¿à¤¶à¤¾ à¤¤à¤¯ à¤•à¤°à¥‡à¤‚' : '02 / Set a direction'}</span>
+            <h4>{hi ? 'à¤®à¥ˆà¤‚à¤¨à¥‡ à¤§à¥à¤¯à¤¾à¤¨ à¤•à¥‡à¤‚à¤¦à¥à¤°à¤¿à¤¤ à¤•à¤¿à¤¯à¤¾' : 'I focused'}</h4>
+            <p>{hi ? 'à¤¸à¥à¤®à¤¾à¤°à¥à¤Ÿ, à¤¸à¥à¤¡à¥Œà¤² à¤”à¤° à¤­à¤µà¤¿à¤·à¥à¤¯à¤µà¤¾à¤¦à¥€ â€” à¤ªà¤° à¤˜à¤° à¤•à¥‡ à¤²à¤¿à¤ à¤¸à¤¹à¥€à¥¤' : 'Smart, sleek and futuristicâ€”but still right for a home.'}</p>
           </article>
           <article>
-            <span>03 / Try forms</span>
-            <h4>I explored</h4>
-            <p>Type samples, sketches and different constructions of K, O and P.</p>
+            <span>{hi ? '03 / à¤°à¥‚à¤ª à¤†à¤œà¤¼à¤®à¤¾à¤à¤' : '03 / Try forms'}</span>
+            <h4>{hi ? 'à¤®à¥ˆà¤‚à¤¨à¥‡ à¤–à¥‹à¤œà¤¾' : 'I explored'}</h4>
+            <p>{hi ? 'à¤Ÿà¤¾à¤‡à¤ª à¤¨à¤®à¥‚à¤¨à¥‡, à¤¸à¥à¤•à¥‡à¤š à¤”à¤° K, O à¤¤à¤¥à¤¾ P à¤•à¥€ à¤…à¤²à¤—-à¤…à¤²à¤— à¤°à¤šà¤¨à¤¾à¤à¤à¥¤' : 'Type samples, sketches and different constructions of K, O and P.'}</p>
           </article>
           <article>
-            <span>04 / Refine</span>
-            <h4>I drew</h4>
-            <p>A custom wordmark with the paper path carried by the O forms.</p>
+            <span>{hi ? '04 / à¤¨à¤¿à¤–à¤¾à¤°à¥‡à¤‚' : '04 / Refine'}</span>
+            <h4>{hi ? 'à¤®à¥ˆà¤‚à¤¨à¥‡ à¤¬à¤¨à¤¾à¤¯à¤¾' : 'I drew'}</h4>
+            <p>{hi ? 'à¤•à¤¸à¥à¤Ÿà¤® à¤µà¤°à¥à¤¡à¤®à¤¾à¤°à¥à¤•, à¤œà¤¿à¤¸à¤®à¥‡à¤‚ à¤•à¤¾à¤—à¤œà¤¼ à¤•à¤¾ à¤°à¤¾à¤¸à¥à¤¤à¤¾ O à¤°à¥‚à¤ªà¥‹à¤‚ à¤®à¥‡à¤‚ à¤¹à¥ˆà¥¤' : 'A custom wordmark with the paper path carried by the O forms.'}</p>
           </article>
         </div>
       </figure>
@@ -206,28 +218,28 @@
     <section class="ks-panel ks-translation" aria-labelledby="ks-translation-title">
       <div class="ks-panel__head">
         <div>
-          <p class="ks-index">04 / The final mark</p>
-          <h3 id="ks-translation-title">What I changed in the lettering.</h3>
+          <p class="ks-index">{hi ? '04 / à¤…à¤‚à¤¤à¤¿à¤® à¤šà¤¿à¤¹à¥à¤¨' : '04 / The final mark'}</p>
+          <h3 id="ks-translation-title">{hi ? 'à¤…à¤•à¥à¤·à¤°à¥‹à¤‚ à¤®à¥‡à¤‚ à¤®à¥ˆà¤‚à¤¨à¥‡ à¤•à¥à¤¯à¤¾ à¤¬à¤¦à¤²à¤¾à¥¤' : 'What I changed in the lettering.'}</h3>
         </div>
-        <span class="ks-final-label"><i></i> Final mark / black on cyan</span>
+        <span class="ks-final-label"><i></i> {hi ? 'à¤…à¤‚à¤¤à¤¿à¤® à¤šà¤¿à¤¹à¥à¤¨ / à¤¸à¤¿à¤¯à¤¾à¤¨ à¤ªà¤° à¤•à¤¾à¤²à¤¾' : 'Final mark / black on cyan'}</span>
       </div>
 
       <div class="ks-letter-map">
         <article>
           <span class="ks-letter-map__glyph">K</span>
-          <div><h4>Keep the name</h4><p>I kept KOPIKO recognizable, but moved away from the confectionery styling.</p></div>
+          <div><h4>{hi ? 'à¤¨à¤¾à¤® à¤¬à¤¨à¤¾à¤ à¤°à¤–à¥‡à¤‚' : 'Keep the name'}</h4><p>{hi ? 'à¤®à¥ˆà¤‚à¤¨à¥‡ KOPIKO à¤•à¥‹ à¤ªà¤¹à¤šà¤¾à¤¨à¤¾ à¤œà¤¾à¤¨à¥‡ à¤¯à¥‹à¤—à¥à¤¯ à¤°à¤–à¤¾, à¤ªà¤° à¤•à¤¨à¥à¤«à¤¼à¥‡à¤•à¥à¤¶à¤¨à¤°à¥€ à¤¸à¥à¤Ÿà¤¾à¤‡à¤²à¤¿à¤‚à¤— à¤¸à¥‡ à¤¦à¥‚à¤° à¤²à¥‡ à¤—à¤ˆà¥¤' : 'I kept KOPIKO recognizable, but moved away from the confectionery styling.'}</p></div>
         </article>
         <article>
           <span class="ks-letter-map__glyph ks-letter-map__glyph--o">O</span>
-          <div><h4>Build in the paper path</h4><p>I shaped the two O counters to suggest paper entering and leaving the printer.</p></div>
+          <div><h4>{hi ? 'à¤•à¤¾à¤—à¤œà¤¼ à¤•à¤¾ à¤°à¤¾à¤¸à¥à¤¤à¤¾ à¤¬à¤¨à¤¾à¤à¤' : 'Build in the paper path'}</h4><p>{hi ? 'à¤®à¥ˆà¤‚à¤¨à¥‡ à¤¦à¥‹à¤¨à¥‹à¤‚ O à¤•à¤¾à¤‰à¤‚à¤Ÿà¤° à¤à¤¸à¥‡ à¤¬à¤¨à¤¾à¤ à¤•à¤¿ à¤•à¤¾à¤—à¤œà¤¼ à¤ªà¥à¤°à¤¿à¤‚à¤Ÿà¤° à¤®à¥‡à¤‚ à¤†à¤¤à¤¾ à¤”à¤° à¤¨à¤¿à¤•à¤²à¤¤à¤¾ à¤²à¤—à¥‡à¥¤' : 'I shaped the two O counters to suggest paper entering and leaving the printer.'}</p></div>
         </article>
         <article>
           <span class="ks-letter-map__glyph ks-letter-map__glyph--weight">Aa</span>
-          <div><h4>Keep it precise, not heavy</h4><p>I lightened the verticals and tuned the spacing so the geometry felt more approachable.</p></div>
+          <div><h4>{hi ? 'à¤¸à¤Ÿà¥€à¤• à¤°à¤–à¥‡à¤‚, à¤­à¤¾à¤°à¥€ à¤¨à¤¹à¥€à¤‚' : 'Keep it precise, not heavy'}</h4><p>{hi ? 'à¤®à¥ˆà¤‚à¤¨à¥‡ à¤–à¤¡à¤¼à¥‡ à¤¸à¥à¤Ÿà¥à¤°à¥‹à¤• à¤¹à¤²à¥à¤•à¥‡ à¤•à¤¿à¤ à¤”à¤° à¤¸à¥à¤ªà¥‡à¤¸à¤¿à¤‚à¤— à¤¸à¤¾à¤§à¥€ à¤¤à¤¾à¤•à¤¿ à¤œà¥à¤¯à¤¾à¤®à¤¿à¤¤à¤¿ à¤œà¤¼à¥à¤¯à¤¾à¤¦à¤¾ à¤¸à¥à¤²à¤­ à¤²à¤—à¥‡à¥¤' : 'I lightened the verticals and tuned the spacing so the geometry felt more approachable.'}</p></div>
         </article>
         <article class="ks-letter-map__colour">
           <span class="ks-letter-map__swatches" aria-hidden="true"><i></i><i></i></span>
-          <div><h4>Set it against cyan</h4><p>I used black on cyan to give the mark a clear, contemporary presentation—not as a tested product colour system.</p></div>
+          <div><h4>{hi ? 'à¤¸à¤¿à¤¯à¤¾à¤¨ à¤ªà¤° à¤°à¤–à¥‡à¤‚' : 'Set it against cyan'}</h4><p>{hi ? 'à¤®à¥ˆà¤‚à¤¨à¥‡ à¤•à¤¾à¤²à¥‡ à¤•à¥‹ à¤¸à¤¿à¤¯à¤¾à¤¨ à¤ªà¤° à¤°à¤–à¤•à¤° à¤šà¤¿à¤¹à¥à¤¨ à¤•à¥‹ à¤¸à¤¾à¤«à¤¼, à¤¸à¤®à¤•à¤¾à¤²à¥€à¤¨ à¤ªà¥à¤°à¤¸à¥à¤¤à¥à¤¤à¤¿ à¤¦à¥€ â€” à¤œà¤¾à¤à¤šà¤¾ à¤—à¤¯à¤¾ à¤‰à¤¤à¥à¤ªà¤¾à¤¦ à¤°à¤‚à¤—-à¤¸à¤¿à¤¸à¥à¤Ÿà¤® à¤¨à¤¹à¥€à¤‚à¥¤' : 'I used black on cyan to give the mark a clear, contemporary presentationâ€”not as a tested product colour system.'}</p></div>
         </article>
       </div>
     </section>
@@ -751,4 +763,31 @@
       white-space: normal;
     }
   }
-</style>
+  :global(html[lang="hi"]) .ks-kicker,
+  :global(html[lang="hi"]) .ks-index,
+  :global(html[lang="hi"]) .ks-panel__note,
+  :global(html[lang="hi"]) .ks-positioning__topline,
+  :global(html[lang="hi"]) .ks-volume-chart__topline,
+  :global(html[lang="hi"]) .ks-diamond__phases article > span,
+  :global(html[lang="hi"]) .ks-final-label {
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+  :global(html[lang="hi"]) .ks-heading h2 {
+    font-size: clamp(30px, 4.4vw, 58px);
+    letter-spacing: 0;
+    line-height: 1.24;
+  }
+  :global(html[lang="hi"]) .ks-panel h3 {
+    letter-spacing: 0;
+    line-height: 1.3;
+    text-transform: none;
+  }
+  :global(html[lang="hi"]) .ks-intro,
+  :global(html[lang="hi"]) .ks-panel p,
+  :global(html[lang="hi"]) .ks-diamond__phases p,
+  :global(html[lang="hi"]) .ks-letter-map p,
+  :global(html[lang="hi"]) .ks-positioning text,
+  :global(html[lang="hi"]) .ks-volume-chart text {
+    letter-spacing: 0;
+  }</style>

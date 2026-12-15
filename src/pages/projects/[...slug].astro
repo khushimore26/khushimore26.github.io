@@ -9,7 +9,7 @@ import PostersWall from '../../components/PostersWall.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
+  const projects = await getCollection('projectsHi');
   return projects.map((project) => ({
     params: { slug: project.id },
     props: { project },
@@ -19,7 +19,7 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 
-const all = (await getCollection('projects')).sort(
+const all = (await getCollection('projectsHi')).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const visibleProjects = all.filter((p) => p.data.showInPortfolio);
@@ -33,13 +33,14 @@ const next =
 ---
 
 <Base
-  title={`${project.data.title} — Khushi More`}
+  lang="hi"
+  title={`${project.data.title} — खुशी मोरे`}
   description={project.data.summary}
 >
   <section class="project-head">
     <div class="content">
       <div class="chapter__label" data-reveal>
-        <span>Project {String(index + 1).padStart(2, '0')}</span>
+        <span>परियोजना {String(index + 1).padStart(2, '0')}</span>
         <em>({project.data.year})</em>
       </div>
 
@@ -47,19 +48,19 @@ const next =
 
       <dl class="project-head__meta">
         <div>
-          <dt>Year</dt>
+          <dt>वर्ष</dt>
           <dd>{project.data.year}</dd>
         </div>
         <div>
-          <dt>Discipline</dt>
+          <dt>क्षेत्र</dt>
           <dd>{project.data.discipline}</dd>
         </div>
         <div>
-          <dt>Client</dt>
+          <dt>क्लाइंट</dt>
           <dd>{project.data.client}</dd>
         </div>
         <div>
-          <dt>Role</dt>
+          <dt>भूमिका</dt>
           <dd>{project.data.role}</dd>
         </div>
       </dl>
@@ -67,7 +68,7 @@ const next =
   </section>
 
   {project.id === 'posters' ? (
-    <PostersWall />
+    <PostersWall lang="hi" />
   ) : (
     <section class:list={[
       'section section--flush',
@@ -78,7 +79,7 @@ const next =
       <Media
         src={project.data.cover}
         alt={project.id === 'be-print-ready'
-          ? 'Be Print Ready wraparound cover spread with crop marks, colour bars and typographic essay'
+          ? 'क्रॉप मार्क्स, कलर बार और टाइपोग्राफ़िक निबंध वाला Be Print Ready रैपअराउंड कवर स्प्रेड'
           : project.data.title}
         size="full"
         eager
@@ -104,20 +105,20 @@ const next =
     </div>
   </section>
 
-  {project.id === 'japanese-ukiyoe-impressionism' && <UkiyoeFlipbook />}
-  {project.id === 'be-print-ready' && <BePrintReadyFlipbook />}
+  {project.id === 'japanese-ukiyoe-impressionism' && <UkiyoeFlipbook lang="hi" />}
+  {project.id === 'be-print-ready' && <BePrintReadyFlipbook lang="hi" />}
 
   <section class="section section--tight">
     <div class="content">
       <a class="next-project" href={`/projects/${next.id}/`}>
-        <span class="mono">Next project →</span>
+        <span class="mono">अगली परियोजना →</span>
         <span class="display--sm">{next.data.title}</span>
       </a>
     </div>
   </section>
 
   <footer class="footer">
-    <span>© {new Date().getFullYear()} Khushi More</span>
-    <span><a href="/projects/">All projects</a></span>
+    <span>© {new Date().getFullYear()} खुशी मोरे</span>
+    <span><a href="/projects/">सभी परियोजनाएँ</a></span>
   </footer>
 </Base>

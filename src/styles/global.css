@@ -241,7 +241,11 @@ html[data-script="latin"] .lang:hover .lang__opt--latin {
 }
 html[data-script="deva"] .mark--latin,
 html[data-script="latin"] .mark--deva {
-  opacity: 0;
+  display: none;
+}
+
+html[data-script="latin"] .brand {
+  width: calc(var(--brand-box-h) * 1.2367);
 }
 
 /* =========================================================
@@ -1223,19 +1227,18 @@ html[data-script="latin"] .intro__logo--deva {
   .nav__right {
     min-width: 0;
     flex: 1;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: flex-end;
-    row-gap: 6px;
   }
   .nav__links {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: flex-end;
-    gap: 6px 4px;
+    gap: 6px;
     margin-left: auto;
   }
   .nav__link {
-    font-size: 10px;
-    letter-spacing: 0.04em;
+    font-size: 9.5px;
+    letter-spacing: 0.03em;
   }
   .nav__link:last-child {
     display: none;
@@ -1265,11 +1268,6 @@ html[data-script="latin"] .intro__logo--deva {
   }
   .journal-entry__lead {
     margin-inline: var(--pad);
-  }
-}
-@media (max-width: 360px) {
-  .lang {
-    display: none;
   }
 }
 
@@ -1979,31 +1977,6 @@ textarea,
 }
 
 /* =========================================================
-   Language switch
-   Sits beside the monogram toggle; the underline keeps it
-   distinct from the अ / A control.
-   ========================================================= */
-.lang-switch {
-  margin-left: clamp(12px, 1.6vw, 22px);
-  font-size: clamp(12px, 0.95vw, 15px);
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.24em;
-  text-decoration-color: rgb(27 28 30 / 0.55);
-  opacity: 0.72;
-  pointer-events: auto;
-  transition:
-    opacity 0.3s var(--ease),
-    text-decoration-color 0.3s var(--ease);
-}
-.lang-switch:hover {
-  opacity: 1;
-  text-decoration-color: currentColor;
-}
-
-/* =========================================================
    Hindi — Devanagari setting
    Devanagari needs looser leading and no tracking. The display
    sizes come down a step because the words are longer than
@@ -2044,6 +2017,10 @@ html[lang="hi"] .hero__intro {
   max-width: 48ch;
   line-height: 1.6;
 }
+html[lang="hi"] .photography-intro__title {
+  font-size: clamp(38px, 7.6vw, 118px);
+  line-height: 1.14;
+}
 html[lang="hi"] .body-xl {
   line-height: 1.5;
   letter-spacing: 0;
@@ -2051,6 +2028,55 @@ html[lang="hi"] .body-xl {
 html[lang="hi"] .body-lg {
   line-height: 1.62;
   letter-spacing: 0;
+}
+html[lang="hi"] .prose h2,
+html[lang="hi"] .prose h3,
+html[lang="hi"] .card__title,
+html[lang="hi"] .journal-entry__head h2,
+html[lang="hi"] .photography-intro__title,
+html[lang="hi"] .journal-intro__title,
+html[lang="hi"] .poster-prints__caption strong,
+html[lang="hi"] .next-project .display--sm,
+html[lang="hi"] .ukiyoe-reader__header h2 {
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[lang="hi"] .prose h2 {
+  line-height: 1.3;
+}
+html[lang="hi"] .prose h3 {
+  line-height: 1.35;
+}
+html[lang="hi"] .prose p,
+html[lang="hi"] .prose li {
+  line-height: 1.68;
+}
+html[lang="hi"] .prose blockquote {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+html[lang="hi"] .card__title {
+  line-height: 1.4;
+}
+html[lang="hi"] .card__meta {
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+html[lang="hi"] .journal-entry__body p:not(.body-xl) {
+  line-height: 1.7;
+}
+html[lang="hi"] .journal-entry__body blockquote {
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+html[lang="hi"] .project-head__meta dt {
+  letter-spacing: 0.02em;
+}
+html[lang="hi"] .project-head__meta dd {
+  line-height: 1.45;
+}
+html[lang="hi"] .photography-intro__summary {
+  line-height: 1.6;
 }
 html[lang="hi"] .mono {
   letter-spacing: 0.02em;
@@ -2060,9 +2086,20 @@ html[lang="hi"] .nav__link {
   letter-spacing: 0.01em;
   text-transform: none;
 }
-html[lang="hi"] .chapter__label {
+html[lang="hi"] .chapter__label,
+html[lang="hi"] .ukiyoe-reader__eyebrow,
+html[lang="hi"] .poster-prints__hint {
   letter-spacing: 0.01em;
   text-transform: none;
+}
+html[lang="hi"] .ukiyoe-reader__eyebrow {
+  font-size: 11px;
+}
+html[lang="hi"] .ukiyoe-reader__status {
+  line-height: 1.55;
+}
+html[lang="hi"] .ukiyoe-reader__page-count {
+  letter-spacing: 0;
 }
 html[lang="hi"] .chapter__label em {
   letter-spacing: 0.01em;
@@ -2131,6 +2168,9 @@ html[lang="hi"] .w {
   margin-bottom: -0.3em;
 }
 @media (max-width: 620px) {
+  .nav {
+    gap: 8px;
+  }
   .lang::before {
     display: none;
   }
@@ -2141,22 +2181,43 @@ html[lang="hi"] .w {
     font-size: 11px;
     letter-spacing: 0;
   }
-  html[lang="hi"] .nav__link:last-child {
-    display: inline;
-  }
   html[lang="hi"] .nav__links {
-    gap: 6px 8px;
+    gap: 6px;
   }
-  html[lang="hi"] .lang-switch {
-    margin-left: 8px;
-    font-size: 11px;
+  html[data-script="latin"] .nav__link {
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+  }
+  html[data-script="latin"] .nav__links {
+    gap: 8px;
   }
 }
-@media (max-width: 420px) {
-  html[lang="hi"] .lang {
+@media (max-width: 430px) {
+  html[data-script="latin"] .nav__link:nth-last-child(2) {
     display: none;
   }
-  html[lang="hi"] .lang-switch {
+}
+@media (max-width: 360px) {
+  .nav__link:nth-last-child(2) {
+    display: none;
+  }
+  html[lang="hi"] .nav__link {
+    font-size: 10px;
+  }
+  html[data-script="latin"] .nav__link {
+    font-size: 9.5px;
+    letter-spacing: 0.01em;
+  }
+  html[data-script="latin"] .nav__links {
+    gap: 6px;
+  }
+  html[data-script="latin"] {
+    --brand-h: 26px;
+  }
+  .nav {
+    padding-inline: 16px;
+  }
+  .lang {
     margin-left: 8px;
   }
 }

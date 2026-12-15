@@ -11,30 +11,6 @@ let teardown: Cleanup | null = null;
 const prefersReduced = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Swap the monogram between Devanagari and Latin, remembering the choice. */
-function mountScriptToggle(): Cleanup {
-  const root = document.documentElement;
-  const btn = document.querySelector<HTMLButtonElement>('[data-lang-toggle]');
-  if (!btn) return () => {};
-
-  const current = () => (root.getAttribute('data-script') === 'latin' ? 'latin' : 'deva');
-  const sync = () => btn.setAttribute('aria-pressed', String(current() === 'latin'));
-
-  sync();
-
-  const onClick = () => {
-    const next = current() === 'latin' ? 'deva' : 'latin';
-    root.setAttribute('data-script', next);
-    sync();
-    try {
-      localStorage.setItem('mark-script', next);
-    } catch {}
-  };
-
-  btn.addEventListener('click', onClick);
-  return () => btn.removeEventListener('click', onClick);
-}
-
 /** Split an element's text into word spans so each can rise independently. */
 function splitWords(root: HTMLElement) {
   if (root.dataset.split === 'done') return;
@@ -143,6 +119,46 @@ function mount(): Cleanup {
     soundButton &&
     playbackStatus
   ) {
+    const hi = document.documentElement.lang === 'hi';
+    const t = {
+      pauseAll: hi ? 'सभी रोकें' : 'Pause all',
+      resumeAll: hi ? 'सभी फिर चलाएँ' : 'Resume all',
+      playAll: hi ? 'सभी चलाएँ' : 'Play all',
+      soundOn: hi ? 'ध्वनि चालू' : 'Sound on',
+      soundOff: hi ? 'ध्वनि बंद' : 'Sound off',
+      playingWithSound: hi
+        ? 'चारों प्रीव्यू साथ चल रहे हैं; एक ऑडियो ट्रैक चालू है।'
+        : 'All four previews are playing together; one audio track is on.',
+      playingMuted: hi
+        ? 'चारों प्रीव्यू साथ चल रहे हैं। ध्वनि बंद है।'
+        : 'All four previews are playing together. Sound is off.',
+      paused: hi ? 'सभी प्रीव्यू रुके हुए हैं।' : 'All previews paused.',
+      loadingFrames: hi
+        ? 'साथ चलाने के लिए पहले फ़्रेम लोड हो रहे हैं...'
+        : 'Loading the first frames for synchronized playback...',
+      loadingCount: (n: number, total: number) =>
+        hi ? `लोड हो रहा है ${n}/${total}...` : `Loading ${n}/${total}...`,
+      readyCount: (n: number, total: number) =>
+        hi
+          ? `${total} में से ${n} वीडियो तैयार; बाक़ी के बफ़र होने का इंतज़ार।`
+          : `${n} of ${total} videos ready; waiting for the rest to buffer.`,
+      waitingResume: hi
+        ? 'फिर शुरू करने के लिए चारों वीडियो तैयार होने का इंतज़ार...'
+        : 'Waiting until all four videos are ready to resume...',
+      prepareFailed: hi
+        ? 'हर वीडियो तैयार नहीं हो सका। कनेक्शन जाँचें और फिर सभी चलाएँ आज़माएँ।'
+        : 'Could not prepare every video. Check the connection and try Play all again.',
+      buffering: hi
+        ? 'एक वीडियो बफ़र हो रहा है। चारों रुके हैं और शुरू होने से पहले फिर संरेखित होंगे।'
+        : 'A video is buffering. All four are paused and will realign before resuming.',
+      resumeFailed: hi
+        ? 'एक वीडियो साथ शुरू नहीं हो सका। फिर कोशिश करने के लिए सभी फिर चलाएँ दबाएँ।'
+        : 'A video could not resume in sync. Use Resume all to try again.',
+      soundtrackOn: hi
+        ? 'मूल साउंडट्रैक एक बार, संयमित स्तर पर चालू है।'
+        : 'Original soundtrack on once, at a restrained level.',
+      soundtrackOff: hi ? 'मूल साउंडट्रैक बंद है।' : 'Original soundtrack off.',
+    };
     let hasStarted = false;
     let playbackRequested = false;
     let recovering = false;
@@ -186,12 +202,12 @@ function mount(): Cleanup {
 
       hasStarted = true;
       playAllButton.disabled = false;
-      playAllButton.textContent = 'Pause all';
+      playAllButton.textContent = t.pauseAll;
       playAllButton.setAttribute('aria-pressed', 'true');
       soundButton.disabled = false;
       playbackStatus.textContent = soundOn
-        ? 'All four previews are playing together; one audio track is on.'
-        : 'All four previews are playing together. Sound is off.';
+        ? t.playingWithSound
+        : t.playingMuted;
     };
 
     const onPlayAll = async () => {
@@ -199,9 +215,9 @@ function mount(): Cleanup {
         playbackRequested = false;
         carouselVideos.forEach((video) => video.pause());
         playAllButton.disabled = false;
-        playAllButton.textContent = hasStarted ? 'Resume all' : 'Play all';
+        playAllButton.textContent = hasStarted ? t.resumeAll : t.playAll;
         playAllButton.setAttribute('aria-pressed', 'false');
-        playbackStatus.textContent = 'All previews paused.';
+        playbackStatus.textContent = t.paused;
         return;
       }
 
@@ -211,7 +227,7 @@ function mount(): Cleanup {
       try {
         if (!hasStarted) {
           soundOn = false;
-          soundButton.textContent = 'Sound off';
+          soundButton.textContent = t.soundOff;
           soundButton.setAttribute('aria-pressed', 'false');
           carouselVideos.forEach((video) => {
             video.controls = false;
@@ -219,15 +235,15 @@ function mount(): Cleanup {
             video.volume = video === audioTrack ? 0.18 : 0;
           });
           playbackStatus.textContent =
-            'Loading the first frames for synchronized playback...';
+            t.loadingFrames;
 
           let readyCount = 0;
           await Promise.all(
             carouselVideos.map(async (video) => {
               await waitForVideoReady(video);
               readyCount += 1;
-              playAllButton.textContent = `Loading ${readyCount}/${carouselVideos.length}...`;
-              playbackStatus.textContent = `${readyCount} of ${carouselVideos.length} videos ready; waiting for the rest to buffer.`;
+              playAllButton.textContent = t.loadingCount(readyCount, carouselVideos.length);
+              playbackStatus.textContent = t.readyCount(readyCount, carouselVideos.length);
             }),
           );
           if (!playbackRequested) return;
@@ -236,7 +252,7 @@ function mount(): Cleanup {
           });
         } else {
           playbackStatus.textContent =
-            'Waiting until all four videos are ready to resume...';
+            t.waitingResume;
           recovering = true;
           await Promise.all(
             carouselVideos.map((video) => waitForVideoReady(video)),
@@ -254,10 +270,10 @@ function mount(): Cleanup {
           video.controls = true;
         });
         playAllButton.disabled = false;
-        playAllButton.textContent = hasStarted ? 'Resume all' : 'Play all';
+        playAllButton.textContent = hasStarted ? t.resumeAll : t.playAll;
         playAllButton.setAttribute('aria-pressed', 'false');
         playbackStatus.textContent =
-          'Could not prepare every video. Check the connection and try Play all again.';
+          t.prepareFailed;
         console.error('Unable to prepare synchronized carousel playback.', error);
       }
     };
@@ -274,7 +290,7 @@ function mount(): Cleanup {
         if (video.readyState > 0) video.currentTime = commonTime;
       });
       playbackStatus.textContent =
-        'A video is buffering. All four are paused and will realign before resuming.';
+        t.buffering;
 
       void Promise.all(
         carouselVideos.map((video) => waitForVideoReady(video)),
@@ -298,10 +314,10 @@ function mount(): Cleanup {
             video.controls = true;
           });
           playAllButton.disabled = false;
-          playAllButton.textContent = 'Resume all';
+          playAllButton.textContent = t.resumeAll;
           playAllButton.setAttribute('aria-pressed', 'false');
           playbackStatus.textContent =
-            'A video could not resume in sync. Use Resume all to try again.';
+            t.resumeFailed;
           console.error('Unable to resynchronize carousel playback.', error);
         })
         .finally(() => {
@@ -315,11 +331,11 @@ function mount(): Cleanup {
         video.muted = !soundOn || video !== audioTrack;
         video.volume = video === audioTrack ? 0.18 : 0;
       });
-      soundButton.textContent = soundOn ? 'Sound on' : 'Sound off';
+      soundButton.textContent = soundOn ? t.soundOn : t.soundOff;
       soundButton.setAttribute('aria-pressed', String(soundOn));
       playbackStatus.textContent = soundOn
-        ? 'Original soundtrack on once, at a restrained level.'
-        : 'Original soundtrack off.';
+        ? t.soundtrackOn
+        : t.soundtrackOff;
     };
 
     carouselVideos.forEach((video) => {
@@ -615,8 +631,6 @@ function mount(): Cleanup {
   try {
     sessionStorage.setItem('intro-seen', '1');
   } catch {}
-
-  cleanups.push(mountScriptToggle());
 
   const ctx = gsap.context(() => {
     /* Word-by-word text reveal */
