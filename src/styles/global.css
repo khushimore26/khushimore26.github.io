@@ -1,5 +1,5 @@
 /* =========================================================
-   Tokens — taken from the reference
+   Tokens, taken from the reference
    ========================================================= */
 :root {
   --ink: #1b1c1e;
@@ -92,7 +92,7 @@ html.lenis body {
 }
 
 /* =========================================================
-   Nav — inverted against whatever is behind it
+   Nav, inverted against whatever is behind it
    ========================================================= */
 .nav {
   position: fixed;
@@ -164,7 +164,7 @@ html.lenis body {
   font-size: 0.85em;
 }
 
-/* Script switch — sits at the far right, quiet by default */
+/* Script switch: sits at the far right, quiet by default */
 .lang {
   display: inline-flex;
   align-items: center;
@@ -215,7 +215,7 @@ html[data-script="latin"] .lang:hover .lang__opt--latin {
 /* =========================================================
    Monogram
    The marks are used as masks, so they take the colour of
-   whatever they sit inside — including the inverted nav.
+   whatever they sit inside, including the inverted nav.
    ========================================================= */
 .mark {
   display: block;
@@ -249,7 +249,7 @@ html[data-script="latin"] .brand {
 }
 
 /* =========================================================
-   Intro — the blue field, the mark, then it lifts away
+   Intro: the blue field, the mark, then it lifts away
    ========================================================= */
 .intro {
   display: none;
@@ -424,7 +424,7 @@ html[data-script="latin"] .intro__logo--deva {
   font-size: clamp(16px, 1.3vw, 21px);
   line-height: 1.4;
 }
-/* Scroll cue — waits a beat, then leaves on the first scroll */
+/* Scroll cue: waits a beat, then leaves on the first scroll */
 .scroll-cue {
   display: inline-flex;
   align-items: center;
@@ -486,7 +486,7 @@ html[data-script="latin"] .intro__logo--deva {
     opacity: 0;
   }
 }
-/* Touch screens scroll by swiping up — run the cue the other way */
+/* Touch screens scroll by swiping up; run the cue the other way */
 @media (hover: none) and (pointer: coarse) {
   .scroll-cue__dot {
     animation-name: scroll-cue-dot-up;
@@ -572,7 +572,7 @@ html[data-script="latin"] .intro__logo--deva {
 }
 
 /* =========================================================
-   Media — blue duotone
+   Media: blue duotone
    ========================================================= */
 .media {
   position: relative;
@@ -1180,7 +1180,7 @@ html[data-script="latin"] .intro__logo--deva {
   margin-bottom: 0.35em;
 }
 .prose li::before {
-  content: "—";
+  content: "•";
   position: absolute;
   left: 0;
 }
@@ -1715,7 +1715,7 @@ html[data-script="latin"] .intro__logo--deva {
    Practice page
    ========================================================= */
 .hero--practice .hero__title {
-  /* "Practice" is one unbreakable word — keep it inside the frame */
+  /* "Practice" is one unbreakable word; keep it inside the frame */
   font-size: clamp(70px, 17vw, 280px);
 }
 
@@ -1765,7 +1765,7 @@ html[data-script="latin"] .intro__logo--deva {
   border-radius: 50%;
 }
 
-/* Domains — the oversized staggered block */
+/* Domains: the oversized staggered block */
 .domains {
   overflow: hidden;
 }
@@ -2043,7 +2043,7 @@ textarea,
 }
 
 /* =========================================================
-   Hindi — Devanagari setting
+   Hindi: Devanagari setting
    Devanagari needs looser leading and no tracking. The display
    sizes come down a step because the words are longer than
    their English counterparts.
@@ -2261,13 +2261,14 @@ html[lang="hi"] .w {
     gap: 8px;
   }
 }
+/* On phones, keep Blog reachable and drop Photography instead. */
 @media (max-width: 430px) {
-  html[data-script="latin"] .nav__link:nth-last-child(2) {
+  html[data-script="latin"] .nav__link:nth-child(3) {
     display: none;
   }
 }
 @media (max-width: 360px) {
-  .nav__link:nth-last-child(2) {
+  .nav__link:nth-child(3) {
     display: none;
   }
   html[lang="hi"] .nav__link {

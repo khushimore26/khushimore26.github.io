@@ -17,7 +17,7 @@ The museum had eleven galleries, no consistent signage, and visitors who regular
 
 ## Approach
 
-I designed a single arrow gesture and let it do all the work — scaled up for walls, reduced for door plates, repeated as a pattern for the ticket and the map. A restrained navy and paper palette kept the signage quiet against the collection.
+I designed a single arrow gesture and let it do all the work: scaled up for walls, reduced for door plates, repeated as a pattern for the ticket and the map. A restrained navy and paper palette kept the signage quiet against the collection.
 
 Every sign answers one question and points to the next sign. Nothing explains two things at once.
 

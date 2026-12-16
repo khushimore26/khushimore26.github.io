@@ -10,13 +10,13 @@ const projects = (await getCollection('projectsHi'))
 
 <Base
   lang="hi"
-  title="परियोजनाएँ — खुशी मोरे"
-  description="खुशी मोरे की चुनी हुई परियोजनाएँ — पहचान, एडिटोरियल, टाइप और डिजिटल।"
+  title="परियोजनाएँ · खुशी मोरे"
+  description="खुशी मोरे की चुनी हुई परियोजनाएँ: पहचान, एडिटोरियल, टाइप और डिजिटल।"
 >
   <section class="section" style="padding-top: calc(var(--nav-h) + clamp(40px, 7vw, 110px));">
     <div class="content">
       <p class="mono" style="opacity:.5; margin-bottom: clamp(16px, 2vw, 28px);">
-        पोर्टफ़ोलियो — खंड 01
+        पोर्टफ़ोलियो · खंड 01
       </p>
       <h1 class="display" data-split>परियोजनाएँ</h1>
 
@@ -38,7 +38,7 @@ const projects = (await getCollection('projectsHi'))
             <Media
               src={project.data.cover}
               alt={project.id === 'be-print-ready'
-                ? 'Be Print Ready का रैपअराउंड कवर स्प्रेड — क्रॉप मार्क्स, कलर बार और टाइपोग्राफ़िक निबंध'
+                ? 'Be Print Ready का रैपअराउंड कवर स्प्रेड: क्रॉप मार्क्स, कलर बार और टाइपोग्राफ़िक निबंध'
                 : project.id === 'posters'
                   ? 'हरे और मैजेंटा रंग में टाइपोग्राफ़ी पोस्टर, जिस पर लिखा है “Only dead fish go with the flow.”'
                   : project.data.title}
@@ -52,7 +52,7 @@ const projects = (await getCollection('projectsHi'))
                 {project.data.title}
               </span>
               <span class="card__meta">
-                {project.data.discipline} — {project.data.year}
+                {project.data.discipline} · {project.data.year}
               </span>
             </div>
           </a>

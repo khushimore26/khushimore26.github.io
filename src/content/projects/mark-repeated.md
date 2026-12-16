@@ -17,7 +17,7 @@ The studio wanted a logo that could survive being used badly. Rather than design
 
 ## Approach
 
-The base mark is a quarter-circle. Nine arrangements cover every application the studio actually has — from a business card to a two-metre wall — and each arrangement is documented on a single sheet.
+The base mark is a quarter-circle. Nine arrangements cover every application the studio actually has, from a business card to a two-metre wall, and each arrangement is documented on a single sheet.
 
 The constraint makes the identity feel consistent even when the outputs look completely different.
 

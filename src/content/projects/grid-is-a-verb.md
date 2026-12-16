@@ -17,7 +17,7 @@ Most design writing describes the grid as a background. This reader argues the o
 
 ## Approach
 
-Each spread exposes a different grid behaviour — stretch, collapse, overflow, interruption. Body text stays in one consistent column while the apparatus around it breaks formation, so the reader feels the structure without being told about it.
+Each spread exposes a different grid behaviour: stretch, collapse, overflow, interruption. Body text stays in one consistent column while the apparatus around it breaks formation, so the reader feels the structure without being told about it.
 
 - 96 pages, two-colour offset
 - One typeface, five sizes

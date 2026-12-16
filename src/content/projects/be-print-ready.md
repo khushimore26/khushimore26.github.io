@@ -10,7 +10,7 @@ accent: "#97C674"
 summary: "A field manual for bringing designed work to press, built from print-lab practice, an industrial visit and production research."
 ---
 
-## 01 — Start with the press
+## 01 / Start with the press
 
 I wanted to make a book that did more than explain print production. It should behave like the process it describes: made, handled and printed as a physical object. I organised the 66-page manual into six chapters, following a job from print fundamentals through image and colour, prepress, paper, planning and an industrial visit.
 
@@ -21,7 +21,7 @@ The accompanying process document records how I researched and designed the book
   <figcaption>The brief, structure and physical specifications in one view.</figcaption>
 </figure>
 
-## 02 — Learn by watching and making
+## 02 / Learn by watching and making
 
 I learned the processes through hands-on testing and independent research. In the NID Print Labs, I worked with letterpress, screen-printing and binding. At Art-O-Print, I followed a sheet-fed offset run and watched operators check ink density, registration and colour. I recorded what I tested and observed through photographs and notes, then used my own research to deepen my understanding of how each process works.
 
@@ -32,7 +32,7 @@ I paired these observations and experiments with explanations in the book, conne
   <figcaption>What I read, made by hand and saw running on the floor.</figcaption>
 </figure>
 
-## 03 — Make the cover carry the argument
+## 03 / Make the cover carry the argument
 
 For the cover I returned to Beatrice Warde's “The Crystal Goblet,” an essay about typography that argues the page should let its message come through. I made that idea literal: the essay fills the cover, while the word PRINT is cut out of it. The word the reader looks for is the one thing not printed.
 
@@ -43,7 +43,7 @@ I kept the back quieter, and left crop marks, registration targets and colour ba
   <figcaption>The finished cover spread keeps crop marks and colour bars visible as part of the book's print language.</figcaption>
 </figure>
 
-## 04 — Photograph for reproduction
+## 04 / Photograph for reproduction
 
 Most of the book's photographs are my own. A manual about reproduction felt incomplete if its images were borrowed from somewhere else. I photographed the machines, the people working with them, the materials and the printed results, then planned each image for its crop and place on the page.
 
@@ -54,7 +54,7 @@ That decision was practical as well as visual. Focus, light and shadow are set a
   <figcaption>Documenting the machines, materials and people at work.</figcaption>
 </figure>
 
-## 05 — Test what happens to tone
+## 05 / Test what happens to tone
 
 I brought the photographs into Photoshop and experimented with duotone, tritone, halftone and posterised treatments. Comparing the results helped me understand how each process changes tone, which details it preserves, and where shadow areas can close up in print.
 
@@ -63,9 +63,9 @@ I brought the photographs into Photoshop and experimented with duotone, tritone,
   <figcaption>Comparing tonal treatments before committing the images to print.</figcaption>
 </figure>
 
-## 06 — Make offset screening tangible
+## 06 / Make offset screening tangible
 
-I made the offset halftone dot screens in Illustrator, then turned them into a hands-on OHP insert using four transparent sheets, one for each process colour. Each screen has its own angle: black at 45°, cyan at 15°, magenta at 75° and yellow at 90°. I arranged the overlays in print sequence—black first, then cyan, magenta and yellow—so the layers build into the rosette pattern used to reproduce continuous tones in offset printing.
+I made the offset halftone dot screens in Illustrator, then turned them into a hands-on OHP insert using four transparent sheets, one for each process colour. Each screen has its own angle: black at 45°, cyan at 15°, magenta at 75° and yellow at 90°. I arranged the overlays in print sequence (black first, then cyan, magenta and yellow) so the layers build into the rosette pattern used to reproduce continuous tones in offset printing.
 
 I set each specimen at 16 LPI, with a 4.5 pt pitch and 35% dots. I enlarged the dots 9.4× so they can be seen with the naked eye; at production scale, a 150 LPI screen's pitch is only 0.169 mm. The enlargement makes the underlying pattern tangible without passing the teaching model off as production-sized dots.
 
@@ -75,7 +75,7 @@ I set each specimen at 16 LPI, with a 4.5 pt pitch and 35% dots. I enlarged the 
   <figcaption>The four enlarged, angled screens can be overlaid by hand to reveal the rosette.</figcaption>
 </figure>
 
-## 07 — Make the object
+## 07 / Make the object
 
 I set the book at a 197 × 274 mm trim size on 170 gsm natural paper and chose saddle-stitch binding. The uncoated stock suited a reference book meant to be handled, but it absorbs ink and can close shadows sooner, so I planned the photographs and proofs with that surface in mind.
 

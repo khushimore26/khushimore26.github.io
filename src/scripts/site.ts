@@ -137,7 +137,7 @@ function mount(): Cleanup {
         ? 'एक साथ चलाने के लिए शुरुआती फ़्रेम लोड हो रहे हैं...'
         : 'Loading the first frames for synchronized playback...',
       loadingCount: (n: number, total: number) =>
-        hi ? `वीडियो लोड हो रहे हैं — ${n}/${total}...` : `Loading ${n}/${total}...`,
+        hi ? `वीडियो लोड हो रहे हैं: ${n}/${total}...` : `Loading ${n}/${total}...`,
       readyCount: (n: number, total: number) =>
         hi
           ? `${total} में से ${n} वीडियो तैयार हैं; बाक़ी के बफ़र होने का इंतज़ार है।`
@@ -451,7 +451,7 @@ function mount(): Cleanup {
     });
   }
 
-  /* Scroll cue — appears after a beat, then leaves on the first move */
+  /* Scroll cue: appears after a beat, then leaves on the first move */
   const cue = document.querySelector<HTMLElement>('[data-scroll-cue]');
   if (cue) {
     const cueTimer = window.setTimeout(
@@ -498,7 +498,7 @@ function mount(): Cleanup {
     });
   }
 
-  /* Mobile hand-off — the hero holds long enough to be read, then About takes over */
+  /* Mobile hand-off: the hero holds long enough to be read, then About takes over */
   const aboutSection = document.querySelector<HTMLElement>('#about');
   const phone = window.matchMedia('(max-width: 620px)');
   const handoffKey = 'practice-handoff';
@@ -564,7 +564,7 @@ function mount(): Cleanup {
     cleanups.push(stop);
   }
 
-  /* Intro — the mark holds on blue, then travels into the header as the page arrives */
+  /* Intro: the mark holds on blue, then travels into the header as the page arrives */
   const intro = document.querySelector<HTMLElement>('.intro');
   const introSkipped = document.documentElement.classList.contains('intro-skip');
   if (intro && !noMotion && !introSkipped) {

@@ -16,30 +16,30 @@ Introduce the M.Des Graphic Design 2026 cohort on Instagram. The system needed t
 
 <figure class="carousel-process__figure">
   <img src="/images/carousel-process/slide-40.png" alt="Project brief, 4:5 carousel requirements, visual-system criteria, and workflow diagram" loading="lazy" />
-  <figcaption>01 / Brief and workflow — a 4:5 social format, shared visual rules, and a feedback-led production process.</figcaption>
+  <figcaption>01 / Brief and workflow: a 4:5 social format, shared visual rules, and a feedback-led production process.</figcaption>
 </figure>
 
-## 01 — Make the content legible
+## 01 / Make the content legible
 
 Before styling, I structured the information around how someone would scan a profile:
 
-1. **Cohort identity** — establish the M.Des Graphic Design 2026 context.
-2. **Student identity** — lead with a name and a portrait or animated type treatment.
-3. **Useful details** — group education, location, interests, and habits into a consistent label-and-answer system.
-4. **Personality** — give the profile a quote or personal statement as its emotional close.
-5. **Sign-off** — return to the institute identity so each individual post still belongs to the same series.
+1. **Cohort identity:** establish the M.Des Graphic Design 2026 context.
+2. **Student identity:** lead with a name and a portrait or animated type treatment.
+3. **Useful details:** group education, location, interests, and habits into a consistent label-and-answer system.
+4. **Personality:** give the profile a quote or personal statement as its emotional close.
+5. **Sign-off:** return to the institute identity so each individual post still belongs to the same series.
 
 This keeps the name and personality first, while supporting details stay easy to find without competing with the main message.
 
-## 02 — Design the hierarchy for the phone
+## 02 / Design the hierarchy for the phone
 
 Every carousel uses a 4:5 portrait canvas. The name is the first visual anchor; supporting information is smaller, aligned, and grouped; a portrait or animated letterform adds a human entry point. The closing frame carries the institute mark. Repeating those roles makes the sequence familiar, while changing scale, placement, and accent colour lets each profile feel individual.
 
-## 03 — Explore before committing
+## 03 / Explore before committing
 
 <figure class="carousel-process__figure">
   <img src="/images/carousel-process/slide-41.png" alt="Hand-drawn carousel and student-profile layout sketches" loading="lazy" />
-  <figcaption>02 / Analog studies — testing portrait-to-type balance, split layouts, grid behaviour, and information placement before building the system digitally.</figcaption>
+  <figcaption>02 / Analog studies: testing portrait-to-type balance, split layouts, grid behaviour, and information placement before building the system digitally.</figcaption>
 </figure>
 
 The sketches test different ways to balance a portrait, oversized name, and compact information. The key decision was not to force every profile into an identical composition: keep the content roles fixed, then let the layout respond to the person.
@@ -51,10 +51,10 @@ The sketches test different ways to balance a portrait, oversized name, and comp
 
 <figure class="carousel-process__figure">
   <img src="/images/carousel-process/slide-42.png" alt="Digital typographic explorations for the student carousel system" loading="lazy" />
-  <figcaption>03 / Digital explorations — comparing name treatments, colour accents, type scale, and profile-card arrangements across the cohort.</figcaption>
+  <figcaption>03 / Digital explorations: comparing name treatments, colour accents, type scale, and profile-card arrangements across the cohort.</figcaption>
 </figure>
 
-## 04 — Build a repeatable visual system
+## 04 / Build a repeatable visual system
 
 The final direction uses a near-black field and bright, student-specific accent colours. The dark ground keeps the series coherent; the changing accents and expressive name layouts make the profiles easy to distinguish in a feed. Brackets, fine rules, and aligned label-and-answer pairs give the information a stable grid.
 
@@ -71,24 +71,24 @@ The contrast between expressive display type and disciplined information type ma
 
 The digital studies test acid green, hot magenta, electric blue and cyan, and signal yellow against a near-black field. The dark ground is the shared constant; a distinct accent gives each student a quick visual signature. That contrast keeps expressive names legible at phone size and makes the cohort easy to scan without making every profile look identical.
 
-## 05 — Sequence the carousel
+## 05 / Sequence the carousel
 
 The shared flat-plan sequence is:
 
-1. **Cohort cover** — introduce M.Des Graphic Design 2026.
-2. **Portrait reveal** — give the viewer a human point of entry.
-3. **Name frame** — make the student's identity unmistakable.
-4. **Profile details** — education, location, interests, and type persona.
-5. **Personal close** — a habit, strength, or quote that adds character.
-6. **Institute sign-off** — close the post and reconnect it to the cohort.
+1. **Cohort cover:** introduce M.Des Graphic Design 2026.
+2. **Portrait reveal:** give the viewer a human point of entry.
+3. **Name frame:** make the student's identity unmistakable.
+4. **Profile details:** education, location, interests, and type persona.
+5. **Personal close:** a habit, strength, or quote that adds character.
+6. **Institute sign-off:** close the post and reconnect it to the cohort.
 
 The same information order guides all four student treatments; typography, colour, and composition change within that structure.
 
-## 06 — Test it in context
+## 06 / Test it in context
 
 <figure class="carousel-process__figure">
   <img src="/images/carousel-process/slide-43.png" alt="Six Instagram phone mockups showing the Ashin student carousel from cover through profile details to institute sign-off" loading="lazy" />
-  <figcaption>04 / Ashin in context — the complete post sequence shown inside the Instagram mobile interface.</figcaption>
+  <figcaption>04 / Ashin in context: the complete post sequence shown inside the Instagram mobile interface.</figcaption>
 </figure>
 
 The mockup checks the full swipe experience, not just isolated artwork: text scale, contrast, pacing, and the transition between frames all need to work on a phone.
@@ -108,7 +108,7 @@ These motion previews show four student variations. Choose Play all to start the
       <button class="carousel-process__button" type="button" data-carousel-play-all aria-controls="carousel-video-grid" aria-pressed="false">Play all</button>
       <button class="carousel-process__button carousel-process__button--quiet" type="button" data-carousel-sound aria-pressed="false" disabled>Sound off</button>
     </div>
-    <p class="carousel-process__status" data-carousel-status aria-live="polite">Ready — play all to start the four previews together. Sound is off by default.</p>
+    <p class="carousel-process__status" data-carousel-status aria-live="polite">Ready: play all to start the four previews together. Sound is off by default.</p>
   </div>
   <div class="carousel-process__video-grid" id="carousel-video-grid">
   <figure class="carousel-process__student">
