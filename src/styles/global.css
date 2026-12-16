@@ -2,6 +2,8 @@
    Tokens, taken from the reference
    ========================================================= */
 :root {
+  /* Light-only site: stop mobile browsers auto-darkening the page and its masks. */
+  color-scheme: only light;
   --ink: #1b1c1e;
   --paper: #f3f3ef;
   --blue: #68aef5;
@@ -231,13 +233,13 @@ html[data-script="latin"] .lang:hover .lang__opt--latin {
 }
 .mark--deva {
   width: calc(var(--mark-h, 24px) * 2.3266);
-  -webkit-mask-image: url("/logo-deva.svg");
-  mask-image: url("/logo-deva.svg");
+  -webkit-mask-image: url("/logo-deva-mask.png");
+  mask-image: url("/logo-deva-mask.png");
 }
 .mark--latin {
   width: calc(var(--mark-h, 24px) * 1.2367);
-  -webkit-mask-image: url("/logo-latin.svg");
-  mask-image: url("/logo-latin.svg");
+  -webkit-mask-image: url("/logo-latin-mask.png");
+  mask-image: url("/logo-latin-mask.png");
 }
 html[data-script="deva"] .mark--latin,
 html[data-script="latin"] .mark--deva {
@@ -296,16 +298,16 @@ html.intro-run .brand {
 .intro__logo--deva {
   height: var(--intro-h);
   width: calc(var(--intro-h) * 2.3266);
-  -webkit-mask-image: url("/logo-deva.svg");
-  mask-image: url("/logo-deva.svg");
+  -webkit-mask-image: url("/logo-deva-mask.png");
+  mask-image: url("/logo-deva-mask.png");
 }
 /* The Latin mark is narrower and denser, so it needs more height to
    carry the same optical weight as the Devanagari one. */
 .intro__logo--latin {
   height: calc(var(--intro-h) * 1.4);
   width: calc(var(--intro-h) * 1.4 * 1.2367);
-  -webkit-mask-image: url("/logo-latin.svg");
-  mask-image: url("/logo-latin.svg");
+  -webkit-mask-image: url("/logo-latin-mask.png");
+  mask-image: url("/logo-latin-mask.png");
 }
 html[data-script="deva"] .intro__logo--latin,
 html[data-script="latin"] .intro__logo--deva {
