@@ -1,0 +1,78 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { findTranslation, getBlogPosts } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getBlogPosts('hi');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const dateFormat = new Intl.DateTimeFormat('hi-IN', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  numberingSystem: 'latn',
+  timeZone: 'UTC',
+});
+
+const enPosts = await getBlogPosts('en');
+const translation = findTranslation(post, enPosts);
+const langHref = translation ? `/blog/${translation.id}/` : '/blog/';
+---
+
+<Base
+  lang="hi"
+  title={`${post.data.title} — खुशी मोरे`}
+  description={post.data.description}
+  langHref={langHref}
+  langAlternate={Boolean(translation)}
+>
+  <article class="journal-entry blog-post">
+    <header class="journal-entry__head">
+      <div class="content">
+        <p class="mono">
+          जर्नल <span aria-hidden="true">·</span>
+          {dateFormat.format(post.data.date)}
+          {post.data.tags.length > 0 && (
+            <>
+              {' '}<span aria-hidden="true">·</span> {post.data.tags.join(', ')}
+            </>
+          )}
+        </p>
+        <h1 class="display--sm" data-split style="margin-bottom: 20px;">
+          {post.data.title}
+        </h1>
+        {post.data.description && (
+          <p class="body-lg">{post.data.description}</p>
+        )}
+      </div>
+    </header>
+
+    {post.data.cover && (
+      <figure class="journal-entry__lead">
+        <img
+          src={post.data.cover}
+          alt=""
+          loading="eager"
+          decoding="async"
+        />
+      </figure>
+    )}
+
+    <div class="content journal-entry__body prose">
+      <Content />
+    </div>
+  </article>
+
+  <footer class="footer">
+    <span>© {new Date().getFullYear()} खुशी मोरे</span>
+    <span><a href="/hi/blog/">सभी नोट्स</a></span>
+  </footer>
+</Base>

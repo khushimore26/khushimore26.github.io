@@ -14,6 +14,16 @@ const projectSchema = z.object({
   accent: z.string().default('#B4341E'),
 });
 
+const blogSchema = z.object({
+  title: z.string(),
+  description: z.string().default(''),
+  date: z.coerce.date(),
+  cover: z.string().optional(),
+  tags: z.array(z.string()).default([]),
+  translationKey: z.string().optional(),
+  draft: z.boolean().default(false),
+});
+
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
   schema: projectSchema,
@@ -24,4 +34,14 @@ const projectsHi = defineCollection({
   schema: projectSchema,
 });
 
-export const collections = { projects, projectsHi };
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
+  schema: blogSchema,
+});
+
+const blogHi = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog-hi' }),
+  schema: blogSchema,
+});
+
+export const collections = { projects, projectsHi, blog, blogHi };

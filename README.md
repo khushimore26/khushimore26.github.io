@@ -59,19 +59,25 @@ src/
   pages/projects/[...slug].astro  <- English project detail
   pages/hi/projects/...           <- Hindi project grid and detail
   pages/photography/index.astro   <- English photography page
-  pages/blog/index.astro          <- English blog page
+  pages/blog/index.astro          <- English blog list
+  pages/blog/[...slug].astro      <- English blog post
   pages/manifesto.astro           <- English manifesto (live, unlinked)
   pages/hi/*                      <- the Hindi counterparts of the above
   components/Nav.astro            <- fixed nav (inverts against the background)
   components/Media.astro          <- blue duotone image frame
+  components/BlogList.astro       <- blog post list used by both languages
+  lib/blog.ts                     <- blog queries, draft filter and translation matching
   content/projects/*.md           <- one English file per project
   content/projects-hi/*.md        <- one Hindi file per project, same ids/orders
+  content/blog/*.md               <- English blog posts
+  content/blog-hi/*.md            <- Hindi blog posts
   styles/global.css               <- colours, type, layout
   scripts/site.ts                 <- smooth scroll + word reveals + parallax
   scripts/reader-copy.ts          <- book/reader UI strings for both languages
 public/
   images/khushi.jpg               <- portrait, cropped from the CV
   images/01-06.svg                <- story placeholders
+  images/blog/                    <- blog uploads
   covers/*.svg                    <- project placeholders
   khushi-more-cv.pdf              <- CV source (not linked)
   logo-deva.svg                   <- Devanagari monogram
@@ -115,6 +121,54 @@ fields keep the native cursor so clicking stays exact.
 
 ---
 
+## Write a blog post (phone or laptop)
+
+Posts are plain Markdown files in `src/content/blog` (English, shown at `/blog/`)
+and `src/content/blog-hi` (Hindi, shown at `/hi/blog/`). The easiest way to add
+one from a phone or laptop is Pages CMS, a free browser editor that commits
+straight to this repository:
+
+1. Go to [app.pagescms.org](https://app.pagescms.org) and sign in with GitHub.
+2. Open the `khushimore26/khushimore26.github.io` repository (the first time,
+   install the GitHub App when prompted).
+3. Choose **Blog (English)** or **Blog (Hindi)** and select **New entry**.
+4. Fill in the title, date, optional description and cover, then write the post.
+5. Save. Pages CMS commits to `main`; the GitHub Action rebuilds and publishes
+   the site in about a minute.
+
+The filename is made from the title, so “My first note” becomes
+`src/content/blog/my-first-note.md` and the URL `/blog/my-first-note/`. Keep
+**Draft** on while writing; drafts are excluded from the live build. Cover
+images and images inserted into the post are uploaded to `public/images/blog/`
+and stored as `/images/blog/...`. `.pages.yml` holds the editor setup.
+
+English and Hindi posts are separate entries. If both languages have a version
+of the same post, give both the same optional **Translation key** (for example
+`first-note`); the `अ / A` switch and the `hreflang` links then point at the
+other version. Without a matching key, the switch goes to that language's blog
+list instead.
+
+You can also add a post by creating a Markdown file in either folder:
+
+```md
+---
+title: "My first note"
+description: "A short line shown in the list."
+date: 2026-12-16
+cover: /images/blog/example.jpg
+tags: [journal]
+translationKey: first-note
+draft: false
+---
+
+Write the post here in Markdown.
+```
+
+To publish without Pages CMS, edit the file on GitHub from a browser or the
+GitHub mobile app and commit to `main`; the same deploy runs automatically.
+
+---
+
 ## Brand: monogram, intro, language
 
 - **`public/logo-deva.svg` / `logo-latin.svg`** — your two monograms, cropped from
@@ -124,17 +178,20 @@ fields keep the native cursor so clicking stays exact.
   animation, so it still clears itself if JavaScript fails. Plays once per tab;
   `sessionStorage.intro-seen` controls that.
 - **`अ / A`** — top right of the nav, and the only language control. It links the
-  same page in the other language: `अ` bright on a Hindi page, `A` bright on an
-  English page. The monogram follows the page, so there is no separate script
-  switch to keep in sync.
+  same page in the other language (or that language's blog list for an unpaired
+  post): `अ` bright on a Hindi page, `A` bright on an English page. The monogram
+  follows the page, so there is no separate script switch to keep in sync.
 
 ### Two languages, one site
 
-English is the default at `/`; Hindi lives under `/hi/`. Every route exists in
-both languages with the same slug — `/projects/field-notes/` and
+English is the default at `/`; Hindi lives under `/hi/`. Pages and projects
+exist in both languages with the same slug — `/projects/field-notes/` and
 `/hi/projects/field-notes/` — so each language has real URLs, its own `lang`
-attribute and a matching `hreflang` pair in the head. The old `/en/` routes
-redirect to the English pages at the root.
+attribute and a matching `hreflang` pair in the head. Blog posts are written
+per language; a pair is linked by sharing a **Translation key**, and an
+unpaired post has no `hreflang` alternate and its language switch opens the
+other language's blog list. The old `/en/` routes redirect to the English
+pages at the root.
 
 Practice copy is in the two `index.astro` files. Project copy is one file per
 language (`content/projects` and `content/projects-hi`) with mirrored ids and

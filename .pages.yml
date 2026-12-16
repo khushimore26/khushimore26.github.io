@@ -1,0 +1,94 @@
+media:
+  input: public/images/blog
+  output: /images/blog
+
+content:
+  - name: blog
+    label: Blog (English)
+    type: collection
+    path: src/content/blog
+    filename: '{primary}.md'
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [title, date]
+      search: [title, description, tags]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Short description
+        type: text
+        description: Shown under the title on the blog list and used as the page description.
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: cover
+        label: Cover image
+        type: image
+        description: Optional. Wide landscape images work best.
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: translationKey
+        label: Translation key
+        type: string
+        description: Optional. Use the same key on an English and Hindi post to link them.
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+        description: Drafts stay hidden on the live site.
+      - name: body
+        label: Post
+        type: rich-text
+
+  - name: blog-hi
+    label: Blog (Hindi)
+    type: collection
+    path: src/content/blog-hi
+    filename: '{primary}.md'
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [title, date]
+      search: [title, description, tags]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Short description
+        type: text
+        description: Shown under the title on the blog list and used as the page description.
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: cover
+        label: Cover image
+        type: image
+        description: Optional. Wide landscape images work best.
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: translationKey
+        label: Translation key
+        type: string
+        description: Optional. Use the same key on an English and Hindi post to link them.
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+        description: Drafts stay hidden on the live site.
+      - name: body
+        label: Post
+        type: rich-text

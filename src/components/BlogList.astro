@@ -1,0 +1,138 @@
+---
+import type { BlogPost } from '../lib/blog';
+
+interface Props {
+  lang?: 'en' | 'hi';
+  posts: BlogPost[];
+}
+
+const { lang = 'en', posts } = Astro.props;
+const hi = lang === 'hi';
+const base = hi ? '/hi/blog' : '/blog';
+const dateFormat = new Intl.DateTimeFormat(hi ? 'hi-IN' : 'en-IN', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  numberingSystem: 'latn',
+  timeZone: 'UTC',
+});
+---
+
+{posts.length === 0 ? (
+  <p class="body-lg blog-index__empty">
+    {hi ? 'नए नोट्स जल्द आ रहे हैं।' : 'New notes are on their way.'}
+  </p>
+) : (
+  <ul class="blog-index">
+    {posts.map((post) => (
+      <li>
+        <a
+          class:list={[
+            'blog-index__item',
+            !post.data.cover && 'blog-index__item--no-cover',
+          ]}
+          href={`${base}/${post.id}/`}
+        >
+          {post.data.cover && (
+            <img
+              class="blog-index__cover"
+              src={post.data.cover}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+          <span class="blog-index__text">
+            <span class="mono blog-index__date">
+              {dateFormat.format(post.data.date)}
+            </span>
+            <span class="blog-index__title">{post.data.title}</span>
+            {post.data.description && (
+              <span class="blog-index__desc">{post.data.description}</span>
+            )}
+          </span>
+          <span class="blog-index__arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .blog-index__empty {
+    margin-top: clamp(24px, 4vw, 56px);
+    margin-bottom: clamp(64px, 10vw, 150px);
+    max-width: 36ch;
+  }
+  .blog-index {
+    display: grid;
+    margin-top: clamp(24px, 4vw, 56px);
+    margin-bottom: clamp(64px, 10vw, 150px);
+  }
+  .blog-index li {
+    border-top: 1px solid rgb(27 28 30 / 0.22);
+  }
+  .blog-index li:last-child {
+    border-bottom: 1px solid rgb(27 28 30 / 0.22);
+  }
+  .blog-index__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(16px, 3vw, 48px);
+    padding-block: clamp(20px, 2.6vw, 38px);
+  }
+  .blog-index__item--no-cover {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .blog-index__cover {
+    width: clamp(120px, 18vw, 260px);
+    aspect-ratio: 1.42 / 1;
+    object-fit: cover;
+  }
+  .blog-index__text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .blog-index__date {
+    opacity: 0.55;
+  }
+  .blog-index__title {
+    font-size: clamp(22px, 3vw, 48px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+  }
+  .blog-index__desc {
+    color: var(--grey);
+    font-size: clamp(15px, 1.15vw, 19px);
+    line-height: 1.45;
+    max-width: 62ch;
+  }
+  .blog-index__arrow {
+    font-size: clamp(22px, 2.6vw, 40px);
+    transition: transform 0.4s var(--ease);
+  }
+  .blog-index__item:hover .blog-index__arrow {
+    transform: translateX(8px);
+  }
+  :global(html[lang="hi"]) .blog-index__title {
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+  :global(html[lang="hi"]) .blog-index__desc {
+    line-height: 1.65;
+  }
+  @media (max-width: 620px) {
+    .blog-index__item {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .blog-index__cover {
+      grid-column: 1 / -1;
+      width: 100%;
+      aspect-ratio: 1.7 / 1;
+    }
+  }
+</style>

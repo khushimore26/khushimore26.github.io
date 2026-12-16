@@ -1,5 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
+import BlogList from '../../components/BlogList.astro';
+import { getBlogPosts } from '../../lib/blog';
+
+const posts = await getBlogPosts('en');
 ---
 
 <Base
@@ -17,6 +21,12 @@ import Base from '../../layouts/Base.astro';
       <p class="body-xl journal-intro__summary" data-split>
         A journal of things I notice, make, and keep thinking about.
       </p>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="content">
+      <BlogList lang="en" posts={posts} />
     </div>
   </section>
 

@@ -1,9 +1,10 @@
 ---
 interface Props {
   lang?: 'en' | 'hi';
+  otherHref?: string;
 }
 
-const { lang = 'en' } = Astro.props;
+const { lang = 'en', otherHref: otherHrefOverride } = Astro.props;
 const isHi = lang === 'hi';
 
 const raw = Astro.url.pathname.replace(/\/+$/, '');
@@ -37,13 +38,14 @@ const isActive = (href: string) => {
 };
 
 /** The monogram is the language control: same page, other language. */
-const otherHref = isHi
+const defaultOtherHref = isHi
   ? bare === '/'
     ? '/'
     : `${bare}/`
   : bare === '/'
     ? '/hi/'
     : `/hi${bare}/`;
+const otherHref = otherHrefOverride ?? defaultOtherHref;
 ---
 
 <header class="nav">

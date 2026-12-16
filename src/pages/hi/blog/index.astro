@@ -1,5 +1,9 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import BlogList from '../../../components/BlogList.astro';
+import { getBlogPosts } from '../../../lib/blog';
+
+const posts = await getBlogPosts('hi');
 ---
 
 <Base
@@ -18,6 +22,12 @@ import Base from '../../../layouts/Base.astro';
         उन चीज़ों का जर्नल जिन्हें मैं देखती हूँ, बनाती हूँ, और जिनके बारे में
         सोचती रहती हूँ।
       </p>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="content">
+      <BlogList lang="hi" posts={posts} />
     </div>
   </section>
 

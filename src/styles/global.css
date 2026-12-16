@@ -1114,6 +1114,50 @@ html[data-script="latin"] .intro__logo--deva {
   margin-top: 1.6em;
   margin-bottom: 0.5em;
 }
+.prose h3 {
+  font-size: clamp(21px, 2vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-top: 1.4em;
+  margin-bottom: 0.4em;
+}
+.prose ul,
+.prose ol {
+  margin-block: 1em;
+}
+.prose ol {
+  list-style: decimal;
+  padding-left: 1.3em;
+}
+.prose ol li {
+  padding-left: 0.2em;
+}
+.prose ol li::before {
+  content: none;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid rgb(27 28 30 / 0.2);
+  margin-block: 2em;
+}
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: rgb(27 28 30 / 0.07);
+  padding: 0.12em 0.35em;
+  border-radius: 3px;
+}
+.prose pre {
+  overflow-x: auto;
+  padding: 1em;
+  background: var(--ink);
+  color: var(--paper);
+}
+.prose pre code {
+  background: transparent;
+  padding: 0;
+}
 .prose blockquote {
   font-size: clamp(24px, 3vw, 48px);
   line-height: 1.05;
@@ -1121,6 +1165,12 @@ html[data-script="latin"] .intro__logo--deva {
   margin-block: 1em;
   padding-left: 0.8em;
   border-left: 3px solid var(--ink);
+}
+.prose blockquote p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
 }
 .prose li {
   font-size: clamp(17px, 1.4vw, 22px);
@@ -1333,6 +1383,9 @@ html[data-script="latin"] .intro__logo--deva {
   padding-block: clamp(36px, 6vw, 90px);
   border-top: 1px solid rgb(27 28 30 / 0.22);
 }
+.blog-post .journal-entry__head {
+  padding-top: calc(var(--nav-h) + clamp(30px, 5vw, 70px));
+}
 .journal-entry__head .mono {
   margin-bottom: clamp(18px, 3vw, 38px);
 }
@@ -1361,12 +1414,22 @@ html[data-script="latin"] .intro__logo--deva {
   width: min(62%, 850px);
   margin: clamp(40px, 7vw, 100px) auto;
 }
+.journal-entry__body.prose {
+  width: min(62%, 850px);
+  margin: clamp(40px, 7vw, 100px) auto;
+}
 .journal-entry__body > * + * {
   margin-top: 1.1em;
 }
-.journal-entry__body p:not(.body-xl) {
+.journal-entry__body img {
+  width: 100%;
+  height: auto;
+}
+.journal-entry__body > p:not(.body-xl) {
   font-size: clamp(17px, 1.3vw, 21px);
   line-height: 1.55;
+  letter-spacing: inherit;
+  margin-bottom: 0;
 }
 .journal-entry__body blockquote {
   padding-left: 0.8em;
@@ -1399,6 +1462,9 @@ html[data-script="latin"] .intro__logo--deva {
     margin-left: 0;
   }
   .journal-entry__body {
+    width: calc(100% - 2 * var(--pad));
+  }
+  .journal-entry__body.prose {
     width: calc(100% - 2 * var(--pad));
   }
 }
@@ -2055,6 +2121,9 @@ html[lang="hi"] .prose blockquote {
   line-height: 1.4;
   letter-spacing: 0;
 }
+html[lang="hi"] .prose blockquote p {
+  line-height: inherit;
+}
 html[lang="hi"] .card__title {
   line-height: 1.4;
 }
@@ -2062,7 +2131,7 @@ html[lang="hi"] .card__meta {
   line-height: 1.5;
   letter-spacing: 0;
 }
-html[lang="hi"] .journal-entry__body p:not(.body-xl) {
+html[lang="hi"] .journal-entry__body > p:not(.body-xl) {
   line-height: 1.7;
 }
 html[lang="hi"] .journal-entry__body blockquote {
