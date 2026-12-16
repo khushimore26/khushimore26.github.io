@@ -3,46 +3,47 @@ interface Props {
   lang?: 'en' | 'hi';
 }
 
-const { lang = 'hi' } = Astro.props;
+const { lang = 'en' } = Astro.props;
 const isHi = lang === 'hi';
 
 const raw = Astro.url.pathname.replace(/\/+$/, '');
 const path = raw === '' ? '/' : raw;
-const bare = path === '/en' ? '/' : path.startsWith('/en/') ? path.slice(3) : path;
+const bare = path === '/hi' ? '/' : path.startsWith('/hi/') ? path.slice(3) : path;
 
-const home = isHi ? '/' : '/en/';
+const home = isHi ? '/hi/' : '/';
 
 const links = isHi
   ? [
-      { href: '/', label: 'प्रैक्टिस' },
-      { href: '/projects/', label: 'परियोजनाएँ' },
-      { href: '/photography/', label: 'फ़ोटोग्राफ़ी' },
-      { href: '/blog/', label: 'ब्लॉग' },
-      { href: '/#contact', label: 'संपर्क' },
+      { href: '/hi/', label: 'प्रैक्टिस' },
+      { href: '/hi/projects/', label: 'परियोजनाएँ' },
+      { href: '/hi/photography/', label: 'फ़ोटोग्राफ़ी' },
+      { href: '/hi/blog/', label: 'ब्लॉग' },
+      { href: '/hi/#contact', label: 'संपर्क' },
     ]
   : [
-      { href: '/en/', label: 'Practice' },
-      { href: '/en/projects/', label: 'Projects' },
-      { href: '/en/photography/', label: 'Photography' },
-      { href: '/en/blog/', label: 'Blog' },
-      { href: '/en/#contact', label: 'Contact' },
+      { href: '/', label: 'Practice' },
+      { href: '/projects/', label: 'Projects' },
+      { href: '/photography/', label: 'Photography' },
+      { href: '/blog/', label: 'Blog' },
+      { href: '/#contact', label: 'Contact' },
     ];
 
 const isActive = (href: string) => {
   if (href.includes('#')) return false;
   const target = href.replace(/\/+$/, '') || '/';
-  if (target === '/' || target === '/en') return path === target;
+  if (target === '/') return path === '/';
+  if (target === '/hi') return path === '/hi';
   return path === target || path.startsWith(target + '/');
 };
 
 /** The monogram is the language control: same page, other language. */
 const otherHref = isHi
   ? bare === '/'
-    ? '/en/'
-    : `/en${bare}/`
-  : bare === '/'
     ? '/'
-    : `${bare}/`;
+    : `${bare}/`
+  : bare === '/'
+    ? '/hi/'
+    : `/hi${bare}/`;
 ---
 
 <header class="nav">

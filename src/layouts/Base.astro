@@ -10,9 +10,9 @@ interface Props {
 }
 
 const {
-  title = 'खुशी मोरे — ग्राफ़िक डिज़ाइनर',
-  description = 'खुशी मोरे का पोर्टफ़ोलियो और कहानी — टाइप, इमेज और मोशन पर काम करती ग्राफ़िक डिज़ाइनर।',
-  lang = 'hi',
+  title = 'Khushi More — Graphic Designer',
+  description = 'Portfolio and story of Khushi More, a graphic designer working across type, image and motion.',
+  lang = 'en',
 } = Astro.props;
 
 const isHi = lang === 'hi';
@@ -21,9 +21,9 @@ const rawPath = Astro.url.pathname.replace(/\/+$/, '');
 const path = rawPath === '' ? '/' : rawPath;
 
 /** The same page in the other language, so hreflang and the mark can point at it. */
-const bare = path === '/en' ? '/' : path.startsWith('/en/') ? path.slice(3) : path;
-const hindiHref = bare === '/' ? '/' : `${bare}/`;
-const englishHref = bare === '/' ? '/en/' : `/en${bare}/`;
+const bare = path === '/hi' ? '/' : path.startsWith('/hi/') ? path.slice(3) : path;
+const englishHref = bare === '/' ? '/' : `${bare}/`;
+const hindiHref = bare === '/' ? '/hi/' : `/hi${bare}/`;
 const selfHref = isHi ? hindiHref : englishHref;
 
 const fonts = isHi
@@ -47,7 +47,7 @@ const fonts = isHi
 
     <link rel="alternate" hreflang="hi" href={new URL(hindiHref, site).href} />
     <link rel="alternate" hreflang="en" href={new URL(englishHref, site).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL(hindiHref, site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(englishHref, site).href} />
     <link rel="canonical" href={new URL(selfHref, site).href} />
 
     <meta property="og:title" content={title} />

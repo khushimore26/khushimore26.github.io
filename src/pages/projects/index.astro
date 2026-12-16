@@ -3,22 +3,22 @@ import Base from '../../layouts/Base.astro';
 import Media from '../../components/Media.astro';
 import { getCollection } from 'astro:content';
 
-const projects = (await getCollection('projectsHi'))
+const projects = (await getCollection('projects'))
   .filter((project) => project.data.showInPortfolio)
   .sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Base
-  lang="hi"
-  title="परियोजनाएँ — खुशी मोरे"
-  description="खुशी मोरे की चुनी हुई परियोजनाएँ — पहचान, एडिटोरियल, टाइप और डिजिटल।"
+  lang="en"
+  title="Projects — Khushi More"
+  description="Selected projects by Khushi More across identity, editorial, type and digital."
 >
   <section class="section" style="padding-top: calc(var(--nav-h) + clamp(40px, 7vw, 110px));">
     <div class="content">
       <p class="mono" style="opacity:.5; margin-bottom: clamp(16px, 2vw, 28px);">
-        पोर्टफ़ोलियो — खंड 01
+        Portfolio — Vol. 01
       </p>
-      <h1 class="display" data-split>परियोजनाएँ</h1>
+      <h1 class="display" data-split>Projects</h1>
 
       <div
         class="projects"
@@ -38,9 +38,9 @@ const projects = (await getCollection('projectsHi'))
             <Media
               src={project.data.cover}
               alt={project.id === 'be-print-ready'
-                ? 'क्रॉप मार्क्स, कलर बार और टाइपोग्राफ़िक निबंध वाला Be Print Ready रैपअराउंड कवर स्प्रेड'
+                ? 'Be Print Ready wraparound cover spread with crop marks, colour bars and typographic essay'
                 : project.id === 'posters'
-                  ? 'हरे और मैजेंटा रंग में टाइपोग्राफ़ी पोस्टर, जिस पर लिखा है “Only dead fish go with the flow.”'
+                  ? 'Green and magenta typography poster reading “Only dead fish go with the flow.”'
                   : project.data.title}
               size="half"
             />
@@ -62,7 +62,7 @@ const projects = (await getCollection('projectsHi'))
   </section>
 
   <footer class="footer">
-    <span>© {new Date().getFullYear()} खुशी मोरे</span>
-    <span><a href="/">प्रैक्टिस पर लौटें</a></span>
+    <span>© {new Date().getFullYear()} Khushi More</span>
+    <span><a href="/">Back to practice</a></span>
   </footer>
 </Base>

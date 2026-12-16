@@ -3,139 +3,138 @@ import Base from '../layouts/Base.astro';
 import Media from '../components/Media.astro';
 
 /**
- * The practice page. Hindi is the default at the root; the English
- * edition lives at /en/ and uses the same structure and anchors, so the
- * shared scripts (scroll cue, reveals, mobile hand-off) work unchanged.
+ * CV data and contact details are sourced from the current CV.
+ * Portrait: /images/khushi.jpg (cropped from the CV).
  */
 
 const notes = [
   {
-    title: 'कूड़ेदान वहीं, जहाँ कचरा गिरता है।',
-    text: 'वहाँ नहीं जहाँ योजना कहती है। वहाँ जहाँ लोग पहले से चीज़ें गिराते हैं।',
+    title: 'The bin is where the litter is.',
+    text: 'Not where the plan says. Where people already drop things.',
   },
   {
-    title: 'फ़र्श साइन से बहस करता है।',
-    text: 'लोग घिसे हुए रास्ते पर चलते हैं। जगह ही आम तौर पर जीत जाती है।',
+    title: 'The floor argues with the sign.',
+    text: 'People follow the worn path. The space usually wins.',
   },
   {
-    title: 'फ़ॉर्म ग़लत नहीं भरा जा रहा।',
-    text: 'जब हर कोई एक ही ख़ाना छोड़ देता है, तो सवाल उस पल के लिए सही नहीं है।',
+    title: 'The form is not being filled in wrong.',
+    text: 'When everyone skips the same field, the question does not fit the moment.',
   },
 ];
 
 const process = [
   {
-    title: 'पढ़ना',
-    text: 'ब्रीफ़ समस्या का एक संस्करण है। मैं जाकर असली समस्या देखती हूँ: इसे कौन इस्तेमाल करता है, कब, और उसके बदले क्या करता है।',
+    title: 'Read',
+    text: 'The brief is one version of the problem. I go and look at the real one: who uses this, when, and what they do instead.',
   },
   {
-    title: 'नाम देना',
-    text: 'एक वाक्य जिस पर हम बहस कर सकें। अगर मैं उसे लिख नहीं सकती, तो मैं काम समझी ही नहीं।',
+    title: 'Name',
+    text: 'One sentence we can argue against. If I cannot write it, I do not understand the job.',
   },
   {
-    title: 'बनाना',
-    text: 'पहले चौड़ा, फिर संकीर्ण। पहला विचार शायद ही जवाब होता है। पाँचवाँ ज़्यादा करीब होता है।',
+    title: 'Make',
+    text: 'Wide first, then narrow. The first idea is rarely the answer. The fifth is closer.',
   },
   {
-    title: 'साबित करना',
-    text: 'इसे उन लोगों के सामने रखना जो कमरे में मौजूद नहीं थे। झिझक सबसे ईमानदार प्रतिक्रिया होती है।',
+    title: 'Prove',
+    text: 'Put it in front of people who were not in the room. Hesitation is the most honest feedback there is.',
   },
   {
-    title: 'छोड़ देना',
-    text: 'फ़ाइलें, स्पेक्स, एक ऐसा सिस्टम जिसे आपकी टीम आगे भी इस्तेमाल कर सके। फिर मैं रास्ते से हट जाती हूँ।',
+    title: 'Leave',
+    text: 'Files, specs, a system your team can keep using. Then I get out of the way.',
   },
 ];
 
 const domains = [
-  'एडिटोरियल और टाइप',
-  'पहचान और सिस्टम',
-  'प्रिंट और प्रोडक्शन',
-  'साइनेज और वेफ़ाइंडिंग',
-  'डिजिटल और इंटरफ़ेस',
-  'मोशन और इमेज',
+  'Editorial & Type',
+  'Identity & Systems',
+  'Print & Production',
+  'Signage & Wayfinding',
+  'Digital & Interface',
+  'Motion & Image',
 ];
 
 const cv = [
   {
-    label: 'शिक्षा',
+    label: 'Education',
     entries: [
       {
-        title: 'एम.डेस, ग्राफ़िक डिज़ाइन',
-        meta: 'नेशनल इंस्टीट्यूट ऑफ़ डिज़ाइन\nअहमदाबाद · 2026–2028',
+        title: 'M.Des, Graphic Design',
+        meta: 'National Institute of Design\nAhmedabad · 2026–2028',
       },
       {
-        title: 'बीबीए, फ़ाइनेंस',
-        meta: 'संदीप यूनिवर्सिटी, नाशिक\n2023–2026 · 9.0 सीजीपीए',
+        title: 'BBA, Finance',
+        meta: 'Sandip University, Nashik\n2023–2026 · 9.0 CGPA',
       },
     ],
   },
   {
-    label: 'अनुभव',
+    label: 'Experience',
     entries: [
       {
-        title: 'स्वतंत्र डिज़ाइनर',
-        meta: 'पहचान, एडिटोरियल, मोशन · 2024–अब',
+        title: 'Independent designer',
+        meta: 'Identity, editorial, motion · 2024–now',
       },
       {
-        title: 'मार्केटिंग रणनीतिकार और प्रबंधक',
-        meta: 'सिद्धार्थ मशरूम रिसर्च सेंटर, नाशिक\nफ़रवरी–अगस्त 2024',
+        title: 'Marketing Strategist & Manager',
+        meta: 'Siddharth Mushroom Research Centre, Nashik\nFeb–Aug 2024',
       },
     ],
   },
 ];
 
 const skills = [
-  'पहचान और टाइपोग्राफ़ी',
-  'एडिटोरियल और प्रिंट',
-  'आइकन सिस्टम',
-  'मोशन ग्राफ़िक्स',
-  'वित्तीय मॉडलिंग',
-  'अनुपात और प्रतिस्पर्धी विश्लेषण',
-  'डैशबोर्ड',
-  'एक्सेल / वीबीए',
+  'Identity & typography',
+  'Editorial & print',
+  'Icon systems',
+  'Motion graphics',
+  'Financial modelling',
+  'Ratio & competitive analysis',
+  'Dashboards',
+  'Excel / VBA',
 ];
 
 const tools = [
-  'इलस्ट्रेटर',
-  'इनडिज़ाइन',
-  'फ़ोटोशॉप',
-  'आफ़्टर इफ़ेक्ट्स',
-  'प्रीमियर प्रो',
-  'पाइथन',
-  'एचटीएमएल / सीएसएस',
-  'माईएसक्यूएल',
+  'Illustrator',
+  'InDesign',
+  'Photoshop',
+  'After Effects',
+  'Premiere Pro',
+  'Python',
+  'HTML / CSS',
+  'MySQL',
 ];
 ---
 
 <Base
-  lang="hi"
-  title="प्रैक्टिस — खुशी मोरे"
-  description="खुशी मोरे ग्राफ़िक डिज़ाइनर हैं, जो पहचान, एडिटोरियल और मोशन पर काम करती हैं। वे इस समय नेशनल इंस्टीट्यूट ऑफ़ डिज़ाइन, अहमदाबाद में पढ़ रही हैं।"
+  lang="en"
+  title="Practice — Khushi More"
+  description="Khushi More is a graphic designer working across identity, editorial and motion. She is currently studying at the National Institute of Design, Ahmedabad."
 >
   <!-- ================= HERO ================= -->
   <section class="hero hero--practice">
     <div class="hero__meta">
-      <span class="mono">खुशी मोरे — ग्राफ़िक डिज़ाइनर</span>
-      <span class="mono">एम.डेस, एनआईडी अहमदाबाद</span>
+      <span class="mono">Khushi More — Graphic Designer</span>
+      <span class="mono">M.Des, NID Ahmedabad</span>
     </div>
 
-    <h1 class="hero__title" data-split>प्रैक्टिस</h1>
+    <h1 class="hero__title" data-split>Practice</h1>
 
     <div class="hero__foot">
       <p class="hero__intro">
-        मैं इस आधार पर डिज़ाइन करती हूँ कि लोग असल में क्या करते हैं, न कि वे
-        क्या कहते हैं कि करेंगे। यही अंतर आम तौर पर असली काम होता है।
+        I design from what people do, not what they say they’ll do. The
+        difference is usually the work.
       </p>
       <a
         class="scroll-cue"
         href="#about"
-        aria-label="परिचय अनुभाग तक स्क्रॉल करें"
+        aria-label="Scroll to the about section"
         data-scroll-cue
       >
         <span class="scroll-cue__line" aria-hidden="true">
           <span class="scroll-cue__dot"></span>
         </span>
-        <span class="scroll-cue__label mono">स्क्रॉल</span>
+        <span class="scroll-cue__label mono">Scroll</span>
       </a>
     </div>
   </section>
@@ -144,33 +143,33 @@ const tools = [
   <section class="section" id="about">
     <div class="content">
       <div class="chapter__label" data-reveal>
-        <span>परिचय</span>
-        <em>(संक्षेप में)</em>
+        <span>About</span>
+        <em>(In short)</em>
       </div>
 
       <div class="about">
         <div class="about__media" data-reveal>
           <Media
             src="/images/khushi.jpg"
-            alt="खुशी मोरे का चित्र"
+            alt="Portrait of Khushi More"
             size="square"
           />
         </div>
 
         <div class="about__body">
           <p class="body-xl" data-split>
-            मैं खुशी मोरे हूँ — ग्राफ़िक डिज़ाइनर, और पहचान, एडिटोरियल व मोशन
-            पर काम करती हूँ। मैं वह कोड भी लिखती हूँ जिससे कोई सिस्टम दोहराया जा
-            सके।
+            I’m Khushi More — a graphic designer working across identity,
+            editorial and motion. I also write the code that makes a system
+            repeatable.
           </p>
           <p class="body-lg" data-split style="margin-top: 0.9em;">
-            मैंने डिज़ाइन से पहले फ़ाइनेंस पढ़ा, इसीलिए मैं पूछती हूँ कि किसी चीज़
-            की लागत क्या है, वह किसके लिए है, और अगर वह विफल हो जाए तो क्या होगा।
-            अभी मैं एनआईडी अहमदाबाद से एम.डेस कर रही हूँ।
+            I studied finance before design, which is why I ask what a thing
+            costs, who it’s for, and what happens if it fails. I’m now doing my
+            M.Des at NID Ahmedabad.
           </p>
           <p class="body-lg" data-split style="margin-top: 0.9em;">
-            मेरा काम जानबूझकर शांत रहता है। मुझे ऐसा सादा काम बनाना बेहतर लगता है
-            जो चलता है, बजाय ऐसे प्रभावशाली काम के जो नहीं चलता।
+            The work is quiet on purpose. I’d rather make something plain that
+            works than something impressive that doesn’t.
           </p>
         </div>
       </div>
@@ -181,8 +180,8 @@ const tools = [
   <section class="section" id="domains">
     <div class="content content--wide">
       <div class="chapter__label" data-reveal>
-        <span>क्षेत्र</span>
-        <em>(काम कहाँ पहुँचता है)</em>
+        <span>Domains</span>
+        <em>(Where the work lands)</em>
       </div>
 
       <div class="domains">
@@ -200,8 +199,8 @@ const tools = [
   <section class="section" id="cv">
     <div class="content">
       <div class="chapter__label" data-reveal>
-        <span>सीवी</span>
-        <em>(संक्षिप्त संस्करण)</em>
+        <span>CV</span>
+        <em>(The short version)</em>
       </div>
 
       <div class="cv">
@@ -218,7 +217,7 @@ const tools = [
         ))}
 
         <div class="cv__col" data-reveal>
-          <h3>कौशल</h3>
+          <h3>Skills</h3>
           <ul class="cv__list">
             {skills.map((skill) => (
               <li>{skill}</li>
@@ -227,7 +226,7 @@ const tools = [
         </div>
 
         <div class="cv__col" data-reveal>
-          <h3>टूल्स</h3>
+          <h3>Tools</h3>
           <ul class="cv__list">
             {tools.map((tool) => (
               <li>{tool}</li>
@@ -238,15 +237,15 @@ const tools = [
 
       <div class="cv__foot" data-reveal>
         <div class="cv__foot-row">
-          <span class="mono">सम्मान</span>
+          <span class="mono">Recognition</span>
           <p>
-            अंतर्राष्ट्रीय वाद-विवाद प्रतियोगिता की विजेता · राज्यस्तरीय हैकाथॉन,
-            ठाकुर इंजीनियरिंग कॉलेज, मुंबई · फ़ाइनेंस क्लब की आयोजन सदस्य
+            Winner, international debate competition · State-level hackathon,
+            Thakur Engineering College, Mumbai · Organising member, Finance Club
           </p>
         </div>
         <div class="cv__foot-row">
-          <span class="mono">भाषाएँ</span>
-          <p>अंग्रेज़ी, हिंदी, मराठी, जर्मन (प्रारंभिक)</p>
+          <span class="mono">Languages</span>
+          <p>English, Hindi, Marathi, German (basic)</p>
         </div>
       </div>
     </div>
@@ -256,12 +255,12 @@ const tools = [
   <section class="section section--blue" id="manifesto">
     <div class="content">
       <div class="chapter__label" data-reveal>
-        <span>मैनिफ़ेस्टो</span>
-        <em>(एक पंक्ति में)</em>
+        <span>Manifesto</span>
+        <em>(In one line)</em>
       </div>
 
-      <p class="display--sm" data-split style="max-width: 21ch;">
-        पहले काम समझिए। फिर उसे सुंदर बनाइए।
+      <p class="display--sm" data-split style="max-width: 19ch;">
+        Start with the job. Then make it beautiful.
       </p>
     </div>
   </section>
@@ -270,23 +269,23 @@ const tools = [
   <section class="section" id="purpose">
     <div class="content">
       <div class="chapter__label" data-reveal>
-        <span>उद्देश्य</span>
-        <em>(मैं यह क्यों करती हूँ)</em>
+        <span>Purpose</span>
+        <em>(Why I do this)</em>
       </div>
 
       <div class="offset-b">
         <p class="body-xl" data-split>
-          डिज़ाइन सजावट नहीं है। यह किसी निर्णय का आकार है।
+          Design is not decoration. It is the shape of a decision.
         </p>
         <p class="body-lg" data-split style="margin-top: 0.9em;">
-          मैं संदर्भ को ध्यान में रखकर डिज़ाइन करती हूँ। पोस्टर खड़े-खड़े, जल्दी
-          में, नौ दूसरे पोस्टरों के बीच पढ़ा जाता है। फ़ॉर्म कतार में, फ़ोन पर,
-          पीछे किसी के इंतज़ार करते हुए भरा जाता है। जगह, किसी रेफ़रेंस से ज़्यादा
-          मायने रखती है।
+          I design for context. A poster is read standing up, in a hurry, beside
+          nine others. A form is filled in a queue, on a phone, with someone
+          waiting behind. The room decides more than the reference does.
         </p>
         <p class="body-lg" data-split style="margin-top: 0.9em;">
-          कुछ भी संयोग से नहीं होता। पोस्टर, फ़ॉर्म, साइन — हर एक चुपचाप बताता है
-          कि आगे क्या करना है। मैं कोशिश करती हूँ कि वह निर्देश जानबूझकर हो।
+          Nothing is by accident. A poster, a form, a sign — each one quietly
+          tells someone what to do next. I try to make that instruction
+          deliberate.
         </p>
       </div>
     </div>
@@ -296,8 +295,8 @@ const tools = [
   <section class="section" id="notes">
     <div class="content">
       <div class="chapter__label" data-reveal>
-        <span>फ़ील्ड नोट्स</span>
-        <em>(मैं क्या देखती हूँ)</em>
+        <span>Field notes</span>
+        <em>(What I look for)</em>
       </div>
 
       <div class="notes">
@@ -311,7 +310,7 @@ const tools = [
       </div>
 
       <p class="notes__foot" data-reveal>
-        टूल तेज़ हुए। नज़र नहीं।
+        The tools got faster. Noticing did not.
       </p>
     </div>
   </section>
@@ -320,8 +319,8 @@ const tools = [
   <section class="section" id="process">
     <div class="content">
       <div class="chapter__label" data-reveal>
-        <span>मैं कैसे काम करती हूँ</span>
-        <em>(कोई फ़ॉर्मूला नहीं)</em>
+        <span>How I work</span>
+        <em>(Not a formula)</em>
       </div>
 
       <div class="process">
@@ -340,33 +339,32 @@ const tools = [
   <section class="section" id="why">
     <div class="content">
       <div class="chapter__label" data-reveal>
-        <span>मेरे साथ क्यों काम करें</span>
-        <em>(छोटा जवाब)</em>
+        <span>Why work with me</span>
+        <em>(The short answer)</em>
       </div>
 
-      <p class="display--sm" data-split style="max-width: 22ch;">
-        आप इससे बहुत करीब हैं। यही मेरा काम है।
+      <p class="display--sm" data-split style="max-width: 15ch;">
+        You’re too close to it. That’s my job.
       </p>
 
       <p class="why__lead" data-reveal>
-        मैं देखती हूँ कि जब कोई उनसे कुछ नहीं पूछ रहा होता, तब लोग क्या करते हैं —
-        कहाँ रुकते हैं, क्या छोड़ देते हैं, उसके बदले कौन-सा रास्ता लेते हैं।
-        असली ब्रीफ़ आम तौर पर वहीं होती है। मैं उसे नाम देती हूँ, फिर सबसे छोटा
-        रास्ता डिज़ाइन करती हूँ।
+        I look at what people do when no one is asking them — where they pause,
+        what they skip, the route they take instead. That is usually where the
+        real brief is. I name it, then design the shortest way across.
       </p>
 
       <div class="why">
         <div class="why__item" data-reveal>
           <span class="mono">01</span>
-          <h3>ऐसी ब्रीफ़ जिस पर बहस हो सके।</h3>
+          <h3>A brief worth arguing about.</h3>
         </div>
         <div class="why__item" data-reveal>
           <span class="mono">02</span>
-          <h3>ऐसा डिज़ाइन जो ख़ुद को समझा सके।</h3>
+          <h3>A design that can explain itself.</h3>
         </div>
         <div class="why__item" data-reveal>
           <span class="mono">03</span>
-          <h3>ऐसा हैंडओवर जिसे मेरी ज़रूरत न पड़े।</h3>
+          <h3>A handover that doesn’t need me.</h3>
         </div>
       </div>
     </div>
@@ -376,15 +374,15 @@ const tools = [
   <section class="section section--blue" id="contact">
     <div class="content">
       <div class="chapter__label" data-reveal>
-        <span>संपर्क</span>
-        <em>(नमस्ते कहिए)</em>
+        <span>Contact</span>
+        <em>(Say hello)</em>
       </div>
 
-      <h2 class="contact__title" data-split>आइए, बात करें।</h2>
+      <h2 class="contact__title" data-split>Let’s talk.</h2>
 
       <div class="contact__grid">
         <div class="contact__col">
-          <h3>मुझे लिखिए</h3>
+          <h3>Write to me</h3>
           <ul>
             <li>
               <a href="mailto:theinvestedtime@gmail.com">
@@ -393,20 +391,20 @@ const tools = [
             </li>
           </ul>
 
-          <h3 style="margin-top: 1.6em;">इस समय</h3>
+          <h3 style="margin-top: 1.6em;">Currently</h3>
           <ul>
-            <li>एम.डेस, एनआईडी अहमदाबाद — 2026–2028</li>
-            <li>स्वतंत्र डिज़ाइन कार्य</li>
+            <li>M.Des, NID Ahmedabad — 2026–2028</li>
+            <li>Independent design work</li>
           </ul>
 
-          <h3 style="margin-top: 1.6em;">स्थान</h3>
+          <h3 style="margin-top: 1.6em;">Based in</h3>
           <ul>
-            <li>अहमदाबाद, भारत</li>
+            <li>Ahmedabad, India</li>
           </ul>
         </div>
 
         <div class="contact__col">
-          <h3>कहीं और</h3>
+          <h3>Elsewhere</h3>
           <ul>
             <li>
               <a href="https://www.instagram.com/studiokhushiya/" rel="noopener">
@@ -430,8 +428,9 @@ const tools = [
   </section>
 
   <footer class="footer">
-    <span>© {new Date().getFullYear()} खुशी मोरे</span>
-    <span>भारत में बना</span>
-    <span>Astro से बना</span>
+    <span>© {new Date().getFullYear()} Khushi More</span>
+    <span>Made in India</span>
+    <span>Built with Astro</span>
   </footer>
 </Base>
+

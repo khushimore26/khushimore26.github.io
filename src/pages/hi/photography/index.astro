@@ -1,0 +1,150 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PhotographyBook from '../../../components/PhotographyBook.astro';
+---
+
+<Base
+  lang="hi"
+  title="फ़ोटोग्राफ़ी — खुशी मोरे"
+  description="खुशी मोरे की फ़ोटोग्राफ़ी किताब — पल, खोजें और नज़रिए, एक इंटरैक्टिव पन्ना-पलटने वाले रीडर में।"
+>
+  <section class="photography-intro section">
+    <div class="content">
+      <div class="chapter__label" data-reveal>
+        <span>विज़ुअल जर्नल</span>
+        <em>(2026)</em>
+      </div>
+      <h1 class="display photography-intro__title" data-split>
+        अपने डिज़ाइन को दुनिया से जोड़े रखना।
+      </h1>
+      <p class="body-xl photography-intro__summary" data-split>
+        मेरे लिए तस्वीरें खींचना ग्राफ़िक डिज़ाइनर होने का ही एक हिस्सा है। इससे
+        मैं असली जगहों पर रोशनी, बनावट, रंग और लोगों को एक-दूसरे से जुड़ते देखना
+        सीखती हूँ। अपनी खींची तस्वीरें मैं डिज़ाइन में इसलिए लाती हूँ कि चित्र
+        सिर्फ़ पन्ना सजाने के लिए न रहे — उसमें उस जगह या पल की ख़ासियत आए जिसे
+        मैंने सचमुच देखा है। ज़िंदा देखी हुई यह बारीक़ी काम को ज़मीन से जोड़ती है;
+        उसे और ठोस और असरदार बनाती है।
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--flush photography-image">
+    <figure>
+      <img
+        src="/images/photography-book/page-10.jpg"
+        alt="A World Through My Lens से एक चित्र"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <figcaption class="content">
+        फ़ोटो बुक से एक पल।
+      </figcaption>
+    </figure>
+  </section>
+
+  <PhotographyBook lang="hi" />
+
+  <article class="journal-entry" id="a-world-through-my-lens">
+    <header class="journal-entry__head">
+      <div class="content">
+        <p class="mono">फ़ोटोग्राफ़ी <span aria-hidden="true">·</span> 2026</p>
+        <h2 class="display--sm" data-split>मेरी नज़र से एक दुनिया</h2>
+        <p class="body-lg">
+          अनजान जगहों, पल भर की हलचल और नए सिरे से देखना सीखने के बारे में।
+        </p>
+      </div>
+    </header>
+
+    <figure class="journal-entry__lead">
+      <img
+        src="/images/photography-book/page-03.jpg"
+        alt="उड़ान भरते पक्षी, A World Through My Lens के लिए खींची गई तस्वीर"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class="content">एक पल, जो बस कुछ सेकंड का था।</figcaption>
+    </figure>
+
+    <div class="content journal-entry__body">
+      <p class="body-xl">
+        इसने मुझे अनजान जगहों तक पहुँचाया, नए नज़रियों से मिलाया, और सिखाया कि
+        जो ठीक सामने है, उससे आगे भी देखना चाहिए।
+      </p>
+      <p>
+        कहीं रास्ते में मैंने दुनिया को सिर्फ़ देखना छोड़कर उसे अलग तरह से देखना
+        शुरू किया। वही धागा इस फ़ोटो बुक में चलता है: कोई एक विषय या मंज़िल नहीं,
+        बल्कि वे छोटे-छोटे पल जिन्होंने मुझे ठहरने पर मजबूर किया।
+      </p>
+
+      <blockquote>
+        “पलों, खोजों और नज़रियों का संग्रह।”
+      </blockquote>
+
+      <p>
+        पन्ने उड़ते पक्षियों, पानी पर पड़ती रोशनी, पोर्ट्रेट, एक प्रिंट वर्कशॉप
+        और संग्रहालय की वस्तुओं के बीच घूमते हैं। हर एक अलग तरह का ध्यान माँगता
+        है। कुछ पल शांत हैं, तो कुछ आते ही गायब होने लगते हैं।
+      </p>
+    </div>
+
+    <div class="journal-entry__pair">
+      <figure>
+        <img
+          src="/images/photography-book/page-08.jpg"
+          alt="पानी की सतह पर बिखरी देर की रोशनी"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>पानी पर बदलती रोशनी।</figcaption>
+      </figure>
+      <figure>
+        <img
+          src="/images/photography-book/page-14.jpg"
+          alt="प्रिंट वर्कशॉप के भीतर, सामने एक बड़ा प्रेस"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>काम के बीच वर्कशॉप की एक झलक।</figcaption>
+      </figure>
+    </div>
+
+    <div class="content journal-entry__body">
+      <p>
+        मैंने ठहराव भी रखा है और धुँधलापन भी। साफ़ तस्वीर बारीक़ी सँभाल लेती है;
+        धुँधली तस्वीर में गति का एहसास रहता है। दोनों मिलकर याद दिलाती हैं कि
+        देखना हमेशा हर चीज़ को बिल्कुल साफ़ कर देने के बारे में नहीं होता।
+      </p>
+      <p>
+        यह किताब उसका हिसाब है जिसने मेरा ध्यान खींचा — और एक न्योता, कि उन
+        पलों के साथ थोड़ी देर और रुकिए।
+      </p>
+    </div>
+  </article>
+
+  <section class="section section--blue" aria-labelledby="photography-practice-title">
+    <div class="content">
+      <div class="chapter__label" data-reveal>
+        <span>मेरे काम में फ़ोटोग्राफ़ी</span>
+      </div>
+      <div class="offset-a">
+        <h2 class="display--sm" id="photography-practice-title" data-split>
+          Be Print Ready की तस्वीरें।
+        </h2>
+        <p class="body-lg" style="margin-top: 1em;">
+          मैंने <em>Be Print Ready</em> को बनते हुए तस्वीरों में दर्ज किया —
+          प्रिंट लैब, मशीनें, सामग्री और तैयार काम। ये तस्वीरें किताब में बताई गई
+          बातों को उन प्रिंट प्रक्रियाओं से जोड़ती हैं जिन्हें मैंने ख़ुद अपनी
+          आँखों से देखा।
+        </p>
+        <a class="link-lg" href="/hi/projects/be-print-ready/">
+          Be Print Ready देखिए <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© {new Date().getFullYear()} खुशी मोरे</span>
+    <span><a href="/hi/projects/">सभी परियोजनाएँ</a></span>
+  </footer>
+</Base>

@@ -16,7 +16,11 @@ export default defineConfig({
   site: 'https://khushimore26.github.io',
   // base: '/repo-name',
   redirects: {
-    '/hi': '/',
+    '/en': '/',
+    '/en/blog': '/blog',
+    '/en/manifesto': '/manifesto',
+    '/en/photography': '/photography',
+    '/en/projects': '/projects',
   },
   build: {
     inlineStylesheets: 'auto',

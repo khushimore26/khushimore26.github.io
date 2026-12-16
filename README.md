@@ -53,15 +53,15 @@ npm run preview  # preview the production build
 
 ```
 src/
-  pages/index.astro               <- Practice page, Hindi (the site default at /)
-  pages/en/index.astro            <- the same page in English (/en/)
-  pages/projects/index.astro      <- Hindi project grid
-  pages/projects/[...slug].astro  <- Hindi project detail
-  pages/en/projects/...           <- English project grid and detail
-  pages/photography/index.astro   <- Hindi photography page
-  pages/blog/index.astro          <- Hindi blog page
-  pages/manifesto.astro           <- Hindi manifesto (live, unlinked)
-  pages/en/*                      <- the English counterparts of the above
+  pages/index.astro               <- Practice page, English (the site default at /)
+  pages/hi/index.astro            <- the same page in Hindi (/hi/)
+  pages/projects/index.astro      <- English project grid
+  pages/projects/[...slug].astro  <- English project detail
+  pages/hi/projects/...           <- Hindi project grid and detail
+  pages/photography/index.astro   <- English photography page
+  pages/blog/index.astro          <- English blog page
+  pages/manifesto.astro           <- English manifesto (live, unlinked)
+  pages/hi/*                      <- the Hindi counterparts of the above
   components/Nav.astro            <- fixed nav (inverts against the background)
   components/Media.astro          <- blue duotone image frame
   content/projects/*.md           <- one English file per project
@@ -85,8 +85,8 @@ deploy.bat                        <- double-click to publish
 
 ## Edit the text
 
-All of it is in `src/pages/index.astro` (Hindi) and `src/pages/en/index.astro`
-(English), as plain HTML paragraphs. The page runs in this order: Hero, About,
+All of it is in `src/pages/index.astro` (English) and `src/pages/hi/index.astro`
+(Hindi), as plain HTML paragraphs. The page runs in this order: Hero, About,
 Domains, CV, Manifesto, Purpose, Field notes, How I work, Why work with me,
 Contact.
 
@@ -100,10 +100,10 @@ Add `data-split` to a paragraph to get the word-by-word reveal.
 
 | Where | What |
 |---|---|
-| `src/pages/index.astro` | CV columns, contact details and social links, in Hindi |
-| `src/pages/en/index.astro` | the same content in English |
-| `src/pages/projects/...` | Hindi project copy (from `content/projects-hi`) |
-| `src/pages/en/projects/...` | English project copy (from `content/projects`) |
+| `src/pages/index.astro` | CV columns, contact details and social links, in English |
+| `src/pages/hi/index.astro` | the same content in Hindi |
+| `src/pages/projects/...` | English project copy (from `content/projects`) |
+| `src/pages/hi/projects/...` | Hindi project copy (from `content/projects-hi`) |
 | `public/images/khushi.jpg` | portrait |
 | `public/khushi-more-cv.pdf` | CV source (kept, no longer linked) |
 | `public/fish-cursor.png` | grey fish cursor (32 px, angled, hotspot 2 2) |
@@ -130,10 +130,11 @@ fields keep the native cursor so clicking stays exact.
 
 ### Two languages, one site
 
-Hindi is the default at `/`; English lives under `/en/`. Every route exists in
+English is the default at `/`; Hindi lives under `/hi/`. Every route exists in
 both languages with the same slug — `/projects/field-notes/` and
-`/en/projects/field-notes/` — so each language has real URLs, its own `lang`
-attribute and a matching `hreflang` pair in the head. `/hi/` redirects to `/`.
+`/hi/projects/field-notes/` — so each language has real URLs, its own `lang`
+attribute and a matching `hreflang` pair in the head. The old `/en/` routes
+redirect to the English pages at the root.
 
 Practice copy is in the two `index.astro` files. Project copy is one file per
 language (`content/projects` and `content/projects-hi`) with mirrored ids and
@@ -153,8 +154,8 @@ line under it have had time to be read, the page glides down to About. It waits
 once per tab, and never runs with reduced motion turned on. Tune the wait with
 `READ_MS` in `src/scripts/site.ts`.
 
-To change the default script, edit `data-script="deva"` on `<html>` in
-`src/layouts/Base.astro`.
+The default script follows the page language: `Base.astro` sets `data-script` to
+`latin` for English pages and `deva` for Hindi pages.
 
 ---
 

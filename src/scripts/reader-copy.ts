@@ -13,7 +13,7 @@ export function readerCopy(options: {
   const hi = document.documentElement.lang === 'hi';
 
   return {
-    hint: hi ? 'तीर, स्वाइप या पेज स्लाइडर से पन्ने पलटें।' : options.hintEn,
+    hint: hi ? 'बाएँ-दाएँ तीर, स्वाइप या पेज स्लाइडर से पन्ने पलटें।' : options.hintEn,
     page: (page: number, total: number) =>
       hi ? `पेज ${page} / ${total}` : `Page ${page} of ${total}`,
     fullscreen: hi ? 'पूरी स्क्रीन' : 'Full screen',

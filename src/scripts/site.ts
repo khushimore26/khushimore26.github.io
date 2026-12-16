@@ -127,35 +127,35 @@ function mount(): Cleanup {
       soundOn: hi ? 'ध्वनि चालू' : 'Sound on',
       soundOff: hi ? 'ध्वनि बंद' : 'Sound off',
       playingWithSound: hi
-        ? 'चारों प्रीव्यू साथ चल रहे हैं; एक ऑडियो ट्रैक चालू है।'
+        ? 'चारों प्रीव्यू साथ चल रहे हैं; आवाज़ एक ही ट्रैक से आ रही है।'
         : 'All four previews are playing together; one audio track is on.',
       playingMuted: hi
         ? 'चारों प्रीव्यू साथ चल रहे हैं। ध्वनि बंद है।'
         : 'All four previews are playing together. Sound is off.',
       paused: hi ? 'सभी प्रीव्यू रुके हुए हैं।' : 'All previews paused.',
       loadingFrames: hi
-        ? 'साथ चलाने के लिए पहले फ़्रेम लोड हो रहे हैं...'
+        ? 'एक साथ चलाने के लिए शुरुआती फ़्रेम लोड हो रहे हैं...'
         : 'Loading the first frames for synchronized playback...',
       loadingCount: (n: number, total: number) =>
-        hi ? `लोड हो रहा है ${n}/${total}...` : `Loading ${n}/${total}...`,
+        hi ? `वीडियो लोड हो रहे हैं — ${n}/${total}...` : `Loading ${n}/${total}...`,
       readyCount: (n: number, total: number) =>
         hi
-          ? `${total} में से ${n} वीडियो तैयार; बाक़ी के बफ़र होने का इंतज़ार।`
+          ? `${total} में से ${n} वीडियो तैयार हैं; बाक़ी के बफ़र होने का इंतज़ार है।`
           : `${n} of ${total} videos ready; waiting for the rest to buffer.`,
       waitingResume: hi
-        ? 'फिर शुरू करने के लिए चारों वीडियो तैयार होने का इंतज़ार...'
+        ? 'दोबारा शुरू करने से पहले चारों वीडियो तैयार होने का इंतज़ार...'
         : 'Waiting until all four videos are ready to resume...',
       prepareFailed: hi
-        ? 'हर वीडियो तैयार नहीं हो सका। कनेक्शन जाँचें और फिर सभी चलाएँ आज़माएँ।'
+        ? 'सभी वीडियो तैयार नहीं हो सके। कनेक्शन जाँचिए और “सभी चलाएँ” दोबारा दबाइए।'
         : 'Could not prepare every video. Check the connection and try Play all again.',
       buffering: hi
-        ? 'एक वीडियो बफ़र हो रहा है। चारों रुके हैं और शुरू होने से पहले फिर संरेखित होंगे।'
+        ? 'एक वीडियो बफ़र हो रहा है। चारों रुक गए हैं और दोबारा शुरू होने से पहले फिर एक साथ जोड़े जाएँगे।'
         : 'A video is buffering. All four are paused and will realign before resuming.',
       resumeFailed: hi
-        ? 'एक वीडियो साथ शुरू नहीं हो सका। फिर कोशिश करने के लिए सभी फिर चलाएँ दबाएँ।'
+        ? 'एक वीडियो साथ शुरू नहीं हो सका। दोबारा कोशिश करने के लिए “सभी फिर चलाएँ” दबाइए।'
         : 'A video could not resume in sync. Use Resume all to try again.',
       soundtrackOn: hi
-        ? 'मूल साउंडट्रैक एक बार, संयमित स्तर पर चालू है।'
+        ? 'मूल साउंडट्रैक एक ही बार, संयमित आवाज़ पर चालू है।'
         : 'Original soundtrack on once, at a restrained level.',
       soundtrackOff: hi ? 'मूल साउंडट्रैक बंद है।' : 'Original soundtrack off.',
     };

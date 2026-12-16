@@ -4,26 +4,26 @@ import PhotographyBook from '../../components/PhotographyBook.astro';
 ---
 
 <Base
-  lang="hi"
-  title="फ़ोटोग्राफ़ी — खुशी मोरे"
-  description="खुशी मोरे की फ़ोटोग्राफ़िक किताब: पल, खोजें और नज़रिए, एक इंटरैक्टिव पन्ने पलटने वाले पाठक के रूप में।"
+  lang="en"
+  title="Photography — Khushi More"
+  description="A photographic book by Khushi More: moments, discoveries and perspectives, presented as an interactive page-turning reader."
 >
   <section class="photography-intro section">
     <div class="content">
       <div class="chapter__label" data-reveal>
-        <span>विज़ुअल जर्नल</span>
+        <span>Visual journal</span>
         <em>(2026)</em>
       </div>
       <h1 class="display photography-intro__title" data-split>
-        मेरा डिज़ाइन दुनिया से जुड़ा रहे।
+        Keep my design connected to the world.
       </h1>
       <p class="body-xl photography-intro__summary" data-split>
-        मुझे लगता है कि तस्वीरें बनाना ग्राफ़िक डिज़ाइनर होने का हिस्सा है: इससे
-        मैं यह देखना सीखती हूँ कि असली जगहों में रोशनी, बनावट, रंग और लोग कैसे
-        मिलते हैं। अपनी बनाई तस्वीरें मैं डिज़ाइन में लाती हूँ, ताकि कोई चित्र उस
-        जगह या पल की ख़ासियत रखे जिसे मैंने सचमुच देखा — सिर्फ़ पन्ने को सजाने के
-        लिए नहीं। यह जिया हुआ विवरण काम को ज़मीन से जोड़ता है और उसे अधिक ठोस
-        बनाता है।
+        I think making photographs is part of being a graphic designer: it trains
+        me to notice how light, texture, colour and people meet in real spaces. I
+        bring photographs I make into my designs, so an image can carry the
+        specificity of a place or moment I actually encountered — not just
+        decorate the page. That lived detail makes the work feel more grounded,
+        connected and powerful.
       </p>
     </div>
   </section>
@@ -32,25 +32,25 @@ import PhotographyBook from '../../components/PhotographyBook.astro';
     <figure>
       <img
         src="/images/photography-book/page-10.jpg"
-        alt="A World Through My Lens से एक चित्र"
+        alt="A portrait from A World Through My Lens"
         fetchpriority="high"
         decoding="async"
       />
       <figcaption class="content">
-        फ़ोटो बुक से एक पल।
+        A moment from the photo book.
       </figcaption>
     </figure>
   </section>
 
-  <PhotographyBook lang="hi" />
+  <PhotographyBook />
 
   <article class="journal-entry" id="a-world-through-my-lens">
     <header class="journal-entry__head">
       <div class="content">
-        <p class="mono">फ़ोटोग्राफ़ी <span aria-hidden="true">·</span> 2026</p>
-        <h2 class="display--sm" data-split>मेरी नज़र से एक दुनिया</h2>
+        <p class="mono">Photography <span aria-hidden="true">·</span> 2026</p>
+        <h2 class="display--sm" data-split>A world through my lens</h2>
         <p class="body-lg">
-          अनजान जगहों पर, क्षणिक गति पर, और फिर से देखना सीखने पर।
+          On unfamiliar places, fleeting movement, and learning to look again.
         </p>
       </div>
     </header>
@@ -58,32 +58,34 @@ import PhotographyBook from '../../components/PhotographyBook.astro';
     <figure class="journal-entry__lead">
       <img
         src="/images/photography-book/page-03.jpg"
-        alt="उड़ान भरते पक्षी, A World Through My Lens के लिए खींची गई तस्वीर"
+        alt="Birds lifting into flight, photographed for A World Through My Lens"
         loading="lazy"
         decoding="async"
       />
-      <figcaption class="content">एक पल जो सिर्फ़ कुछ सेकंड रहा।</figcaption>
+      <figcaption class="content">A moment that lasted only a few seconds.</figcaption>
     </figure>
 
     <div class="content journal-entry__body">
       <p class="body-xl">
-        यह मुझे अनजान जगहों तक ले गया, नए नज़रियों से मिलाया, और सिखाया कि
-        जो ठीक सामने है उससे आगे भी देखूँ।
+        It took me to unfamiliar places, introduced me to new perspectives, and
+        taught me to look beyond what was immediately in front of me.
       </p>
       <p>
-        कहीं रास्ते में मैंने दुनिया को सिर्फ़ देखना बंद किया और उसे अलग तरह से
-        देखना शुरू किया। वही इस फ़ोटो बुक का धागा बना: कोई एक विषय या मंज़िल
-        नहीं, बल्कि वे छोटे पल जिन्होंने मुझे ठहरने पर मजबूर किया।
+        Somewhere along the way, I stopped simply looking at the world and
+        started seeing it differently. That became the thread running through
+        this photo book: not one subject or destination, but the small moments
+        that made me pause.
       </p>
 
       <blockquote>
-        “पलों, खोजों और नज़रियों का संग्रह।”
+        “A collection of moments, discoveries &amp; perspectives.”
       </blockquote>
 
       <p>
-        पन्ने उड़ते पक्षियों, पानी पर रोशनी, चित्रों, एक प्रिंट कार्यशाला और
-        संग्रहालय की वस्तुओं के बीच चलते हैं। हर एक किसी अलग तरह का ध्यान माँगता
-        है। कुछ पल शांत हैं; कुछ आते ही लगभग गायब हो जाते हैं।
+        The pages move between birds in motion, light on water, portraits, a
+        print workshop, and objects in a museum. Each asks for a slightly
+        different kind of attention. Some moments are quiet; others disappear
+        almost as soon as they arrive.
       </p>
     </div>
 
@@ -91,32 +93,32 @@ import PhotographyBook from '../../components/PhotographyBook.astro';
       <figure>
         <img
           src="/images/photography-book/page-08.jpg"
-          alt="पानी की सतह पर बिखरी देर की रोशनी"
+          alt="Late light scattered across the surface of the water"
           loading="lazy"
           decoding="async"
         />
-        <figcaption>पानी पर बदलती रोशनी।</figcaption>
+        <figcaption>Light changing on the water.</figcaption>
       </figure>
       <figure>
         <img
           src="/images/photography-book/page-14.jpg"
-          alt="प्रिंट कार्यशाला के भीतर, सामने एक बड़ा प्रेस"
+          alt="Inside a print workshop, with a large press in the foreground"
           loading="lazy"
           decoding="async"
         />
-        <figcaption>काम के पलों के बीच देखी गई एक कार्यशाला।</figcaption>
+        <figcaption>A workshop, seen between moments of work.</figcaption>
       </figure>
     </div>
 
     <div class="content journal-entry__body">
       <p>
-        मैंने ठहराव और धुँधलापन दोनों रखे। तेज़ तस्वीर विवरण सँभाल सकती है;
-        धुँधली तस्वीर गति का एहसास। साथ में वे याद दिलाती हैं कि देखना हमेशा सब
-        कुछ पूरी तरह साफ़ करने के बारे में नहीं है।
+        I kept both stillness and blur. A sharp photograph can hold detail; a
+        blurred one can hold the feeling of movement. Together, they remind me
+        that looking is not always about making everything perfectly clear.
       </p>
       <p>
-        यह किताब उस बात का रिकॉर्ड है जिसने मेरा ध्यान खींचा, और उसके साथ थोड़ी
-        देर और रुकने का न्योता।
+        This book is a record of what caught my attention, and an invitation to
+        spend a little longer with it.
       </p>
     </div>
   </article>
@@ -124,27 +126,27 @@ import PhotographyBook from '../../components/PhotographyBook.astro';
   <section class="section section--blue" aria-labelledby="photography-practice-title">
     <div class="content">
       <div class="chapter__label" data-reveal>
-        <span>मेरे काम में फ़ोटोग्राफ़ी</span>
+        <span>Photography in my practice</span>
       </div>
       <div class="offset-a">
         <h2 class="display--sm" id="photography-practice-title" data-split>
-        <h2 class="display--sm" id="photography-practice-title" data-split>
-          Be Print Ready की तस्वीरें।
+          Photographs from Be Print Ready.
         </h2>
         <p class="body-lg" style="margin-top: 1em;">
-          मैंने <em>Be Print Ready</em> को बनते हुए तस्वीरों में दर्ज किया —
-          प्रिंट लैब, मशीनें, सामग्री और तैयार काम। ये तस्वीरें किताब की बातों
-          को उन प्रिंट प्रक्रियाओं से जोड़ती हैं जिन्हें मैंने ख़ुद देखा।
+          I documented the making of <em>Be Print Ready</em> through
+          photographs of print labs, machines, materials and finished work.
+          The images connect the book's explanations to the print processes I
+          observed firsthand.
         </p>
         <a class="link-lg" href="/projects/be-print-ready/">
-          Be Print Ready देखिए <span aria-hidden="true">→</span>
+          Explore Be Print Ready <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
   </section>
 
   <footer class="footer">
-    <span>© {new Date().getFullYear()} खुशी मोरे</span>
-    <span><a href="/projects/">सभी परियोजनाएँ</a></span>
+    <span>© {new Date().getFullYear()} Khushi More</span>
+    <span><a href="/projects/">All projects</a></span>
   </footer>
 </Base>
