@@ -1834,6 +1834,19 @@ html[data-script="latin"] .intro__logo--deva {
   margin-top: 0.55em;
   max-width: 38ch;
 }
+/* Five reasons: three on top, two centred underneath */
+.why--five {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.why--five .why__item {
+  grid-column: span 2;
+}
+.why--five .why__item:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+.why--five .why__item:nth-child(5) {
+  grid-column: 4 / span 2;
+}
 
 /* CV */
 .cv {
@@ -1938,6 +1951,11 @@ html[data-script="latin"] .intro__logo--deva {
   }
   .why {
     gap: 26px;
+  }
+  .why--five .why__item,
+  .why--five .why__item:nth-child(4),
+  .why--five .why__item:nth-child(5) {
+    grid-column: auto;
   }
 }
 @media (max-width: 640px) {
